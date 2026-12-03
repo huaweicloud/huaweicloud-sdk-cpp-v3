@@ -1,3 +1,16 @@
+# 3.1.215 2026-12-03
+
+### HuaweiCloud SDK GaussDBforNoSQL
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 支持接口`BatchDeleteEnlargeFailedNodes`、`ShowColdVolume`
+- _解决问题_
+  - 无
+- _特性变更_
+  - 无
+
 # 3.1.214 2026-11-26
 
 ### HuaweiCloud SDK CDN

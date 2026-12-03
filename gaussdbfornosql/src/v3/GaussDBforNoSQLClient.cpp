@@ -117,6 +117,48 @@ std::shared_ptr<ApplyConfigurationToInstancesResponse> GaussDBforNoSQLClient::ap
 
     return localVarResult;
 }
+std::shared_ptr<BatchDeleteEnlargeFailedNodesResponse> GaussDBforNoSQLClient::batchDeleteEnlargeFailedNodes(BatchDeleteEnlargeFailedNodesRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/instances/{instance_id}/enlarge-failed-nodes/batch-delete";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["instance_id"] = parameterToString(request.getInstanceId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, GaussDBforNoSQLMeta::genRequestDefForBatchDeleteEnlargeFailedNodes());
+
+    std::shared_ptr<BatchDeleteEnlargeFailedNodesResponse> localVarResult = std::make_shared<BatchDeleteEnlargeFailedNodesResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
 std::shared_ptr<BatchDeleteManualBackupResponse> GaussDBforNoSQLClient::batchDeleteManualBackup(BatchDeleteManualBackupRequest &request)
 {
     std::string localVarPath = "/v3/{project_id}/instances/backups";
@@ -4327,6 +4369,36 @@ std::shared_ptr<ShowBackupPolicyResponse> GaussDBforNoSQLClient::showBackupPolic
         localVarHeaderParams, localVarHttpBody, GaussDBforNoSQLMeta::genRequestDefForShowBackupPolicy());
 
     std::shared_ptr<ShowBackupPolicyResponse> localVarResult = std::make_shared<ShowBackupPolicyResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<ShowColdVolumeResponse> GaussDBforNoSQLClient::showColdVolume(ShowColdVolumeRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/instances/{instance_id}/cold-volume";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["instance_id"] = parameterToString(request.getInstanceId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, GaussDBforNoSQLMeta::genRequestDefForShowColdVolume());
+
+    std::shared_ptr<ShowColdVolumeResponse> localVarResult = std::make_shared<ShowColdVolumeResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());

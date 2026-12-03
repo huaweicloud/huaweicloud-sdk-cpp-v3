@@ -26,6 +26,15 @@ HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForApplyConfigurationToInstance
     return reqDefBuilder;
 }
 
+HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForBatchDeleteEnlargeFailedNodes() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForBatchDeleteManualBackup() {
     HttpRequestDef reqDefBuilder;
     FieldDef headerParamXLanguage;
@@ -1206,6 +1215,11 @@ HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForShowBackupPolicies() {
 }
 
 HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForShowBackupPolicy() {
+    HttpRequestDef reqDefBuilder;
+    return reqDefBuilder;
+}
+
+HttpRequestDef GaussDBforNoSQLMeta::genRequestDefForShowColdVolume() {
     HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
 }

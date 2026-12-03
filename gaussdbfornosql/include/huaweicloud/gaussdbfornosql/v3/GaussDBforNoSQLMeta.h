@@ -15,6 +15,7 @@ class HUAWEICLOUD_GAUSSDBFORNOSQL_V3_EXPORT  GaussDBforNoSQLMeta {
 public:
     static HttpRequestDef genRequestDefForApplyConfiguration();
     static HttpRequestDef genRequestDefForApplyConfigurationToInstances();
+    static HttpRequestDef genRequestDefForBatchDeleteEnlargeFailedNodes();
     static HttpRequestDef genRequestDefForBatchDeleteManualBackup();
     static HttpRequestDef genRequestDefForBatchTagAction();
     static HttpRequestDef genRequestDefForBatchUpgradeDatabaseVersion();
@@ -120,6 +121,7 @@ public:
     static HttpRequestDef genRequestDefForShowAutoNodeExpansionPolicy();
     static HttpRequestDef genRequestDefForShowBackupPolicies();
     static HttpRequestDef genRequestDefForShowBackupPolicy();
+    static HttpRequestDef genRequestDefForShowColdVolume();
     static HttpRequestDef genRequestDefForShowConfigurationDetail();
     static HttpRequestDef genRequestDefForShowDisasterRecoverySettings();
     static HttpRequestDef genRequestDefForShowElbIpGroup();

@@ -13,6 +13,9 @@
 #include <huaweicloud/gaussdbfornosql/v3/model/ApplyConfigurationToInstancesRequest.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ApplyConfigurationToInstancesRequestBody.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ApplyConfigurationToInstancesResponse.h>
+#include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteEnlargeFailedNodesRequest.h>
+#include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteEnlargeFailedNodesRequestBody.h>
+#include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteEnlargeFailedNodesResponse.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteManualBackupRequest.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteManualBackupRequestBody.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/BatchDeleteManualBackupResponse.h>
@@ -280,6 +283,8 @@
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowBackupPoliciesResponse.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowBackupPolicyRequest.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowBackupPolicyResponse.h>
+#include <huaweicloud/gaussdbfornosql/v3/model/ShowColdVolumeRequest.h>
+#include <huaweicloud/gaussdbfornosql/v3/model/ShowColdVolumeResponse.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowConfigurationDetailRequest.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowConfigurationDetailResponse.h>
 #include <huaweicloud/gaussdbfornosql/v3/model/ShowDisasterRecoverySettingsRequest.h>
@@ -433,6 +438,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ApplyConfigurationToInstancesResponse> applyConfigurationToInstances(
         ApplyConfigurationToInstancesRequest &request
+    );
+    // 删除扩容失败的节点
+    //
+    // 删除扩容失败的节点
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<BatchDeleteEnlargeFailedNodesResponse> batchDeleteEnlargeFailedNodes(
+        BatchDeleteEnlargeFailedNodesRequest &request
     );
     // 批量删除手动备份
     //
@@ -1278,6 +1291,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ShowBackupPolicyResponse> showBackupPolicy(
         ShowBackupPolicyRequest &request
+    );
+    // 查询实例冷数据存储信息
+    //
+    // 查询实例冷数据存储信息。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<ShowColdVolumeResponse> showColdVolume(
+        ShowColdVolumeRequest &request
     );
     // 获取指定参数模板的参数
     //

@@ -159,6 +159,8 @@
 #include <huaweicloud/rds/v3/model/ListAutoScalingHistoryResponse.h>
 #include <huaweicloud/rds/v3/model/ListAutoScalingPolicyRequest.h>
 #include <huaweicloud/rds/v3/model/ListAutoScalingPolicyResponse.h>
+#include <huaweicloud/rds/v3/model/ListAvailableManagementIpCidrRequest.h>
+#include <huaweicloud/rds/v3/model/ListAvailableManagementIpCidrResponse.h>
 #include <huaweicloud/rds/v3/model/ListBackupTransfersRequest.h>
 #include <huaweicloud/rds/v3/model/ListBackupTransfersResponse.h>
 #include <huaweicloud/rds/v3/model/ListBackupsRequest.h>
@@ -1408,6 +1410,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ListAutoScalingPolicyResponse> listAutoScalingPolicy(
         ListAutoScalingPolicyRequest &request
+    );
+    // 查询可用管理IP网段
+    //
+    // 查询可用管理IP网段
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<ListAvailableManagementIpCidrResponse> listAvailableManagementIpCidr(
+        ListAvailableManagementIpCidrRequest &request
     );
     // 查询转储任务列表
     //

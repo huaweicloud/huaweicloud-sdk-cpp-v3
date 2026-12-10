@@ -2262,6 +2262,44 @@ std::shared_ptr<ListAutoScalingPolicyResponse> RdsClient::listAutoScalingPolicy(
 
     return localVarResult;
 }
+std::shared_ptr<ListAvailableManagementIpCidrResponse> RdsClient::listAvailableManagementIpCidr(ListAvailableManagementIpCidrRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/available-management-ip-cidr";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.vpcIdIsSet()) {
+        localVarQueryParams["vpc_id"] = parameterToString(request.getVpcId());
+    }
+    if (request.subnetIdIsSet()) {
+        localVarQueryParams["subnet_id"] = parameterToString(request.getSubnetId());
+    }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, RdsMeta::genRequestDefForListAvailableManagementIpCidr());
+
+    std::shared_ptr<ListAvailableManagementIpCidrResponse> localVarResult = std::make_shared<ListAvailableManagementIpCidrResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
 std::shared_ptr<ListBackupTransfersResponse> RdsClient::listBackupTransfers(ListBackupTransfersRequest &request)
 {
     std::string localVarPath = "/v3/{project_id}/transfer-info";

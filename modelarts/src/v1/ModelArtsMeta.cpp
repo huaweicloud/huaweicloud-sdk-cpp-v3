@@ -2774,6 +2774,11 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowWorkspaceQuotas() {
     return reqDefBuilder;
 }
 
+HttpRequestDef ModelArtsMeta::genRequestDefForShowWorkspaceUserRolesDetail() {
+    HttpRequestDef reqDefBuilder;
+    return reqDefBuilder;
+}
+
 HttpRequestDef ModelArtsMeta::genRequestDefForStartDevServer() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;

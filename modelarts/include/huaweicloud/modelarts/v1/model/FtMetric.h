@@ -9,6 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/Extend.h>
 #include <huaweicloud/core/utils/Object.h>
 #include <string>
 #include <vector>
@@ -122,6 +123,15 @@ public:
     void setTags(const std::vector<std::string>& value);
 
     /// <summary>
+    /// **参数解释**：存在tab页签时使用，如四维度数据中的评价指标。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::vector<std::string>& getTabs();
+    bool tabsIsSet() const;
+    void unsettabs();
+    void setTabs(const std::vector<std::string>& value);
+
+    /// <summary>
     /// 单位，如 %、samples/sec，仅用于展示
     /// </summary>
 
@@ -129,6 +139,15 @@ public:
     bool unitIsSet() const;
     void unsetunit();
     void setUnit(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：指标扩展字段(extend)名称国际化配置对象。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::vector<Extend>& getI18n();
+    bool i18nIsSet() const;
+    void unseti18n();
+    void setI18n(const std::vector<Extend>& value);
 
     /// <summary>
     /// 数据点数组，严格按时间/步序升序排列
@@ -159,8 +178,12 @@ protected:
     bool xAxisIsSet_;
     std::vector<std::string> tags_;
     bool tagsIsSet_;
+    std::vector<std::string> tabs_;
+    bool tabsIsSet_;
     std::string unit_;
     bool unitIsSet_;
+    std::vector<Extend> i18n_;
+    bool i18nIsSet_;
     Object data_;
     bool dataIsSet_;
 

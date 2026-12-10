@@ -245,6 +245,7 @@ public:
     static HttpRequestDef genRequestDefForShowWorkloadStatistics();
     static HttpRequestDef genRequestDefForShowWorkspace();
     static HttpRequestDef genRequestDefForShowWorkspaceQuotas();
+    static HttpRequestDef genRequestDefForShowWorkspaceUserRolesDetail();
     static HttpRequestDef genRequestDefForStartDevServer();
     static HttpRequestDef genRequestDefForStartHyperinstance();
     static HttpRequestDef genRequestDefForStartInferDeployment();

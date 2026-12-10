@@ -9038,6 +9038,35 @@ std::shared_ptr<ShowWorkspaceQuotasResponse> ModelArtsClient::showWorkspaceQuota
 
     return localVarResult;
 }
+std::shared_ptr<ShowWorkspaceUserRolesDetailResponse> ModelArtsClient::showWorkspaceUserRolesDetail(ShowWorkspaceUserRolesDetailRequest &request)
+{
+    std::string localVarPath = "/v1/{project_id}/workspaces/users/roles";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowWorkspaceUserRolesDetail());
+
+    std::shared_ptr<ShowWorkspaceUserRolesDetailResponse> localVarResult = std::make_shared<ShowWorkspaceUserRolesDetailResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
 std::shared_ptr<StartDevServerResponse> ModelArtsClient::startDevServer(StartDevServerRequest &request)
 {
     std::string localVarPath = "/v1/{project_id}/dev-servers/{id}/start";

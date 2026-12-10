@@ -553,6 +553,8 @@
 #include <huaweicloud/modelarts/v1/model/ShowWorkspaceQuotasResponse.h>
 #include <huaweicloud/modelarts/v1/model/ShowWorkspaceRequest.h>
 #include <huaweicloud/modelarts/v1/model/ShowWorkspaceResponse.h>
+#include <huaweicloud/modelarts/v1/model/ShowWorkspaceUserRolesDetailRequest.h>
+#include <huaweicloud/modelarts/v1/model/ShowWorkspaceUserRolesDetailResponse.h>
 #include <huaweicloud/modelarts/v1/model/StartDevServerRequest.h>
 #include <huaweicloud/modelarts/v1/model/StartDevServerResponse.h>
 #include <huaweicloud/modelarts/v1/model/StartHyperinstanceRequest.h>
@@ -2700,6 +2702,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ShowWorkspaceQuotasResponse> showWorkspaceQuotas(
         ShowWorkspaceQuotasRequest &request
+    );
+    // 查询用户角色信息
+    //
+    // 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<ShowWorkspaceUserRolesDetailResponse> showWorkspaceUserRolesDetail(
+        ShowWorkspaceUserRolesDetailRequest &request
     );
     // 启动Lite Server实例
     //

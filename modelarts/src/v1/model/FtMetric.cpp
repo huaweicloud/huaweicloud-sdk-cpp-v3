@@ -28,8 +28,10 @@ FtMetric::FtMetric()
     xAxis_ = "";
     xAxisIsSet_ = false;
     tagsIsSet_ = false;
+    tabsIsSet_ = false;
     unit_ = "";
     unitIsSet_ = false;
+    i18nIsSet_ = false;
     dataIsSet_ = false;
 }
 
@@ -70,8 +72,14 @@ web::json::value FtMetric::toJson() const
     if(tagsIsSet_) {
         val[utility::conversions::to_string_t("tags")] = ModelBase::toJson(tags_);
     }
+    if(tabsIsSet_) {
+        val[utility::conversions::to_string_t("tabs")] = ModelBase::toJson(tabs_);
+    }
     if(unitIsSet_) {
         val[utility::conversions::to_string_t("unit")] = ModelBase::toJson(unit_);
+    }
+    if(i18nIsSet_) {
+        val[utility::conversions::to_string_t("i18n")] = ModelBase::toJson(i18n_);
     }
     if(dataIsSet_) {
         val[utility::conversions::to_string_t("data")] = ModelBase::toJson(data_);
@@ -164,6 +172,15 @@ bool FtMetric::fromJson(const web::json::value& val)
             setTags(refVal);
         }
     }
+    if(val.has_field(utility::conversions::to_string_t("tabs"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("tabs"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setTabs(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("unit"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("unit"));
         if(!fieldValue.is_null())
@@ -171,6 +188,15 @@ bool FtMetric::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUnit(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("i18n"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("i18n"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<Extend> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setI18n(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("data"))) {
@@ -375,6 +401,27 @@ void FtMetric::unsettags()
     tagsIsSet_ = false;
 }
 
+std::vector<std::string>& FtMetric::getTabs()
+{
+    return tabs_;
+}
+
+void FtMetric::setTabs(const std::vector<std::string>& value)
+{
+    tabs_ = value;
+    tabsIsSet_ = true;
+}
+
+bool FtMetric::tabsIsSet() const
+{
+    return tabsIsSet_;
+}
+
+void FtMetric::unsettabs()
+{
+    tabsIsSet_ = false;
+}
+
 std::string FtMetric::getUnit() const
 {
     return unit_;
@@ -394,6 +441,27 @@ bool FtMetric::unitIsSet() const
 void FtMetric::unsetunit()
 {
     unitIsSet_ = false;
+}
+
+std::vector<Extend>& FtMetric::getI18n()
+{
+    return i18n_;
+}
+
+void FtMetric::setI18n(const std::vector<Extend>& value)
+{
+    i18n_ = value;
+    i18nIsSet_ = true;
+}
+
+bool FtMetric::i18nIsSet() const
+{
+    return i18nIsSet_;
+}
+
+void FtMetric::unseti18n()
+{
+    i18nIsSet_ = false;
 }
 
 Object FtMetric::getData() const

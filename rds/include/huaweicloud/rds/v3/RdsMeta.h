@@ -66,6 +66,7 @@ public:
     static HttpRequestDef genRequestDefForListAuditlogs();
     static HttpRequestDef genRequestDefForListAutoScalingHistory();
     static HttpRequestDef genRequestDefForListAutoScalingPolicy();
+    static HttpRequestDef genRequestDefForListAvailableManagementIpCidr();
     static HttpRequestDef genRequestDefForListBackupTransfers();
     static HttpRequestDef genRequestDefForListBackups();
     static HttpRequestDef genRequestDefForListCollations();

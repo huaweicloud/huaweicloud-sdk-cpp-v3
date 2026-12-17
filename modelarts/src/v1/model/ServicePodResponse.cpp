@@ -28,6 +28,8 @@ ServicePodResponse::ServicePodResponse()
     updateTimeIsSet_ = false;
     podRoleName_ = "";
     podRoleNameIsSet_ = false;
+    podIp_ = "";
+    podIpIsSet_ = false;
 }
 
 ServicePodResponse::~ServicePodResponse() = default;
@@ -63,6 +65,9 @@ web::json::value ServicePodResponse::toJson() const
     }
     if(podRoleNameIsSet_) {
         val[utility::conversions::to_string_t("pod_role_name")] = ModelBase::toJson(podRoleName_);
+    }
+    if(podIpIsSet_) {
+        val[utility::conversions::to_string_t("pod_ip")] = ModelBase::toJson(podIp_);
     }
 
     return val;
@@ -141,6 +146,15 @@ bool ServicePodResponse::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPodRoleName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("pod_ip"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("pod_ip"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPodIp(refVal);
         }
     }
     return ok;
@@ -313,6 +327,27 @@ bool ServicePodResponse::podRoleNameIsSet() const
 void ServicePodResponse::unsetpodRoleName()
 {
     podRoleNameIsSet_ = false;
+}
+
+std::string ServicePodResponse::getPodIp() const
+{
+    return podIp_;
+}
+
+void ServicePodResponse::setPodIp(const std::string& value)
+{
+    podIp_ = value;
+    podIpIsSet_ = true;
+}
+
+bool ServicePodResponse::podIpIsSet() const
+{
+    return podIpIsSet_;
+}
+
+void ServicePodResponse::unsetpodIp()
+{
+    podIpIsSet_ = false;
 }
 
 }

@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -39,7 +40,7 @@ public:
     /// DataVolumesReq members
 
     /// <summary>
-    /// **参数解释**：动态挂载存储类型。 **约束限制**：不涉及。 **取值范围**：枚举类型，取值如下： - OBS：对象存储服务 - OBSFS：并行文件系统PFS - EFS：高性能弹性文件服务SFS Turbo  **默认取值**：无。
+    /// **参数解释**：动态挂载存储类型。 **约束限制**：不涉及。 **取值范围**：枚举类型，取值如下： - OBS：对象存储OBS - 对象桶 - OBSFS：对象存储OBS - 并行文件系统  **默认取值**：无。
     /// </summary>
 
     std::string getCategory() const;
@@ -57,7 +58,7 @@ public:
     void setMountPath(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：存储路径，示例：obs://modelarts/notebook/ 或 da669f6e-5591-4c10-b2a7-18d053a75677.sfsturbo.internal:/notebook。 **约束限制**：并行文件系统PFS 或 高性能弹性文件服务SFS Turbo中合法的挂载路径。 **取值范围**：限制长度为256个字符。 **默认取值**：不涉及。
+    /// **参数解释**：存储路径，示例：obs://modelarts/notebook/ **约束限制**：并行文件系统中合法的挂载路径。 **取值范围**：限制长度为256个字符。 **默认取值**：不涉及。
     /// </summary>
 
     std::string getUri() const;
@@ -74,6 +75,24 @@ public:
     void unsetefsId();
     void setEfsId(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：是否以只读方式挂载。true：挂载点只读; false：挂载点可读写。 **约束限制**：不涉及。 **默认取值**：无。
+    /// </summary>
+
+    bool isReadOnly() const;
+    bool readOnlyIsSet() const;
+    void unsetreadOnly();
+    void setReadOnly(bool value);
+
+    /// <summary>
+    /// **参数解释**：挂载参数列表。 **约束限制**：不涉及。 **默认取值**：无。
+    /// </summary>
+
+    std::vector<std::string>& getMountOptions();
+    bool mountOptionsIsSet() const;
+    void unsetmountOptions();
+    void setMountOptions(const std::vector<std::string>& value);
+
 
 protected:
     std::string category_;
@@ -84,6 +103,10 @@ protected:
     bool uriIsSet_;
     std::string efsId_;
     bool efsIdIsSet_;
+    bool readOnly_;
+    bool readOnlyIsSet_;
+    std::vector<std::string> mountOptions_;
+    bool mountOptionsIsSet_;
 
 };
 

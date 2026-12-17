@@ -10,7 +10,6 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
-#include <cpprest/details/basic_types.h>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -79,19 +78,19 @@ public:
     /// **参数解释：** 创建时间 **取值范围：** 不涉及。
     /// </summary>
 
-    utility::datetime getCreateAt() const;
+    int64_t getCreateAt() const;
     bool createAtIsSet() const;
     void unsetcreateAt();
-    void setCreateAt(const utility::datetime& value);
+    void setCreateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 更新时间 **取值范围：** 不涉及。
     /// </summary>
 
-    utility::datetime getUpdateAt() const;
+    int64_t getUpdateAt() const;
     bool updateAtIsSet() const;
     void unsetupdateAt();
-    void setUpdateAt(const utility::datetime& value);
+    void setUpdateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 部署类型。 **取值范围：** - SINGLE：单机单卡。 - MULTI：多机多卡。
@@ -101,6 +100,33 @@ public:
     bool deployTypeIsSet() const;
     void unsetdeployType();
     void setDeployType(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 此部署版本号下部署的状态。 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getStatus() const;
+    bool statusIsSet() const;
+    void unsetstatus();
+    void setStatus(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+    /// </summary>
+
+    bool isAsyncScheduling() const;
+    bool asyncSchedulingIsSet() const;
+    void unsetasyncScheduling();
+    void setAsyncScheduling(bool value);
+
+    /// <summary>
+    /// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getSchedulerOrder() const;
+    bool schedulerOrderIsSet() const;
+    void unsetschedulerOrder();
+    void setSchedulerOrder(const std::string& value);
 
 
 protected:
@@ -112,12 +138,18 @@ protected:
     bool versionStatusIsSet_;
     std::string description_;
     bool descriptionIsSet_;
-    utility::datetime createAt_;
+    int64_t createAt_;
     bool createAtIsSet_;
-    utility::datetime updateAt_;
+    int64_t updateAt_;
     bool updateAtIsSet_;
     std::string deployType_;
     bool deployTypeIsSet_;
+    std::string status_;
+    bool statusIsSet_;
+    bool asyncScheduling_;
+    bool asyncSchedulingIsSet_;
+    std::string schedulerOrder_;
+    bool schedulerOrderIsSet_;
 
 };
 

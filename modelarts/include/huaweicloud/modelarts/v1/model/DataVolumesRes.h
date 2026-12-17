@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -39,7 +40,7 @@ public:
     /// DataVolumesRes members
 
     /// <summary>
-    /// **参数解释**：存储类型。可选值为OBS/OBSFS/EFS。 **取值范围**：不涉及。
+    /// **参数解释**：存储类型。 **取值范围**：OBS/OBSFS。
     /// </summary>
 
     std::string getCategory() const;
@@ -93,6 +94,15 @@ public:
     void setFailureReason(const std::string& value);
 
     /// <summary>
+    /// **参数解释**：存储挂载类型。 **取值范围**：枚举类型，取值如下：  - STATIC:不支持在实例运行期间挂载以及卸载的存储 - DYNAMIC:支持在实例运行期间挂载以及卸载的存储
+    /// </summary>
+
+    std::string getMountType() const;
+    bool mountTypeIsSet() const;
+    void unsetmountType();
+    void setMountType(const std::string& value);
+
+    /// <summary>
     /// **参数解释**：EFS存储实例ID。 **取值范围**：不涉及。
     /// </summary>
 
@@ -102,13 +112,22 @@ public:
     void setEfsId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：存储挂载类型。 **取值范围**：枚举类型，取值如下：  - STATIC:不支持在实例运行期间挂载以及卸载的存储 - DYNAMIC:支持在实例运行期间挂载以及卸载的存储
+    /// **参数解释**：挂载参数列表。 **取值范围**：不涉及。
     /// </summary>
 
-    std::string getMountType() const;
-    bool mountTypeIsSet() const;
-    void unsetmountType();
-    void setMountType(const std::string& value);
+    std::vector<std::string>& getMountOptions();
+    bool mountOptionsIsSet() const;
+    void unsetmountOptions();
+    void setMountOptions(const std::vector<std::string>& value);
+
+    /// <summary>
+    /// **参数解释**：是否只读。 **取值范围**：不涉及。
+    /// </summary>
+
+    bool isReadOnly() const;
+    bool readOnlyIsSet() const;
+    void unsetreadOnly();
+    void setReadOnly(bool value);
 
 
 protected:
@@ -124,10 +143,14 @@ protected:
     bool uriIsSet_;
     std::string failureReason_;
     bool failureReasonIsSet_;
-    std::string efsId_;
-    bool efsIdIsSet_;
     std::string mountType_;
     bool mountTypeIsSet_;
+    std::string efsId_;
+    bool efsIdIsSet_;
+    std::vector<std::string> mountOptions_;
+    bool mountOptionsIsSet_;
+    bool readOnly_;
+    bool readOnlyIsSet_;
 
 };
 

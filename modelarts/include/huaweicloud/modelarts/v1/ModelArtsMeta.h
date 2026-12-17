@@ -21,6 +21,7 @@ public:
     static HttpRequestDef genRequestDefForBatchBindPoolNodes();
     static HttpRequestDef genRequestDefForBatchCreatePoolTags();
     static HttpRequestDef genRequestDefForBatchCreateServiceOpens();
+    static HttpRequestDef genRequestDefForBatchDeleteInferDeploymentPod();
     static HttpRequestDef genRequestDefForBatchDeleteInferIntranetConnections();
     static HttpRequestDef genRequestDefForBatchDeleteInferServices();
     static HttpRequestDef genRequestDefForBatchDeletePoolNodes();
@@ -32,6 +33,7 @@ public:
     static HttpRequestDef genRequestDefForBatchMigratePoolNodes();
     static HttpRequestDef genRequestDefForBatchRebootPoolNodes();
     static HttpRequestDef genRequestDefForBatchResetPoolNodes();
+    static HttpRequestDef genRequestDefForBatchResizeEvaluatePoolNodes();
     static HttpRequestDef genRequestDefForBatchResizePoolNodes();
     static HttpRequestDef genRequestDefForBatchUnbindInferApiKeys();
     static HttpRequestDef genRequestDefForBatchUnlockPoolNodes();
@@ -95,6 +97,7 @@ public:
     static HttpRequestDef genRequestDefForDeleteInferServiceTag();
     static HttpRequestDef genRequestDefForDeleteNetwork();
     static HttpRequestDef genRequestDefForDeleteNodePool();
+    static HttpRequestDef genRequestDefForDeletePlugin();
     static HttpRequestDef genRequestDefForDeletePool();
     static HttpRequestDef genRequestDefForDeleteTrainJobTags();
     static HttpRequestDef genRequestDefForDeleteTrainingExperiment();
@@ -180,12 +183,14 @@ public:
     static HttpRequestDef genRequestDefForPatchNetwork();
     static HttpRequestDef genRequestDefForPatchNodeConfig();
     static HttpRequestDef genRequestDefForPatchNodePool();
+    static HttpRequestDef genRequestDefForPatchPlugin();
     static HttpRequestDef genRequestDefForPatchPool();
     static HttpRequestDef genRequestDefForPublishFtArtifacts();
     static HttpRequestDef genRequestDefForQueryHyperinstanceTags();
     static HttpRequestDef genRequestDefForRebootDevServer();
     static HttpRequestDef genRequestDefForRegisterImage();
     static HttpRequestDef genRequestDefForReinstallDevServerOS();
+    static HttpRequestDef genRequestDefForRetryEnablePoolScope();
     static HttpRequestDef genRequestDefForScaleDownHyperinstance();
     static HttpRequestDef genRequestDefForScaleUpHyperinstance();
     static HttpRequestDef genRequestDefForShowAlgorithmByUuid();
@@ -212,7 +217,9 @@ public:
     static HttpRequestDef genRequestDefForShowInferDeploymentVersion();
     static HttpRequestDef genRequestDefForShowInferService();
     static HttpRequestDef genRequestDefForShowInferServiceCluster();
+    static HttpRequestDef genRequestDefForShowInferServiceExecution();
     static HttpRequestDef genRequestDefForShowInferServiceTags();
+    static HttpRequestDef genRequestDefForShowJob();
     static HttpRequestDef genRequestDefForShowNetwork();
     static HttpRequestDef genRequestDefForShowNetworkAvailableIp();
     static HttpRequestDef genRequestDefForShowNodeConfigTemplate();
@@ -220,15 +227,18 @@ public:
     static HttpRequestDef genRequestDefForShowOrder();
     static HttpRequestDef genRequestDefForShowOsConfig();
     static HttpRequestDef genRequestDefForShowOsQuota();
+    static HttpRequestDef genRequestDefForShowPlugin();
     static HttpRequestDef genRequestDefForShowPluginTemplate();
     static HttpRequestDef genRequestDefForShowPool();
     static HttpRequestDef genRequestDefForShowPoolMonitor();
+    static HttpRequestDef genRequestDefForShowPoolNetworkTopology();
     static HttpRequestDef genRequestDefForShowPoolNode();
     static HttpRequestDef genRequestDefForShowPoolNodeConfig();
     static HttpRequestDef genRequestDefForShowPoolNodeConfigTemplate();
     static HttpRequestDef genRequestDefForShowPoolRuntimeMetrics();
     static HttpRequestDef genRequestDefForShowPoolStatistics();
     static HttpRequestDef genRequestDefForShowPoolTags();
+    static HttpRequestDef genRequestDefForShowResourceFlavor();
     static HttpRequestDef genRequestDefForShowSaveImageJob();
     static HttpRequestDef genRequestDefForShowSearchAlgorithms();
     static HttpRequestDef genRequestDefForShowTrainJobTags();
@@ -268,6 +278,7 @@ public:
     static HttpRequestDef genRequestDefForUpdateInferDeploymentScale();
     static HttpRequestDef genRequestDefForUpdateInferIntranetConnection();
     static HttpRequestDef genRequestDefForUpdateInferService();
+    static HttpRequestDef genRequestDefForUpdatePoolTags();
     static HttpRequestDef genRequestDefForUpdateWorkspace();
     static HttpRequestDef genRequestDefForUpdateWorkspaceQuotas();
     static HttpRequestDef genRequestDefForValidateAuthorization();

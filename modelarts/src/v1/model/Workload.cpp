@@ -35,6 +35,7 @@ Workload::Workload()
     userName_ = "";
     userNameIsSet_ = false;
     resourceRequirementIsSet_ = false;
+    resourceRequirementListIsSet_ = false;
     priority_ = "";
     priorityIsSet_ = false;
     runningDuration_ = 0;
@@ -97,6 +98,9 @@ web::json::value Workload::toJson() const
     }
     if(resourceRequirementIsSet_) {
         val[utility::conversions::to_string_t("resourceRequirement")] = ModelBase::toJson(resourceRequirement_);
+    }
+    if(resourceRequirementListIsSet_) {
+        val[utility::conversions::to_string_t("resourceRequirementList")] = ModelBase::toJson(resourceRequirementList_);
     }
     if(priorityIsSet_) {
         val[utility::conversions::to_string_t("priority")] = ModelBase::toJson(priority_);
@@ -235,6 +239,15 @@ bool Workload::fromJson(const web::json::value& val)
             Workload_resourceRequirement refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setResourceRequirement(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("resourceRequirementList"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("resourceRequirementList"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<WorkloadResourceRequirement> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setResourceRequirementList(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("priority"))) {
@@ -563,6 +576,27 @@ bool Workload::resourceRequirementIsSet() const
 void Workload::unsetresourceRequirement()
 {
     resourceRequirementIsSet_ = false;
+}
+
+std::vector<WorkloadResourceRequirement>& Workload::getResourceRequirementList()
+{
+    return resourceRequirementList_;
+}
+
+void Workload::setResourceRequirementList(const std::vector<WorkloadResourceRequirement>& value)
+{
+    resourceRequirementList_ = value;
+    resourceRequirementListIsSet_ = true;
+}
+
+bool Workload::resourceRequirementListIsSet() const
+{
+    return resourceRequirementListIsSet_;
+}
+
+void Workload::unsetresourceRequirementList()
+{
+    resourceRequirementListIsSet_ = false;
 }
 
 std::string Workload::getPriority() const

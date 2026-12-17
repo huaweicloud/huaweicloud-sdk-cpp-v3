@@ -22,6 +22,10 @@ NodeResource::NodeResource()
     huaweiComAscendSnt3IsSet_ = false;
     huaweiComAscendSnt9_ = "";
     huaweiComAscendSnt9IsSet_ = false;
+    huaweiComAscend1980_ = "";
+    huaweiComAscend1980IsSet_ = false;
+    card_ = "";
+    cardIsSet_ = false;
 }
 
 NodeResource::~NodeResource() = default;
@@ -48,6 +52,12 @@ web::json::value NodeResource::toJson() const
     }
     if(huaweiComAscendSnt9IsSet_) {
         val[utility::conversions::to_string_t("huawei.com/ascend-snt9")] = ModelBase::toJson(huaweiComAscendSnt9_);
+    }
+    if(huaweiComAscend1980IsSet_) {
+        val[utility::conversions::to_string_t("huawei.com/ascend-1980")] = ModelBase::toJson(huaweiComAscend1980_);
+    }
+    if(cardIsSet_) {
+        val[utility::conversions::to_string_t("card")] = ModelBase::toJson(card_);
     }
 
     return val;
@@ -99,6 +109,24 @@ bool NodeResource::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setHuaweiComAscendSnt9(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("huawei.com/ascend-1980"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("huawei.com/ascend-1980"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setHuaweiComAscend1980(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("card"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("card"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setCard(refVal);
         }
     }
     return ok;
@@ -208,6 +236,48 @@ bool NodeResource::huaweiComAscendSnt9IsSet() const
 void NodeResource::unsethuaweiComAscendSnt9()
 {
     huaweiComAscendSnt9IsSet_ = false;
+}
+
+std::string NodeResource::getHuaweiComAscend1980() const
+{
+    return huaweiComAscend1980_;
+}
+
+void NodeResource::setHuaweiComAscend1980(const std::string& value)
+{
+    huaweiComAscend1980_ = value;
+    huaweiComAscend1980IsSet_ = true;
+}
+
+bool NodeResource::huaweiComAscend1980IsSet() const
+{
+    return huaweiComAscend1980IsSet_;
+}
+
+void NodeResource::unsethuaweiComAscend1980()
+{
+    huaweiComAscend1980IsSet_ = false;
+}
+
+std::string NodeResource::getCard() const
+{
+    return card_;
+}
+
+void NodeResource::setCard(const std::string& value)
+{
+    card_ = value;
+    cardIsSet_ = true;
+}
+
+bool NodeResource::cardIsSet() const
+{
+    return cardIsSet_;
+}
+
+void NodeResource::unsetcard()
+{
+    cardIsSet_ = false;
 }
 
 }

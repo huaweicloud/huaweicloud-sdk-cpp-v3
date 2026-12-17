@@ -39,16 +39,16 @@ public:
     /// ListInferDeploymentPodEventsRequest members
 
     /// <summary>
-    /// **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
     /// </summary>
 
-    std::string getId() const;
-    bool idIsSet() const;
-    void unsetid();
-    void setId(const std::string& value);
+    std::string getServiceId() const;
+    bool serviceIdIsSet() const;
+    void unsetserviceId();
+    void setServiceId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** \&quot;infer-\&quot;+部署id，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getDeploymentName() const;
@@ -94,8 +94,8 @@ public:
 
 
 protected:
-    std::string id_;
-    bool idIsSet_;
+    std::string serviceId_;
+    bool serviceIdIsSet_;
     std::string deploymentName_;
     bool deploymentNameIsSet_;
     std::string instanceName_;

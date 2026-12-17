@@ -24,10 +24,13 @@ DataVolumesRes::DataVolumesRes()
     uriIsSet_ = false;
     failureReason_ = "";
     failureReasonIsSet_ = false;
-    efsId_ = "";
-    efsIdIsSet_ = false;
     mountType_ = "";
     mountTypeIsSet_ = false;
+    efsId_ = "";
+    efsIdIsSet_ = false;
+    mountOptionsIsSet_ = false;
+    readOnly_ = false;
+    readOnlyIsSet_ = false;
 }
 
 DataVolumesRes::~DataVolumesRes() = default;
@@ -58,11 +61,17 @@ web::json::value DataVolumesRes::toJson() const
     if(failureReasonIsSet_) {
         val[utility::conversions::to_string_t("failure_reason")] = ModelBase::toJson(failureReason_);
     }
+    if(mountTypeIsSet_) {
+        val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    }
     if(efsIdIsSet_) {
         val[utility::conversions::to_string_t("efs_id")] = ModelBase::toJson(efsId_);
     }
-    if(mountTypeIsSet_) {
-        val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
+    }
+    if(readOnlyIsSet_) {
+        val[utility::conversions::to_string_t("read_only")] = ModelBase::toJson(readOnly_);
     }
 
     return val;
@@ -125,6 +134,15 @@ bool DataVolumesRes::fromJson(const web::json::value& val)
             setFailureReason(refVal);
         }
     }
+    if(val.has_field(utility::conversions::to_string_t("mount_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_type"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountType(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("efs_id"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("efs_id"));
         if(!fieldValue.is_null())
@@ -134,13 +152,22 @@ bool DataVolumesRes::fromJson(const web::json::value& val)
             setEfsId(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("mount_type"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_type"));
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setMountType(refVal);
+            setMountOptions(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("read_only"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("read_only"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setReadOnly(refVal);
         }
     }
     return ok;
@@ -273,6 +300,27 @@ void DataVolumesRes::unsetfailureReason()
     failureReasonIsSet_ = false;
 }
 
+std::string DataVolumesRes::getMountType() const
+{
+    return mountType_;
+}
+
+void DataVolumesRes::setMountType(const std::string& value)
+{
+    mountType_ = value;
+    mountTypeIsSet_ = true;
+}
+
+bool DataVolumesRes::mountTypeIsSet() const
+{
+    return mountTypeIsSet_;
+}
+
+void DataVolumesRes::unsetmountType()
+{
+    mountTypeIsSet_ = false;
+}
+
 std::string DataVolumesRes::getEfsId() const
 {
     return efsId_;
@@ -294,25 +342,46 @@ void DataVolumesRes::unsetefsId()
     efsIdIsSet_ = false;
 }
 
-std::string DataVolumesRes::getMountType() const
+std::vector<std::string>& DataVolumesRes::getMountOptions()
 {
-    return mountType_;
+    return mountOptions_;
 }
 
-void DataVolumesRes::setMountType(const std::string& value)
+void DataVolumesRes::setMountOptions(const std::vector<std::string>& value)
 {
-    mountType_ = value;
-    mountTypeIsSet_ = true;
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
 }
 
-bool DataVolumesRes::mountTypeIsSet() const
+bool DataVolumesRes::mountOptionsIsSet() const
 {
-    return mountTypeIsSet_;
+    return mountOptionsIsSet_;
 }
 
-void DataVolumesRes::unsetmountType()
+void DataVolumesRes::unsetmountOptions()
 {
-    mountTypeIsSet_ = false;
+    mountOptionsIsSet_ = false;
+}
+
+bool DataVolumesRes::isReadOnly() const
+{
+    return readOnly_;
+}
+
+void DataVolumesRes::setReadOnly(bool value)
+{
+    readOnly_ = value;
+    readOnlyIsSet_ = true;
+}
+
+bool DataVolumesRes::readOnlyIsSet() const
+{
+    return readOnlyIsSet_;
+}
+
+void DataVolumesRes::unsetreadOnly()
+{
+    readOnlyIsSet_ = false;
 }
 
 }

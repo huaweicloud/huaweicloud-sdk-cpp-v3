@@ -28,6 +28,8 @@ ResourceExtendParams::ResourceExtendParams()
     xParameterPlaneSubnetIsSet_ = false;
     nodePoolName_ = "";
     nodePoolNameIsSet_ = false;
+    hyperinstanceGroup_ = "";
+    hyperinstanceGroupIsSet_ = false;
 }
 
 ResourceExtendParams::~ResourceExtendParams() = default;
@@ -63,6 +65,9 @@ web::json::value ResourceExtendParams::toJson() const
     }
     if(nodePoolNameIsSet_) {
         val[utility::conversions::to_string_t("nodePoolName")] = ModelBase::toJson(nodePoolName_);
+    }
+    if(hyperinstanceGroupIsSet_) {
+        val[utility::conversions::to_string_t("hyperinstanceGroup")] = ModelBase::toJson(hyperinstanceGroup_);
     }
 
     return val;
@@ -141,6 +146,15 @@ bool ResourceExtendParams::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setNodePoolName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("hyperinstanceGroup"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("hyperinstanceGroup"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setHyperinstanceGroup(refVal);
         }
     }
     return ok;
@@ -313,6 +327,27 @@ bool ResourceExtendParams::nodePoolNameIsSet() const
 void ResourceExtendParams::unsetnodePoolName()
 {
     nodePoolNameIsSet_ = false;
+}
+
+std::string ResourceExtendParams::getHyperinstanceGroup() const
+{
+    return hyperinstanceGroup_;
+}
+
+void ResourceExtendParams::setHyperinstanceGroup(const std::string& value)
+{
+    hyperinstanceGroup_ = value;
+    hyperinstanceGroupIsSet_ = true;
+}
+
+bool ResourceExtendParams::hyperinstanceGroupIsSet() const
+{
+    return hyperinstanceGroupIsSet_;
+}
+
+void ResourceExtendParams::unsethyperinstanceGroup()
+{
+    hyperinstanceGroupIsSet_ = false;
 }
 
 }

@@ -13,6 +13,7 @@ namespace Model {
 NetworkConnection::NetworkConnection()
 {
     peerConnectionListIsSet_ = false;
+    sfsTurboConnectionListIsSet_ = false;
 }
 
 NetworkConnection::~NetworkConnection() = default;
@@ -28,6 +29,9 @@ web::json::value NetworkConnection::toJson() const
     if(peerConnectionListIsSet_) {
         val[utility::conversions::to_string_t("peerConnectionList")] = ModelBase::toJson(peerConnectionList_);
     }
+    if(sfsTurboConnectionListIsSet_) {
+        val[utility::conversions::to_string_t("sfsTurboConnectionList")] = ModelBase::toJson(sfsTurboConnectionList_);
+    }
 
     return val;
 }
@@ -42,6 +46,15 @@ bool NetworkConnection::fromJson(const web::json::value& val)
             std::vector<PeerConnectionItem> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPeerConnectionList(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("sfsTurboConnectionList"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("sfsTurboConnectionList"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<SfsTurboConnectionItem> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setSfsTurboConnectionList(refVal);
         }
     }
     return ok;
@@ -67,6 +80,27 @@ bool NetworkConnection::peerConnectionListIsSet() const
 void NetworkConnection::unsetpeerConnectionList()
 {
     peerConnectionListIsSet_ = false;
+}
+
+std::vector<SfsTurboConnectionItem>& NetworkConnection::getSfsTurboConnectionList()
+{
+    return sfsTurboConnectionList_;
+}
+
+void NetworkConnection::setSfsTurboConnectionList(const std::vector<SfsTurboConnectionItem>& value)
+{
+    sfsTurboConnectionList_ = value;
+    sfsTurboConnectionListIsSet_ = true;
+}
+
+bool NetworkConnection::sfsTurboConnectionListIsSet() const
+{
+    return sfsTurboConnectionListIsSet_;
+}
+
+void NetworkConnection::unsetsfsTurboConnectionList()
+{
+    sfsTurboConnectionListIsSet_ = false;
 }
 
 }

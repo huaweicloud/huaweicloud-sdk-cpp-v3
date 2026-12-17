@@ -40,7 +40,7 @@ public:
     /// TagCondition members
 
     /// <summary>
-    /// 防护动作
+    /// 用户标识字段，其值固定为referer。
     /// </summary>
 
     std::string getCategory() const;
@@ -49,7 +49,7 @@ public:
     void setCategory(const std::string& value);
 
     /// <summary>
-    /// 字段内容
+    /// 用户标识字段内容。
     /// </summary>
 
     std::vector<std::string>& getContents();

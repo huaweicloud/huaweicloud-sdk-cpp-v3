@@ -37,6 +37,9 @@
 #include <huaweicloud/rds/v3/model/BatchTagAddActionResponse.h>
 #include <huaweicloud/rds/v3/model/BatchTagDelActionRequest.h>
 #include <huaweicloud/rds/v3/model/BatchTagDelActionResponse.h>
+#include <huaweicloud/rds/v3/model/BatchUpgradeInstancesRequest.h>
+#include <huaweicloud/rds/v3/model/BatchUpgradeInstancesResponse.h>
+#include <huaweicloud/rds/v3/model/BatchUpgradeRequestBody.h>
 #include <huaweicloud/rds/v3/model/BindEipRequest.h>
 #include <huaweicloud/rds/v3/model/BinlogClearPolicyRequestBody.h>
 #include <huaweicloud/rds/v3/model/ChangeBackupConfigRequest.h>
@@ -1083,6 +1086,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<BatchTagDelActionResponse> batchTagDelAction(
         BatchTagDelActionRequest &request
+    );
+    // 批量小版本升级
+    //
+    // 批量升级实例的小版本。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<BatchUpgradeInstancesResponse> batchUpgradeInstances(
+        BatchUpgradeInstancesRequest &request
     );
     // 切换实例备份方式（PostgreSQL）
     //
@@ -2501,9 +2512,9 @@ public:
     std::shared_ptr<ShowTaskDetailResponse> showTaskDetail(
         ShowTaskDetailRequest &request
     );
-    // 根据实例id查询sqlserver TDE状态
+    // 根据实例id查询TDE状态
     //
-    // 根据实例id查询sqlserver TDE状态
+    // 根据实例id查询TDE状态
     // 
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ShowTdeStatusResponse> showTdeStatus(
@@ -2757,9 +2768,9 @@ public:
     std::shared_ptr<UpdateSqlLimitResponse> updateSqlLimit(
         UpdateSqlLimitRequest &request
     );
-    // sqlserverTDE开关
+    // TDE开关
     //
-    // sqlserverTDE开关。
+    // TDE开关。
     // 
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<UpdateTdeStatusResponse> updateTdeStatus(

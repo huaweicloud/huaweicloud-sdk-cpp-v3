@@ -10,7 +10,9 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/modelarts/v1/model/WorkloadInfo.h>
+#include <huaweicloud/modelarts/v1/model/RemainingAvailable.h>
 #include <huaweicloud/modelarts/v1/model/Available.h>
+#include <huaweicloud/modelarts/v1/model/ParentRemainingAvailable.h>
 #include <huaweicloud/modelarts/v1/model/Allocated.h>
 #include <huaweicloud/modelarts/v1/model/Capacity.h>
 
@@ -77,6 +79,24 @@ public:
     void unsetworkload();
     void setWorkload(const WorkloadInfo& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    RemainingAvailable getRemainingAvailable() const;
+    bool remainingAvailableIsSet() const;
+    void unsetremainingAvailable();
+    void setRemainingAvailable(const RemainingAvailable& value);
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    ParentRemainingAvailable getParentRemainingAvailable() const;
+    bool parentRemainingAvailableIsSet() const;
+    void unsetparentRemainingAvailable();
+    void setParentRemainingAvailable(const ParentRemainingAvailable& value);
+
 
 protected:
     Allocated allocated_;
@@ -87,6 +107,10 @@ protected:
     bool availableIsSet_;
     WorkloadInfo workload_;
     bool workloadIsSet_;
+    RemainingAvailable remainingAvailable_;
+    bool remainingAvailableIsSet_;
+    ParentRemainingAvailable parentRemainingAvailable_;
+    bool parentRemainingAvailableIsSet_;
 
 };
 

@@ -47,10 +47,21 @@ public:
     void unsetosModelartsFlavorImageFilter();
     void setOsModelartsFlavorImageFilter(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：资源规格额外挂载磁盘的约束信息。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getOsModelartsResourceflavorVolumeConfigs() const;
+    bool osModelartsResourceflavorVolumeConfigsIsSet() const;
+    void unsetosModelartsResourceflavorVolumeConfigs();
+    void setOsModelartsResourceflavorVolumeConfigs(const std::string& value);
+
 
 protected:
     std::string osModelartsFlavorImageFilter_;
     bool osModelartsFlavorImageFilterIsSet_;
+    std::string osModelartsResourceflavorVolumeConfigs_;
+    bool osModelartsResourceflavorVolumeConfigsIsSet_;
 
 };
 

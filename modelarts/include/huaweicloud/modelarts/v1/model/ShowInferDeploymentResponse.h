@@ -9,11 +9,11 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/AdvancedConfigResponse.h>
 #include <huaweicloud/modelarts/v1/model/DeploymentTaskLimit.h>
 #include <huaweicloud/modelarts/v1/model/UnitConfig.h>
 #include <string>
 #include <cpprest/details/basic_types.h>
-#include <huaweicloud/modelarts/v1/model/AdvancedConfig.h>
 #include <huaweicloud/modelarts/v1/model/GroupModel.h>
 #include <huaweicloud/modelarts/v1/model/FrozenInfo.h>
 #include <vector>
@@ -256,10 +256,10 @@ public:
     /// 
     /// </summary>
 
-    AdvancedConfig getAdvancedConfig() const;
+    AdvancedConfigResponse getAdvancedConfig() const;
     bool advancedConfigIsSet() const;
     void unsetadvancedConfig();
-    void setAdvancedConfig(const AdvancedConfig& value);
+    void setAdvancedConfig(const AdvancedConfigResponse& value);
 
     /// <summary>
     /// **参数解释：** 是否开启镜像流量。 **取值范围：** 不涉及。
@@ -289,7 +289,7 @@ public:
     void setUserName(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 委托名称。 **取值范围：** 不涉及。
+    /// **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
     /// </summary>
 
     std::string getAgencyName() const;
@@ -328,19 +328,37 @@ public:
     /// **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字
     /// </summary>
 
-    utility::datetime getCreateAt() const;
+    int64_t getCreateAt() const;
     bool createAtIsSet() const;
     void unsetcreateAt();
-    void setCreateAt(const utility::datetime& value);
+    void setCreateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字。
     /// </summary>
 
-    utility::datetime getUpdateAt() const;
+    int64_t getUpdateAt() const;
     bool updateAtIsSet() const;
     void unsetupdateAt();
-    void setUpdateAt(const utility::datetime& value);
+    void setUpdateAt(int64_t value);
+
+    /// <summary>
+    /// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+    /// </summary>
+
+    bool isAsyncScheduling() const;
+    bool asyncSchedulingIsSet() const;
+    void unsetasyncScheduling();
+    void setAsyncScheduling(bool value);
+
+    /// <summary>
+    /// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getSchedulerOrder() const;
+    bool schedulerOrderIsSet() const;
+    void unsetschedulerOrder();
+    void setSchedulerOrder(const std::string& value);
 
 
 protected:
@@ -390,7 +408,7 @@ protected:
     bool unitConfigsIsSet_;
     GroupModel model_;
     bool modelIsSet_;
-    AdvancedConfig advancedConfig_;
+    AdvancedConfigResponse advancedConfig_;
     bool advancedConfigIsSet_;
     bool mirrorTrafficEnable_;
     bool mirrorTrafficEnableIsSet_;
@@ -406,10 +424,14 @@ protected:
     bool deploymentTaskLimitIsSet_;
     std::vector<FrozenInfo> frozenInfos_;
     bool frozenInfosIsSet_;
-    utility::datetime createAt_;
+    int64_t createAt_;
     bool createAtIsSet_;
-    utility::datetime updateAt_;
+    int64_t updateAt_;
     bool updateAtIsSet_;
+    bool asyncScheduling_;
+    bool asyncSchedulingIsSet_;
+    std::string schedulerOrder_;
+    bool schedulerOrderIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

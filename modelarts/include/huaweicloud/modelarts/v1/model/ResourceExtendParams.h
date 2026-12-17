@@ -110,6 +110,15 @@ public:
     void unsetnodePoolName();
     void setNodePoolName(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：支持的指定超平面网络，非超节点时不涉及。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getHyperinstanceGroup() const;
+    bool hyperinstanceGroupIsSet() const;
+    void unsethyperinstanceGroup();
+    void setHyperinstanceGroup(const std::string& value);
+
 
 protected:
     std::string dockerBaseSize_;
@@ -128,6 +137,8 @@ protected:
     bool xParameterPlaneSubnetIsSet_;
     std::string nodePoolName_;
     bool nodePoolNameIsSet_;
+    std::string hyperinstanceGroup_;
+    bool hyperinstanceGroupIsSet_;
 
 };
 

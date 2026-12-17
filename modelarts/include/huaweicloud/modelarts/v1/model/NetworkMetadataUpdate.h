@@ -9,6 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/NetworkUpdateLabels.h>
 #include <huaweicloud/modelarts/v1/model/NetworkMetadataAnnotations.h>
 
 namespace HuaweiCloud {
@@ -47,10 +48,21 @@ public:
     void unsetannotations();
     void setAnnotations(const NetworkMetadataAnnotations& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    NetworkUpdateLabels getLabels() const;
+    bool labelsIsSet() const;
+    void unsetlabels();
+    void setLabels(const NetworkUpdateLabels& value);
+
 
 protected:
     NetworkMetadataAnnotations annotations_;
     bool annotationsIsSet_;
+    NetworkUpdateLabels labels_;
+    bool labelsIsSet_;
 
 };
 

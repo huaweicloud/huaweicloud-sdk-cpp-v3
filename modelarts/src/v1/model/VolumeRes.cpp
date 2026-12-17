@@ -34,6 +34,7 @@ VolumeRes::VolumeRes()
     uriIsSet_ = false;
     mountType_ = "";
     mountTypeIsSet_ = false;
+    mountOptionsIsSet_ = false;
 }
 
 VolumeRes::~VolumeRes() = default;
@@ -78,6 +79,9 @@ web::json::value VolumeRes::toJson() const
     }
     if(mountTypeIsSet_) {
         val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    }
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
     }
 
     return val;
@@ -183,6 +187,15 @@ bool VolumeRes::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMountType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountOptions(refVal);
         }
     }
     return ok;
@@ -418,6 +431,27 @@ bool VolumeRes::mountTypeIsSet() const
 void VolumeRes::unsetmountType()
 {
     mountTypeIsSet_ = false;
+}
+
+std::vector<std::string>& VolumeRes::getMountOptions()
+{
+    return mountOptions_;
+}
+
+void VolumeRes::setMountOptions(const std::vector<std::string>& value)
+{
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
+}
+
+bool VolumeRes::mountOptionsIsSet() const
+{
+    return mountOptionsIsSet_;
+}
+
+void VolumeRes::unsetmountOptions()
+{
+    mountOptionsIsSet_ = false;
 }
 
 }

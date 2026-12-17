@@ -15,6 +15,7 @@
 #include <huaweicloud/modelarts/v1/model/DataVolumeItem.h>
 #include <huaweicloud/modelarts/v1/model/VolumeGroupConfig.h>
 #include <string>
+#include <huaweicloud/modelarts/v1/model/IdleAutoRecovery.h>
 #include <huaweicloud/modelarts/v1/model/NodeNetwork.h>
 #include <vector>
 #include <huaweicloud/modelarts/v1/model/ResourceExtendParams.h>
@@ -185,6 +186,24 @@ public:
     void unsetos();
     void setOs(const Os& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    IdleAutoRecovery getAutoRecovery() const;
+    bool autoRecoveryIsSet() const;
+    void unsetautoRecovery();
+    void setAutoRecovery(const IdleAutoRecovery& value);
+
+    /// <summary>
+    /// **参数解释**：资源规格对应芯片的版本（如 a5-e），取自 ResourceFlavor 的 XPU.Variant。 **约束限制**：仅用于接口返回展示，不落 CR；创建/更新节点池请求中传入会被忽略。 **取值范围**：不涉及。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getVariant() const;
+    bool variantIsSet() const;
+    void unsetvariant();
+    void setVariant(const std::string& value);
+
 
 protected:
     std::string flavor_;
@@ -217,6 +236,10 @@ protected:
     bool volumeGroupConfigsIsSet_;
     Os os_;
     bool osIsSet_;
+    IdleAutoRecovery autoRecovery_;
+    bool autoRecoveryIsSet_;
+    std::string variant_;
+    bool variantIsSet_;
 
 };
 

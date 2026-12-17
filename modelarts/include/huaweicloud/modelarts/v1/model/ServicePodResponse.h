@@ -110,6 +110,15 @@ public:
     void unsetpodRoleName();
     void setPodRoleName(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** pod IP地址。 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getPodIp() const;
+    bool podIpIsSet() const;
+    void unsetpodIp();
+    void setPodIp(const std::string& value);
+
 
 protected:
     std::string podId_;
@@ -128,6 +137,8 @@ protected:
     bool updateTimeIsSet_;
     std::string podRoleName_;
     bool podRoleNameIsSet_;
+    std::string podIp_;
+    bool podIpIsSet_;
 
 };
 

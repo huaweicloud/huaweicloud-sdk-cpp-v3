@@ -18,6 +18,8 @@ Value::Value()
     memoryIsSet_ = false;
     tnt004_ = "";
     tnt004IsSet_ = false;
+    card_ = "";
+    cardIsSet_ = false;
 }
 
 Value::~Value() = default;
@@ -38,6 +40,9 @@ web::json::value Value::toJson() const
     }
     if(tnt004IsSet_) {
         val[utility::conversions::to_string_t("tnt004")] = ModelBase::toJson(tnt004_);
+    }
+    if(cardIsSet_) {
+        val[utility::conversions::to_string_t("card")] = ModelBase::toJson(card_);
     }
 
     return val;
@@ -71,6 +76,15 @@ bool Value::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setTnt004(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("card"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("card"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setCard(refVal);
         }
     }
     return ok;
@@ -138,6 +152,27 @@ bool Value::tnt004IsSet() const
 void Value::unsettnt004()
 {
     tnt004IsSet_ = false;
+}
+
+std::string Value::getCard() const
+{
+    return card_;
+}
+
+void Value::setCard(const std::string& value)
+{
+    card_ = value;
+    cardIsSet_ = true;
+}
+
+bool Value::cardIsSet() const
+{
+    return cardIsSet_;
+}
+
+void Value::unsetcard()
+{
+    cardIsSet_ = false;
 }
 
 }

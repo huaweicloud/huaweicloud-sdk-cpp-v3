@@ -232,6 +232,24 @@ public:
     void unsetscheduleStrategy();
     void setScheduleStrategy(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。注意：如果当前部署的状态是（运行中、告警、异常），则不允许修改该参数。 **取值范围：** 不涉及。
+    /// </summary>
+
+    bool isAsyncScheduling() const;
+    bool asyncSchedulingIsSet() const;
+    void unsetasyncScheduling();
+    void setAsyncScheduling(bool value);
+
+    /// <summary>
+    /// **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问；为空则回退至操作人个人委托。 **约束限制：** 不填保留原有值。字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getAgencyName() const;
+    bool agencyNameIsSet() const;
+    void unsetagencyName();
+    void setAgencyName(const std::string& value);
+
 
 protected:
     std::string id_;
@@ -276,6 +294,10 @@ protected:
     bool deploymentTaskLimitIsSet_;
     std::string scheduleStrategy_;
     bool scheduleStrategyIsSet_;
+    bool asyncScheduling_;
+    bool asyncSchedulingIsSet_;
+    std::string agencyName_;
+    bool agencyNameIsSet_;
 
 };
 

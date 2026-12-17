@@ -6,15 +6,33 @@
 #include <huaweicloud/core/ClientBuilder.h>
 
 
+#include <huaweicloud/aad/v2/model/AddFrequencyControlRuleRequest.h>
+#include <huaweicloud/aad/v2/model/AddFrequencyControlRuleRequestBody.h>
+#include <huaweicloud/aad/v2/model/AddFrequencyControlRuleResponse.h>
 #include <huaweicloud/aad/v2/model/AddWafWhiteIpRuleRequest.h>
 #include <huaweicloud/aad/v2/model/AddWafWhiteIpRuleResponse.h>
 #include <huaweicloud/aad/v2/model/AddWafWhiteIpRuleV2RequestBody.h>
+#include <huaweicloud/aad/v2/model/BatchDeleteAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/BatchDeleteAdvancedAlarmConfigRequestBody.h>
+#include <huaweicloud/aad/v2/model/BatchDeleteAdvancedAlarmConfigResponse.h>
+#include <huaweicloud/aad/v2/model/BatchDeleteCnadAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/BatchDeleteCnadAdvancedAlarmConfigResponse.h>
 #include <huaweicloud/aad/v2/model/CreateAadDomainRequestBody.h>
+#include <huaweicloud/aad/v2/model/CreateAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/CreateAdvancedAlarmConfigRequestBody.h>
+#include <huaweicloud/aad/v2/model/CreateAdvancedAlarmConfigResponse.h>
+#include <huaweicloud/aad/v2/model/CreateCnadAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/CreateCnadAdvancedAlarmConfigResponse.h>
 #include <huaweicloud/aad/v2/model/CreateDomainRequest.h>
 #include <huaweicloud/aad/v2/model/CreateDomainResponse.h>
+#include <huaweicloud/aad/v2/model/CreateInstanceRequest.h>
+#include <huaweicloud/aad/v2/model/CreateInstanceRequestBody.h>
+#include <huaweicloud/aad/v2/model/CreateInstanceResponse.h>
 #include <huaweicloud/aad/v2/model/DeleteDomainRequest.h>
 #include <huaweicloud/aad/v2/model/DeleteDomainResponse.h>
 #include <huaweicloud/aad/v2/model/DeleteDomainV2RequestBody.h>
+#include <huaweicloud/aad/v2/model/DeleteFrequencyControlRuleRequest.h>
+#include <huaweicloud/aad/v2/model/DeleteFrequencyControlRuleResponse.h>
 #include <huaweicloud/aad/v2/model/DeleteWafWhiteIpRuleRequest.h>
 #include <huaweicloud/aad/v2/model/DeleteWafWhiteIpRuleResponse.h>
 #include <huaweicloud/aad/v2/model/DeleteWafWhiteIpRuleV2RequestBody.h>
@@ -50,6 +68,8 @@
 #include <huaweicloud/aad/v2/model/ListWafWhiteIpRuleResponse.h>
 #include <huaweicloud/aad/v2/model/ListWhiteBlackIpRuleRequest.h>
 #include <huaweicloud/aad/v2/model/ListWhiteBlackIpRuleResponse.h>
+#include <huaweicloud/aad/v2/model/ShowAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/ShowAdvancedAlarmConfigResponse.h>
 #include <huaweicloud/aad/v2/model/ShowAlarmConfigRequest.h>
 #include <huaweicloud/aad/v2/model/ShowAlarmConfigResponse.h>
 #include <huaweicloud/aad/v2/model/ShowDDoSPeakRequest.h>
@@ -68,12 +88,23 @@
 #include <huaweicloud/aad/v2/model/ShowWafPolicyResponse.h>
 #include <huaweicloud/aad/v2/model/ShowWafQpsRequest.h>
 #include <huaweicloud/aad/v2/model/ShowWafQpsResponse.h>
+#include <huaweicloud/aad/v2/model/UpdateAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/UpdateAdvancedAlarmConfigRequestBody.h>
+#include <huaweicloud/aad/v2/model/UpdateAdvancedAlarmConfigResponse.h>
+#include <huaweicloud/aad/v2/model/UpdateCnadAdvancedAlarmConfigRequest.h>
+#include <huaweicloud/aad/v2/model/UpdateCnadAdvancedAlarmConfigResponse.h>
 #include <huaweicloud/aad/v2/model/UpdateDomainConfigRequest.h>
 #include <huaweicloud/aad/v2/model/UpdateDomainConfigRequestBody.h>
 #include <huaweicloud/aad/v2/model/UpdateDomainConfigResponse.h>
 #include <huaweicloud/aad/v2/model/UpdateForwardRuleRequest.h>
 #include <huaweicloud/aad/v2/model/UpdateForwardRuleRequestBody.h>
 #include <huaweicloud/aad/v2/model/UpdateForwardRuleResponse.h>
+#include <huaweicloud/aad/v2/model/UpdateFrequencyControlRuleRequest.h>
+#include <huaweicloud/aad/v2/model/UpdateFrequencyControlRuleRequestBody.h>
+#include <huaweicloud/aad/v2/model/UpdateFrequencyControlRuleResponse.h>
+#include <huaweicloud/aad/v2/model/UpdateInstanceNameRequest.h>
+#include <huaweicloud/aad/v2/model/UpdateInstanceNameRequestBody.h>
+#include <huaweicloud/aad/v2/model/UpdateInstanceNameResponse.h>
 #include <huaweicloud/aad/v2/model/UpgradeInstanceSpecRequest.h>
 #include <huaweicloud/aad/v2/model/UpgradeInstanceSpecResponse.h>
 #include <huaweicloud/aad/v2/model/UpgradeInstanceSpecV2RequestBody.h>
@@ -103,6 +134,14 @@ public:
 
     static ClientBuilder<AadClient> newBuilder();
 
+    // 添加频率控制规则
+    //
+    // 添加频率控制规则。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<AddFrequencyControlRuleResponse> addFrequencyControlRule(
+        AddFrequencyControlRuleRequest &request
+    );
     // 防护策略web-cc黑白名单-创建黑白名单规则
     //
     // 防护策略web-cc黑白名单-创建黑白名单规则
@@ -110,6 +149,38 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<AddWafWhiteIpRuleResponse> addWafWhiteIpRule(
         AddWafWhiteIpRuleRequest &request
+    );
+    // 批量删除高级告警通知配置
+    //
+    // 批量删除高级告警通知配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<BatchDeleteAdvancedAlarmConfigResponse> batchDeleteAdvancedAlarmConfig(
+        BatchDeleteAdvancedAlarmConfigRequest &request
+    );
+    // 批量删除高级高警配置
+    //
+    // 批量删除高级高警配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<BatchDeleteCnadAdvancedAlarmConfigResponse> batchDeleteCnadAdvancedAlarmConfig(
+        BatchDeleteCnadAdvancedAlarmConfigRequest &request
+    );
+    // 创建高级告警通知配置
+    //
+    // 创建高级告警通知配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateAdvancedAlarmConfigResponse> createAdvancedAlarmConfig(
+        CreateAdvancedAlarmConfigRequest &request
+    );
+    // 设置高级告警配置
+    //
+    // 设置告警配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateCnadAdvancedAlarmConfigResponse> createCnadAdvancedAlarmConfig(
+        CreateCnadAdvancedAlarmConfigRequest &request
     );
     // 创建防护域名
     //
@@ -119,6 +190,14 @@ public:
     std::shared_ptr<CreateDomainResponse> createDomain(
         CreateDomainRequest &request
     );
+    // 创建实例
+    //
+    // 创建实例
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateInstanceResponse> createInstance(
+        CreateInstanceRequest &request
+    );
     // 删除防护域名
     //
     // 删除防护域名
@@ -126,6 +205,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<DeleteDomainResponse> deleteDomain(
         DeleteDomainRequest &request
+    );
+    // 删除频率控制规则
+    //
+    // 删除频率控制规则。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<DeleteFrequencyControlRuleResponse> deleteFrequencyControlRule(
+        DeleteFrequencyControlRuleRequest &request
     );
     // 防护策略web-cc黑白名单-删除黑白名单规则
     //
@@ -255,6 +342,14 @@ public:
     std::shared_ptr<ListWhiteBlackIpRuleResponse> listWhiteBlackIpRule(
         ListWhiteBlackIpRuleRequest &request
     );
+    // 查询高级告警通知配置
+    //
+    // 查询高级告警通知配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<ShowAdvancedAlarmConfigResponse> showAdvancedAlarmConfig(
+        ShowAdvancedAlarmConfigRequest &request
+    );
     // 查询告警设置
     //
     // 查询告警设置
@@ -327,6 +422,22 @@ public:
     std::shared_ptr<ShowWafQpsResponse> showWafQps(
         ShowWafQpsRequest &request
     );
+    // 更新高级告警通知配置
+    //
+    // 更新高级告警通知配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<UpdateAdvancedAlarmConfigResponse> updateAdvancedAlarmConfig(
+        UpdateAdvancedAlarmConfigRequest &request
+    );
+    // 更新高级告警配置
+    //
+    // 更新高级告警配置。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<UpdateCnadAdvancedAlarmConfigResponse> updateCnadAdvancedAlarmConfig(
+        UpdateCnadAdvancedAlarmConfigRequest &request
+    );
     // 修改域名配置
     //
     // 修改域名配置
@@ -342,6 +453,22 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<UpdateForwardRuleResponse> updateForwardRule(
         UpdateForwardRuleRequest &request
+    );
+    // 修改频率控制规则
+    //
+    // 修改频率控制规则。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<UpdateFrequencyControlRuleResponse> updateFrequencyControlRule(
+        UpdateFrequencyControlRuleRequest &request
+    );
+    // 修改实例名称
+    //
+    // 修改实例名称
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<UpdateInstanceNameResponse> updateInstanceName(
+        UpdateInstanceNameRequest &request
     );
     // 修改实例规格
     //

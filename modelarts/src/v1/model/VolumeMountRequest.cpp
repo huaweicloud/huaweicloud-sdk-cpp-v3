@@ -28,6 +28,7 @@ VolumeMountRequest::VolumeMountRequest()
     dewSecretNameIsSet_ = false;
     capacity_ = 0;
     capacityIsSet_ = false;
+    mountOptionsIsSet_ = false;
 }
 
 VolumeMountRequest::~VolumeMountRequest() = default;
@@ -63,6 +64,9 @@ web::json::value VolumeMountRequest::toJson() const
     }
     if(capacityIsSet_) {
         val[utility::conversions::to_string_t("capacity")] = ModelBase::toJson(capacity_);
+    }
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
     }
 
     return val;
@@ -141,6 +145,15 @@ bool VolumeMountRequest::fromJson(const web::json::value& val)
             int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCapacity(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountOptions(refVal);
         }
     }
     return ok;
@@ -313,6 +326,27 @@ bool VolumeMountRequest::capacityIsSet() const
 void VolumeMountRequest::unsetcapacity()
 {
     capacityIsSet_ = false;
+}
+
+std::vector<std::string>& VolumeMountRequest::getMountOptions()
+{
+    return mountOptions_;
+}
+
+void VolumeMountRequest::setMountOptions(const std::vector<std::string>& value)
+{
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
+}
+
+bool VolumeMountRequest::mountOptionsIsSet() const
+{
+    return mountOptionsIsSet_;
+}
+
+void VolumeMountRequest::unsetmountOptions()
+{
+    mountOptionsIsSet_ = false;
 }
 
 }

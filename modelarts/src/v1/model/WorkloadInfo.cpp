@@ -14,6 +14,7 @@ WorkloadInfo::WorkloadInfo()
 {
     allocatedIsSet_ = false;
     queueIsSet_ = false;
+    runningResourceIsSet_ = false;
     timestamp_ = "";
     timestampIsSet_ = false;
     window_ = "";
@@ -35,6 +36,9 @@ web::json::value WorkloadInfo::toJson() const
     }
     if(queueIsSet_) {
         val[utility::conversions::to_string_t("queue")] = ModelBase::toJson(queue_);
+    }
+    if(runningResourceIsSet_) {
+        val[utility::conversions::to_string_t("runningResource")] = ModelBase::toJson(runningResource_);
     }
     if(timestampIsSet_) {
         val[utility::conversions::to_string_t("timestamp")] = ModelBase::toJson(timestamp_);
@@ -65,6 +69,15 @@ bool WorkloadInfo::fromJson(const web::json::value& val)
             WorkloadStatisticsInfo refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setQueue(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("runningResource"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("runningResource"));
+        if(!fieldValue.is_null())
+        {
+            RunningResource refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setRunningResource(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("timestamp"))) {
@@ -129,6 +142,27 @@ bool WorkloadInfo::queueIsSet() const
 void WorkloadInfo::unsetqueue()
 {
     queueIsSet_ = false;
+}
+
+RunningResource WorkloadInfo::getRunningResource() const
+{
+    return runningResource_;
+}
+
+void WorkloadInfo::setRunningResource(const RunningResource& value)
+{
+    runningResource_ = value;
+    runningResourceIsSet_ = true;
+}
+
+bool WorkloadInfo::runningResourceIsSet() const
+{
+    return runningResourceIsSet_;
+}
+
+void WorkloadInfo::unsetrunningResource()
+{
+    runningResourceIsSet_ = false;
 }
 
 std::string WorkloadInfo::getTimestamp() const

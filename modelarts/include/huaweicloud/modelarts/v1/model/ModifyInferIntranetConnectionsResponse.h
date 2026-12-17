@@ -196,19 +196,19 @@ public:
     /// **参数解释：** 创建时间。 **取值范围：** 不涉及。
     /// </summary>
 
-    std::string getCreateAt() const;
+    int64_t getCreateAt() const;
     bool createAtIsSet() const;
     void unsetcreateAt();
-    void setCreateAt(const std::string& value);
+    void setCreateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 修改时间。 **取值范围：** 不涉及。
     /// </summary>
 
-    std::string getUpdateAt() const;
+    int64_t getUpdateAt() const;
     bool updateAtIsSet() const;
     void unsetupdateAt();
-    void setUpdateAt(const std::string& value);
+    void setUpdateAt(int64_t value);
 
 
 protected:
@@ -246,9 +246,9 @@ protected:
     bool serviceTypeIsSet_;
     std::string poolId_;
     bool poolIdIsSet_;
-    std::string createAt_;
+    int64_t createAt_;
     bool createAtIsSet_;
-    std::string updateAt_;
+    int64_t updateAt_;
     bool updateAtIsSet_;
 
 #ifdef RTTR_FLAG

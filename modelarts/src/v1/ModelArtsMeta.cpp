@@ -98,6 +98,15 @@ HttpRequestDef ModelArtsMeta::genRequestDefForBatchCreateServiceOpens() {
     return reqDefBuilder;
 }
 
+HttpRequestDef ModelArtsMeta::genRequestDefForBatchDeleteInferDeploymentPod() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef ModelArtsMeta::genRequestDefForBatchDeleteInferIntranetConnections() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
@@ -199,6 +208,15 @@ HttpRequestDef ModelArtsMeta::genRequestDefForBatchRebootPoolNodes() {
 }
 
 HttpRequestDef ModelArtsMeta::genRequestDefForBatchResetPoolNodes() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForBatchResizeEvaluatePoolNodes() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
@@ -852,6 +870,11 @@ HttpRequestDef ModelArtsMeta::genRequestDefForDeleteNetwork() {
 }
 
 HttpRequestDef ModelArtsMeta::genRequestDefForDeleteNodePool() {
+    HttpRequestDef reqDefBuilder;
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForDeletePlugin() {
     HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
 }
@@ -1614,6 +1637,9 @@ HttpRequestDef ModelArtsMeta::genRequestDefForListInferDeploymentPods() {
     reqDefBuilder.withRequestField(FieldDef().withName("PodRoleName")
                   .withJsonTag("pod_role_name")
                   .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("PodIp")
+                  .withJsonTag("pod_ip")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -1840,6 +1866,21 @@ HttpRequestDef ModelArtsMeta::genRequestDefForListInferServices() {
                   .withLocationType(Query_));
     reqDefBuilder.withRequestField(FieldDef().withName("NodeIp")
                   .withJsonTag("node_ip")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("OsWarmUpTaskName")
+                  .withJsonTag("os_warm_up_task_name")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("ServiceAccessType")
+                  .withJsonTag("service_access_type")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("TaskType")
+                  .withJsonTag("task_type")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("UserId")
+                  .withJsonTag("user_id")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("DeployStatus")
+                  .withJsonTag("deploy_status")
                   .withLocationType(Query_));
     reqDefBuilder.withRequestField(FieldDef().withName("SortDir")
                   .withJsonTag("sort_dir")
@@ -2166,6 +2207,9 @@ HttpRequestDef ModelArtsMeta::genRequestDefForListWorkloads() {
     reqDefBuilder.withRequestField(FieldDef().withName("Type")
                   .withJsonTag("type")
                   .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("UserName")
+                  .withJsonTag("userName")
+                  .withLocationType(Query_));
     reqDefBuilder.withRequestField(FieldDef().withName("Status")
                   .withJsonTag("status")
                   .withLocationType(Query_));
@@ -2279,6 +2323,20 @@ HttpRequestDef ModelArtsMeta::genRequestDefForPatchNodePool() {
     return reqDefBuilder;
 }
 
+HttpRequestDef ModelArtsMeta::genRequestDefForPatchPlugin() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef headerParamContentType;
+    reqDefBuilder.withRequestField(headerParamContentType
+                  .withName("ContentType")
+                  .withJsonTag("Content-Type")
+                  .withLocationType(Header_));
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef ModelArtsMeta::genRequestDefForPatchPool() {
     HttpRequestDef reqDefBuilder;
     FieldDef headerParamXModelArtsUserID;
@@ -2347,6 +2405,15 @@ HttpRequestDef ModelArtsMeta::genRequestDefForReinstallDevServerOS() {
         withJsonTag("X-Request-Id").
         withKindName("std::string").
         withLocationType(Header_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForRetryEnablePoolScope() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
     return reqDefBuilder;
 }
 
@@ -2541,6 +2608,25 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowInferServiceCluster() {
     return reqDefBuilder;
 }
 
+HttpRequestDef ModelArtsMeta::genRequestDefForShowInferServiceExecution() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("InstanceGroup")
+                  .withJsonTag("instance_group")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("InstanceName")
+                  .withJsonTag("instance_name")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("PodName")
+                  .withJsonTag("pod_name")
+                  .withLocationType(Query_));
+    FieldDef headerParamContentType;
+    reqDefBuilder.withRequestField(headerParamContentType
+                  .withName("ContentType")
+                  .withJsonTag("Content-Type")
+                  .withLocationType(Header_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef ModelArtsMeta::genRequestDefForShowInferServiceTags() {
     HttpRequestDef reqDefBuilder;
     reqDefBuilder.withRequestField(FieldDef().withName("WorkspaceId")
@@ -2551,6 +2637,11 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowInferServiceTags() {
                   .withName("ContentType")
                   .withJsonTag("Content-Type")
                   .withLocationType(Header_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForShowJob() {
+    HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
 }
 
@@ -2598,6 +2689,14 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowOsQuota() {
     return reqDefBuilder;
 }
 
+HttpRequestDef ModelArtsMeta::genRequestDefForShowPlugin() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("Detail")
+                  .withJsonTag("detail")
+                  .withLocationType(Query_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef ModelArtsMeta::genRequestDefForShowPluginTemplate() {
     HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
@@ -2624,6 +2723,14 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowPoolMonitor() {
     reqDefBuilder.withRequestField(FieldDef().withName("Period")
                   .withJsonTag("period")
                   .withLocationType(Query_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForShowPoolNetworkTopology() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withResponseField(FieldDef().
+            withName("Body").
+            withLocationType(Body_));
     return reqDefBuilder;
 }
 
@@ -2667,6 +2774,17 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowPoolStatistics() {
 
 HttpRequestDef ModelArtsMeta::genRequestDefForShowPoolTags() {
     HttpRequestDef reqDefBuilder;
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForShowResourceFlavor() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("Pool")
+                  .withJsonTag("pool")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("NodePool")
+                  .withJsonTag("nodePool")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -2761,6 +2879,9 @@ HttpRequestDef ModelArtsMeta::genRequestDefForShowTrainingQuotas() {
 
 HttpRequestDef ModelArtsMeta::genRequestDefForShowWorkloadStatistics() {
     HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("Hostip")
+                  .withJsonTag("hostip")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -2984,6 +3105,15 @@ HttpRequestDef ModelArtsMeta::genRequestDefForUpdateInferService() {
                   .withName("ContentType")
                   .withJsonTag("Content-Type")
                   .withLocationType(Header_));
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef ModelArtsMeta::genRequestDefForUpdatePoolTags() {
+    HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").

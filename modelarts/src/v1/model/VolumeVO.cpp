@@ -18,6 +18,8 @@ VolumeVO::VolumeVO()
     sizeIsSet_ = false;
     count_ = 0;
     countIsSet_ = false;
+    volumeId_ = "";
+    volumeIdIsSet_ = false;
 }
 
 VolumeVO::~VolumeVO() = default;
@@ -38,6 +40,9 @@ web::json::value VolumeVO::toJson() const
     }
     if(countIsSet_) {
         val[utility::conversions::to_string_t("count")] = ModelBase::toJson(count_);
+    }
+    if(volumeIdIsSet_) {
+        val[utility::conversions::to_string_t("volumeId")] = ModelBase::toJson(volumeId_);
     }
 
     return val;
@@ -71,6 +76,15 @@ bool VolumeVO::fromJson(const web::json::value& val)
             int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("volumeId"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("volumeId"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setVolumeId(refVal);
         }
     }
     return ok;
@@ -138,6 +152,27 @@ bool VolumeVO::countIsSet() const
 void VolumeVO::unsetcount()
 {
     countIsSet_ = false;
+}
+
+std::string VolumeVO::getVolumeId() const
+{
+    return volumeId_;
+}
+
+void VolumeVO::setVolumeId(const std::string& value)
+{
+    volumeId_ = value;
+    volumeIdIsSet_ = true;
+}
+
+bool VolumeVO::volumeIdIsSet() const
+{
+    return volumeIdIsSet_;
+}
+
+void VolumeVO::unsetvolumeId()
+{
+    volumeIdIsSet_ = false;
 }
 
 }

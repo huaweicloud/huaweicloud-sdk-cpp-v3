@@ -13,6 +13,7 @@ namespace Model {
 NodePoolStatus::NodePoolStatus()
 {
     resourcesIsSet_ = false;
+    nodeFragmentationIsSet_ = false;
 }
 
 NodePoolStatus::~NodePoolStatus() = default;
@@ -28,6 +29,9 @@ web::json::value NodePoolStatus::toJson() const
     if(resourcesIsSet_) {
         val[utility::conversions::to_string_t("resources")] = ModelBase::toJson(resources_);
     }
+    if(nodeFragmentationIsSet_) {
+        val[utility::conversions::to_string_t("nodeFragmentation")] = ModelBase::toJson(nodeFragmentation_);
+    }
 
     return val;
 }
@@ -42,6 +46,15 @@ bool NodePoolStatus::fromJson(const web::json::value& val)
             NodePoolStatus_resources refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setResources(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("nodeFragmentation"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("nodeFragmentation"));
+        if(!fieldValue.is_null())
+        {
+            NodeFragmentation refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setNodeFragmentation(refVal);
         }
     }
     return ok;
@@ -67,6 +80,27 @@ bool NodePoolStatus::resourcesIsSet() const
 void NodePoolStatus::unsetresources()
 {
     resourcesIsSet_ = false;
+}
+
+NodeFragmentation NodePoolStatus::getNodeFragmentation() const
+{
+    return nodeFragmentation_;
+}
+
+void NodePoolStatus::setNodeFragmentation(const NodeFragmentation& value)
+{
+    nodeFragmentation_ = value;
+    nodeFragmentationIsSet_ = true;
+}
+
+bool NodePoolStatus::nodeFragmentationIsSet() const
+{
+    return nodeFragmentationIsSet_;
+}
+
+void NodePoolStatus::unsetnodeFragmentation()
+{
+    nodeFragmentationIsSet_ = false;
 }
 
 }

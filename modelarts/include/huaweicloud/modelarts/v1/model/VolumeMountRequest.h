@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -39,7 +40,7 @@ public:
     /// VolumeMountRequest members
 
     /// <summary>
-    /// **参数解释**：notebook支持的扩展存储类型，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section7)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super) **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
+    /// **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
     /// </summary>
 
     std::string getCategory() const;
@@ -84,7 +85,7 @@ public:
     void setMountPath(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：不涉及
+    /// **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：工作目录不支持挂载为只读，设置只读时忽略
     /// </summary>
 
     bool isReadOnly() const;
@@ -110,6 +111,15 @@ public:
     void unsetcapacity();
     void setCapacity(int32_t value);
 
+    /// <summary>
+    /// **参数解释**：挂载参数列表。 **约束限制**：最多20项，相同文件系统（OBS桶/并行文件系统/SFS Turbo）的工作目录挂载和扩展存储挂载点，挂载参数必须一致 **取值范围**：不涉及。 **默认取值**：无。
+    /// </summary>
+
+    std::vector<std::string>& getMountOptions();
+    bool mountOptionsIsSet() const;
+    void unsetmountOptions();
+    void setMountOptions(const std::vector<std::string>& value);
+
 
 protected:
     std::string category_;
@@ -128,6 +138,8 @@ protected:
     bool dewSecretNameIsSet_;
     int32_t capacity_;
     bool capacityIsSet_;
+    std::vector<std::string> mountOptions_;
+    bool mountOptionsIsSet_;
 
 };
 

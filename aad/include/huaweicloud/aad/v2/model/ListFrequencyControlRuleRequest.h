@@ -47,10 +47,21 @@ public:
     void unsetdomainName();
     void setDomainName(const std::string& value);
 
+    /// <summary>
+    /// 防护区域，默认0。 - 0：大陆。 - 1：海外。
+    /// </summary>
+
+    int32_t getOverseasType() const;
+    bool overseasTypeIsSet() const;
+    void unsetoverseasType();
+    void setOverseasType(int32_t value);
+
 
 protected:
     std::string domainName_;
     bool domainNameIsSet_;
+    int32_t overseasType_;
+    bool overseasTypeIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

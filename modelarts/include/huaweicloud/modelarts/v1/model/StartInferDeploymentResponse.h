@@ -9,10 +9,10 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/AdvancedConfigResponse.h>
 #include <huaweicloud/modelarts/v1/model/InferModelResponse.h>
 #include <huaweicloud/modelarts/v1/model/UnitConfigResponse.h>
 #include <string>
-#include <huaweicloud/modelarts/v1/model/AdvancedConfig.h>
 #include <vector>
 
 namespace HuaweiCloud {
@@ -61,7 +61,7 @@ public:
     void setName(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **取值范围：** 不涉及。
+    /// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getPoolId() const;
@@ -160,7 +160,7 @@ public:
     void setFramework(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getVersion() const;
@@ -217,10 +217,10 @@ public:
     /// **参数解释：** 镜像流量权重。 **取值范围：** 50。
     /// </summary>
 
-    std::string getMirrorTrafficWeight() const;
+    int32_t getMirrorTrafficWeight() const;
     bool mirrorTrafficWeightIsSet() const;
     void unsetmirrorTrafficWeight();
-    void setMirrorTrafficWeight(const std::string& value);
+    void setMirrorTrafficWeight(int32_t value);
 
     /// <summary>
     /// **参数解释：** 服务版本数量。 **取值范围：** 不涉及。
@@ -280,10 +280,10 @@ public:
     /// 
     /// </summary>
 
-    AdvancedConfig getAdvancedConfig() const;
+    AdvancedConfigResponse getAdvancedConfig() const;
     bool advancedConfigIsSet() const;
     void unsetadvancedConfig();
-    void setAdvancedConfig(const AdvancedConfig& value);
+    void setAdvancedConfig(const AdvancedConfigResponse& value);
 
     /// <summary>
     /// **参数解释：** 部署描述。
@@ -298,10 +298,10 @@ public:
     /// 参数解释： 创建时间，根据创建时的当前时间自动生成。 取值范围： 毫秒级时间戳，13位数字，如1609459200000。
     /// </summary>
 
-    std::string getCreateAt() const;
+    int64_t getCreateAt() const;
     bool createAtIsSet() const;
     void unsetcreateAt();
-    void setCreateAt(const std::string& value);
+    void setCreateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 调度策略。 **取值范围：** - HIGH_AVAILABILITY：高可用调度 - HIGH_UTILIZATION：紧凑调度 - HIGH_PERFORMANCE：高性能调度
@@ -311,6 +311,15 @@ public:
     bool scheduleStrategyIsSet() const;
     void unsetscheduleStrategy();
     void setScheduleStrategy(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getAgencyName() const;
+    bool agencyNameIsSet() const;
+    void unsetagencyName();
+    void setAgencyName(const std::string& value);
 
 
 protected:
@@ -352,7 +361,7 @@ protected:
     bool deployTypeIsSet_;
     bool mirrorTrafficEnable_;
     bool mirrorTrafficEnableIsSet_;
-    std::string mirrorTrafficWeight_;
+    int32_t mirrorTrafficWeight_;
     bool mirrorTrafficWeightIsSet_;
     int32_t versionCount_;
     bool versionCountIsSet_;
@@ -366,14 +375,16 @@ protected:
     bool inferNameIsSet_;
     InferModelResponse model_;
     bool modelIsSet_;
-    AdvancedConfig advancedConfig_;
+    AdvancedConfigResponse advancedConfig_;
     bool advancedConfigIsSet_;
     std::string description_;
     bool descriptionIsSet_;
-    std::string createAt_;
+    int64_t createAt_;
     bool createAtIsSet_;
     std::string scheduleStrategy_;
     bool scheduleStrategyIsSet_;
+    std::string agencyName_;
+    bool agencyNameIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

@@ -49,7 +49,7 @@ StartInferDeploymentResponse::StartInferDeploymentResponse()
     deployTypeIsSet_ = false;
     mirrorTrafficEnable_ = false;
     mirrorTrafficEnableIsSet_ = false;
-    mirrorTrafficWeight_ = "";
+    mirrorTrafficWeight_ = 0;
     mirrorTrafficWeightIsSet_ = false;
     versionCount_ = 0;
     versionCountIsSet_ = false;
@@ -65,10 +65,12 @@ StartInferDeploymentResponse::StartInferDeploymentResponse()
     advancedConfigIsSet_ = false;
     description_ = "";
     descriptionIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
     scheduleStrategy_ = "";
     scheduleStrategyIsSet_ = false;
+    agencyName_ = "";
+    agencyNameIsSet_ = false;
 }
 
 StartInferDeploymentResponse::~StartInferDeploymentResponse() = default;
@@ -170,6 +172,9 @@ web::json::value StartInferDeploymentResponse::toJson() const
     }
     if(scheduleStrategyIsSet_) {
         val[utility::conversions::to_string_t("schedule_strategy")] = ModelBase::toJson(scheduleStrategy_);
+    }
+    if(agencyNameIsSet_) {
+        val[utility::conversions::to_string_t("agency_name")] = ModelBase::toJson(agencyName_);
     }
 
     return val;
@@ -353,7 +358,7 @@ bool StartInferDeploymentResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mirror_traffic_weight"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMirrorTrafficWeight(refVal);
         }
@@ -416,7 +421,7 @@ bool StartInferDeploymentResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("advanced_config"));
         if(!fieldValue.is_null())
         {
-            AdvancedConfig refVal;
+            AdvancedConfigResponse refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAdvancedConfig(refVal);
         }
@@ -434,7 +439,7 @@ bool StartInferDeploymentResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -446,6 +451,15 @@ bool StartInferDeploymentResponse::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setScheduleStrategy(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("agency_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("agency_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAgencyName(refVal);
         }
     }
     return ok;
@@ -851,12 +865,12 @@ void StartInferDeploymentResponse::unsetmirrorTrafficEnable()
     mirrorTrafficEnableIsSet_ = false;
 }
 
-std::string StartInferDeploymentResponse::getMirrorTrafficWeight() const
+int32_t StartInferDeploymentResponse::getMirrorTrafficWeight() const
 {
     return mirrorTrafficWeight_;
 }
 
-void StartInferDeploymentResponse::setMirrorTrafficWeight(const std::string& value)
+void StartInferDeploymentResponse::setMirrorTrafficWeight(int32_t value)
 {
     mirrorTrafficWeight_ = value;
     mirrorTrafficWeightIsSet_ = true;
@@ -998,12 +1012,12 @@ void StartInferDeploymentResponse::unsetmodel()
     modelIsSet_ = false;
 }
 
-AdvancedConfig StartInferDeploymentResponse::getAdvancedConfig() const
+AdvancedConfigResponse StartInferDeploymentResponse::getAdvancedConfig() const
 {
     return advancedConfig_;
 }
 
-void StartInferDeploymentResponse::setAdvancedConfig(const AdvancedConfig& value)
+void StartInferDeploymentResponse::setAdvancedConfig(const AdvancedConfigResponse& value)
 {
     advancedConfig_ = value;
     advancedConfigIsSet_ = true;
@@ -1040,12 +1054,12 @@ void StartInferDeploymentResponse::unsetdescription()
     descriptionIsSet_ = false;
 }
 
-std::string StartInferDeploymentResponse::getCreateAt() const
+int64_t StartInferDeploymentResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void StartInferDeploymentResponse::setCreateAt(const std::string& value)
+void StartInferDeploymentResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -1080,6 +1094,27 @@ bool StartInferDeploymentResponse::scheduleStrategyIsSet() const
 void StartInferDeploymentResponse::unsetscheduleStrategy()
 {
     scheduleStrategyIsSet_ = false;
+}
+
+std::string StartInferDeploymentResponse::getAgencyName() const
+{
+    return agencyName_;
+}
+
+void StartInferDeploymentResponse::setAgencyName(const std::string& value)
+{
+    agencyName_ = value;
+    agencyNameIsSet_ = true;
+}
+
+bool StartInferDeploymentResponse::agencyNameIsSet() const
+{
+    return agencyNameIsSet_;
+}
+
+void StartInferDeploymentResponse::unsetagencyName()
+{
+    agencyNameIsSet_ = false;
 }
 
 }

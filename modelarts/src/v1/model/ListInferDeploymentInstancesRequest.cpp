@@ -12,10 +12,10 @@ namespace Model {
 
 ListInferDeploymentInstancesRequest::ListInferDeploymentInstancesRequest()
 {
-    id_ = "";
-    idIsSet_ = false;
-    name_ = "";
-    nameIsSet_ = false;
+    serviceId_ = "";
+    serviceIdIsSet_ = false;
+    deploymentId_ = "";
+    deploymentIdIsSet_ = false;
     statusIsSet_ = false;
     limit_ = 0;
     limitIsSet_ = false;
@@ -35,11 +35,11 @@ web::json::value ListInferDeploymentInstancesRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
-    if(idIsSet_) {
-        val[utility::conversions::to_string_t("id")] = ModelBase::toJson(id_);
+    if(serviceIdIsSet_) {
+        val[utility::conversions::to_string_t("service_id")] = ModelBase::toJson(serviceId_);
     }
-    if(nameIsSet_) {
-        val[utility::conversions::to_string_t("name")] = ModelBase::toJson(name_);
+    if(deploymentIdIsSet_) {
+        val[utility::conversions::to_string_t("deployment_id")] = ModelBase::toJson(deploymentId_);
     }
     if(statusIsSet_) {
         val[utility::conversions::to_string_t("status")] = ModelBase::toJson(status_);
@@ -60,22 +60,22 @@ bool ListInferDeploymentInstancesRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
-    if(val.has_field(utility::conversions::to_string_t("id"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("id"));
+    if(val.has_field(utility::conversions::to_string_t("service_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("service_id"));
         if(!fieldValue.is_null())
         {
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setId(refVal);
+            setServiceId(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("name"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("name"));
+    if(val.has_field(utility::conversions::to_string_t("deployment_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deployment_id"));
         if(!fieldValue.is_null())
         {
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setName(refVal);
+            setDeploymentId(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("status"))) {
@@ -118,46 +118,46 @@ bool ListInferDeploymentInstancesRequest::fromJson(const web::json::value& val)
 }
 
 
-std::string ListInferDeploymentInstancesRequest::getId() const
+std::string ListInferDeploymentInstancesRequest::getServiceId() const
 {
-    return id_;
+    return serviceId_;
 }
 
-void ListInferDeploymentInstancesRequest::setId(const std::string& value)
+void ListInferDeploymentInstancesRequest::setServiceId(const std::string& value)
 {
-    id_ = value;
-    idIsSet_ = true;
+    serviceId_ = value;
+    serviceIdIsSet_ = true;
 }
 
-bool ListInferDeploymentInstancesRequest::idIsSet() const
+bool ListInferDeploymentInstancesRequest::serviceIdIsSet() const
 {
-    return idIsSet_;
+    return serviceIdIsSet_;
 }
 
-void ListInferDeploymentInstancesRequest::unsetid()
+void ListInferDeploymentInstancesRequest::unsetserviceId()
 {
-    idIsSet_ = false;
+    serviceIdIsSet_ = false;
 }
 
-std::string ListInferDeploymentInstancesRequest::getName() const
+std::string ListInferDeploymentInstancesRequest::getDeploymentId() const
 {
-    return name_;
+    return deploymentId_;
 }
 
-void ListInferDeploymentInstancesRequest::setName(const std::string& value)
+void ListInferDeploymentInstancesRequest::setDeploymentId(const std::string& value)
 {
-    name_ = value;
-    nameIsSet_ = true;
+    deploymentId_ = value;
+    deploymentIdIsSet_ = true;
 }
 
-bool ListInferDeploymentInstancesRequest::nameIsSet() const
+bool ListInferDeploymentInstancesRequest::deploymentIdIsSet() const
 {
-    return nameIsSet_;
+    return deploymentIdIsSet_;
 }
 
-void ListInferDeploymentInstancesRequest::unsetname()
+void ListInferDeploymentInstancesRequest::unsetdeploymentId()
 {
-    nameIsSet_ = false;
+    deploymentIdIsSet_ = false;
 }
 
 std::vector<std::string>& ListInferDeploymentInstancesRequest::getStatus()

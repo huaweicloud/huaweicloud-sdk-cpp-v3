@@ -40,7 +40,7 @@ public:
     /// ListFrequencyControlRuleResponse members
 
     /// <summary>
-    /// total
+    /// 总数。
     /// </summary>
 
     int32_t getTotal() const;
@@ -49,7 +49,7 @@ public:
     void setTotal(int32_t value);
 
     /// <summary>
-    /// items
+    /// 项目。
     /// </summary>
 
     std::vector<FrequencyControlRule>& getItems();

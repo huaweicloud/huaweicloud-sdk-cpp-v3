@@ -34,6 +34,7 @@ CreateSupabaseApplicationRequestBody::CreateSupabaseApplicationRequestBody()
     manageTypeIsSet_ = false;
     managedInstanceIsSet_ = false;
     existingInstanceIsSet_ = false;
+    eipIsSet_ = false;
 }
 
 CreateSupabaseApplicationRequestBody::~CreateSupabaseApplicationRequestBody() = default;
@@ -84,6 +85,9 @@ web::json::value CreateSupabaseApplicationRequestBody::toJson() const
     }
     if(existingInstanceIsSet_) {
         val[utility::conversions::to_string_t("existing_instance")] = ModelBase::toJson(existingInstance_);
+    }
+    if(eipIsSet_) {
+        val[utility::conversions::to_string_t("eip")] = ModelBase::toJson(eip_);
     }
 
     return val;
@@ -207,6 +211,15 @@ bool CreateSupabaseApplicationRequestBody::fromJson(const web::json::value& val)
             SupabaseExistingInstanceRequest refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setExistingInstance(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("eip"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("eip"));
+        if(!fieldValue.is_null())
+        {
+            SupabaseEipConfig refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setEip(refVal);
         }
     }
     return ok;
@@ -484,6 +497,27 @@ bool CreateSupabaseApplicationRequestBody::existingInstanceIsSet() const
 void CreateSupabaseApplicationRequestBody::unsetexistingInstance()
 {
     existingInstanceIsSet_ = false;
+}
+
+SupabaseEipConfig CreateSupabaseApplicationRequestBody::getEip() const
+{
+    return eip_;
+}
+
+void CreateSupabaseApplicationRequestBody::setEip(const SupabaseEipConfig& value)
+{
+    eip_ = value;
+    eipIsSet_ = true;
+}
+
+bool CreateSupabaseApplicationRequestBody::eipIsSet() const
+{
+    return eipIsSet_;
+}
+
+void CreateSupabaseApplicationRequestBody::unseteip()
+{
+    eipIsSet_ = false;
 }
 
 }

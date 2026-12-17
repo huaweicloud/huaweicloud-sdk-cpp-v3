@@ -9,6 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/NodeFragmentation.h>
 #include <huaweicloud/modelarts/v1/model/NodePoolStatus_resources.h>
 
 namespace HuaweiCloud {
@@ -47,10 +48,21 @@ public:
     void unsetresources();
     void setResources(const NodePoolStatus_resources& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    NodeFragmentation getNodeFragmentation() const;
+    bool nodeFragmentationIsSet() const;
+    void unsetnodeFragmentation();
+    void setNodeFragmentation(const NodeFragmentation& value);
+
 
 protected:
     NodePoolStatus_resources resources_;
     bool resourcesIsSet_;
+    NodeFragmentation nodeFragmentation_;
+    bool nodeFragmentationIsSet_;
 
 };
 

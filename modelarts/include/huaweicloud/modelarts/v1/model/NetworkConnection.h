@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/modelarts/v1/model/PeerConnectionItem.h>
+#include <huaweicloud/modelarts/v1/model/SfsTurboConnectionItem.h>
 #include <vector>
 
 namespace HuaweiCloud {
@@ -48,10 +49,21 @@ public:
     void unsetpeerConnectionList();
     void setPeerConnectionList(const std::vector<PeerConnectionItem>& value);
 
+    /// <summary>
+    /// **参数解释**：挂载网卡方式打通sfsturbo列表。
+    /// </summary>
+
+    std::vector<SfsTurboConnectionItem>& getSfsTurboConnectionList();
+    bool sfsTurboConnectionListIsSet() const;
+    void unsetsfsTurboConnectionList();
+    void setSfsTurboConnectionList(const std::vector<SfsTurboConnectionItem>& value);
+
 
 protected:
     std::vector<PeerConnectionItem> peerConnectionList_;
     bool peerConnectionListIsSet_;
+    std::vector<SfsTurboConnectionItem> sfsTurboConnectionList_;
+    bool sfsTurboConnectionListIsSet_;
 
 };
 

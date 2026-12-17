@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -83,6 +84,24 @@ public:
     void unsetmountType();
     void setMountType(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::vector<std::string>& getMountOptions();
+    bool mountOptionsIsSet() const;
+    void unsetmountOptions();
+    void setMountOptions(const std::vector<std::string>& value);
+
+    /// <summary>
+    /// **参数解释**：是否只读。 **取值范围**：true：只读，false：读写。
+    /// </summary>
+
+    bool isReadOnly() const;
+    bool readOnlyIsSet() const;
+    void unsetreadOnly();
+    void setReadOnly(bool value);
+
 
 protected:
     std::string category_;
@@ -95,6 +114,10 @@ protected:
     bool statusIsSet_;
     std::string mountType_;
     bool mountTypeIsSet_;
+    std::vector<std::string> mountOptions_;
+    bool mountOptionsIsSet_;
+    bool readOnly_;
+    bool readOnlyIsSet_;
 
 };
 

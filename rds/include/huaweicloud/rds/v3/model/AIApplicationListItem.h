@@ -57,6 +57,15 @@ public:
     void setName(const std::string& value);
 
     /// <summary>
+    /// 部署模式。Single为单机，Ha为主备。
+    /// </summary>
+
+    std::string getMode() const;
+    bool modeIsSet() const;
+    void unsetmode();
+    void setMode(const std::string& value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -80,6 +89,8 @@ protected:
     bool idIsSet_;
     std::string name_;
     bool nameIsSet_;
+    std::string mode_;
+    bool modeIsSet_;
     std::string status_;
     bool statusIsSet_;
     std::string managedInstanceId_;

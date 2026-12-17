@@ -65,6 +65,15 @@ public:
     void unsetcount();
     void setCount(int32_t value);
 
+    /// <summary>
+    /// **参数解释**：已挂载磁盘实例id。
+    /// </summary>
+
+    std::string getVolumeId() const;
+    bool volumeIdIsSet() const;
+    void unsetvolumeId();
+    void setVolumeId(const std::string& value);
+
 
 protected:
     std::string volumeType_;
@@ -73,6 +82,8 @@ protected:
     bool sizeIsSet_;
     int32_t count_;
     bool countIsSet_;
+    std::string volumeId_;
+    bool volumeIdIsSet_;
 
 };
 

@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/modelarts/v1/model/EndpointsReq.h>
+#include <huaweicloud/modelarts/v1/model/VolumeUpdateRequest.h>
 #include <huaweicloud/modelarts/v1/model/CustomHooks.h>
 #include <huaweicloud/modelarts/v1/model/PublicNetworkConfig.h>
 #include <string>
@@ -153,6 +154,15 @@ public:
     void unsetpublicNetworkConfig();
     void setPublicNetworkConfig(const PublicNetworkConfig& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    VolumeUpdateRequest getVolume() const;
+    bool volumeIsSet() const;
+    void unsetvolume();
+    void setVolume(const VolumeUpdateRequest& value);
+
 
 protected:
     std::string description_;
@@ -179,6 +189,8 @@ protected:
     bool dataVolumesIsSet_;
     PublicNetworkConfig publicNetworkConfig_;
     bool publicNetworkConfigIsSet_;
+    VolumeUpdateRequest volume_;
+    bool volumeIsSet_;
 
 };
 

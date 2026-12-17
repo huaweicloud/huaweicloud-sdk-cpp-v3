@@ -28,8 +28,6 @@ ServiceUpdateRequest::ServiceUpdateRequest()
     ltsStrategy_ = "";
     ltsStrategyIsSet_ = false;
     logConfigsIsSet_ = false;
-    tags_ = "";
-    tagsIsSet_ = false;
     workspaceId_ = "";
     workspaceIdIsSet_ = false;
     scheduleIsSet_ = false;
@@ -78,9 +76,6 @@ web::json::value ServiceUpdateRequest::toJson() const
     }
     if(logConfigsIsSet_) {
         val[utility::conversions::to_string_t("log_configs")] = ModelBase::toJson(logConfigs_);
-    }
-    if(tagsIsSet_) {
-        val[utility::conversions::to_string_t("tags")] = ModelBase::toJson(tags_);
     }
     if(workspaceIdIsSet_) {
         val[utility::conversions::to_string_t("workspace_id")] = ModelBase::toJson(workspaceId_);
@@ -189,15 +184,6 @@ bool ServiceUpdateRequest::fromJson(const web::json::value& val)
             std::vector<LtsConfigurationV2> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLogConfigs(refVal);
-        }
-    }
-    if(val.has_field(utility::conversions::to_string_t("tags"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("tags"));
-        if(!fieldValue.is_null())
-        {
-            std::string refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setTags(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("workspace_id"))) {
@@ -448,27 +434,6 @@ bool ServiceUpdateRequest::logConfigsIsSet() const
 void ServiceUpdateRequest::unsetlogConfigs()
 {
     logConfigsIsSet_ = false;
-}
-
-std::string ServiceUpdateRequest::getTags() const
-{
-    return tags_;
-}
-
-void ServiceUpdateRequest::setTags(const std::string& value)
-{
-    tags_ = value;
-    tagsIsSet_ = true;
-}
-
-bool ServiceUpdateRequest::tagsIsSet() const
-{
-    return tagsIsSet_;
-}
-
-void ServiceUpdateRequest::unsettags()
-{
-    tagsIsSet_ = false;
 }
 
 std::string ServiceUpdateRequest::getWorkspaceId() const

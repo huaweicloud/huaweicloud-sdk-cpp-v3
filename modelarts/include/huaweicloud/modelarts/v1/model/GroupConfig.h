@@ -61,7 +61,7 @@ public:
     void setName(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getPoolId() const;
@@ -151,7 +151,7 @@ public:
     void setScheduleStrategy(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getVersion() const;
@@ -217,10 +217,10 @@ public:
     /// **参数解释：** 镜像流量权重。 **取值范围：** 50。
     /// </summary>
 
-    std::string getMirrorTrafficWeight() const;
+    int32_t getMirrorTrafficWeight() const;
     bool mirrorTrafficWeightIsSet() const;
     void unsetmirrorTrafficWeight();
-    void setMirrorTrafficWeight(const std::string& value);
+    void setMirrorTrafficWeight(int32_t value);
 
     /// <summary>
     /// **参数解释：** 服务版本数量。 **取值范围：** 不涉及。
@@ -267,6 +267,24 @@ public:
     void unsetadvancedConfig();
     void setAdvancedConfig(const AdvancedConfig& value);
 
+    /// <summary>
+    /// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。参数不传默认为false。 **取值范围：** 不涉及。
+    /// </summary>
+
+    bool isAsyncScheduling() const;
+    bool asyncSchedulingIsSet() const;
+    void unsetasyncScheduling();
+    void setAsyncScheduling(bool value);
+
+    /// <summary>
+    /// **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问（OBS/SWR 临时凭据、STS5 委托等）； 为空则回退至操作人个人委托。 **约束限制：** 字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getAgencyName() const;
+    bool agencyNameIsSet() const;
+    void unsetagencyName();
+    void setAgencyName(const std::string& value);
+
 
 protected:
     std::string id_;
@@ -307,7 +325,7 @@ protected:
     bool deployTypeIsSet_;
     bool mirrorTrafficEnable_;
     bool mirrorTrafficEnableIsSet_;
-    std::string mirrorTrafficWeight_;
+    int32_t mirrorTrafficWeight_;
     bool mirrorTrafficWeightIsSet_;
     int32_t versionCount_;
     bool versionCountIsSet_;
@@ -319,6 +337,10 @@ protected:
     bool modelIsSet_;
     AdvancedConfig advancedConfig_;
     bool advancedConfigIsSet_;
+    bool asyncScheduling_;
+    bool asyncSchedulingIsSet_;
+    std::string agencyName_;
+    bool agencyNameIsSet_;
 
 };
 

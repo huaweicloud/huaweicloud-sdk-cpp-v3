@@ -12,10 +12,10 @@ namespace Model {
 
 ListInferDeploymentPodsRequest::ListInferDeploymentPodsRequest()
 {
-    id_ = "";
-    idIsSet_ = false;
-    deploymentName_ = "";
-    deploymentNameIsSet_ = false;
+    serviceId_ = "";
+    serviceIdIsSet_ = false;
+    deploymentId_ = "";
+    deploymentIdIsSet_ = false;
     name_ = "";
     nameIsSet_ = false;
     statusIsSet_ = false;
@@ -33,6 +33,8 @@ ListInferDeploymentPodsRequest::ListInferDeploymentPodsRequest()
     podNodeNameIsSet_ = false;
     podRoleName_ = "";
     podRoleNameIsSet_ = false;
+    podIp_ = "";
+    podIpIsSet_ = false;
 }
 
 ListInferDeploymentPodsRequest::~ListInferDeploymentPodsRequest() = default;
@@ -45,11 +47,11 @@ web::json::value ListInferDeploymentPodsRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
-    if(idIsSet_) {
-        val[utility::conversions::to_string_t("id")] = ModelBase::toJson(id_);
+    if(serviceIdIsSet_) {
+        val[utility::conversions::to_string_t("service_id")] = ModelBase::toJson(serviceId_);
     }
-    if(deploymentNameIsSet_) {
-        val[utility::conversions::to_string_t("deployment_name")] = ModelBase::toJson(deploymentName_);
+    if(deploymentIdIsSet_) {
+        val[utility::conversions::to_string_t("deployment_id")] = ModelBase::toJson(deploymentId_);
     }
     if(nameIsSet_) {
         val[utility::conversions::to_string_t("name")] = ModelBase::toJson(name_);
@@ -78,6 +80,9 @@ web::json::value ListInferDeploymentPodsRequest::toJson() const
     if(podRoleNameIsSet_) {
         val[utility::conversions::to_string_t("pod_role_name")] = ModelBase::toJson(podRoleName_);
     }
+    if(podIpIsSet_) {
+        val[utility::conversions::to_string_t("pod_ip")] = ModelBase::toJson(podIp_);
+    }
 
     return val;
 }
@@ -85,22 +90,22 @@ bool ListInferDeploymentPodsRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
-    if(val.has_field(utility::conversions::to_string_t("id"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("id"));
+    if(val.has_field(utility::conversions::to_string_t("service_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("service_id"));
         if(!fieldValue.is_null())
         {
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setId(refVal);
+            setServiceId(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("deployment_name"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deployment_name"));
+    if(val.has_field(utility::conversions::to_string_t("deployment_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deployment_id"));
         if(!fieldValue.is_null())
         {
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setDeploymentName(refVal);
+            setDeploymentId(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("name"))) {
@@ -184,50 +189,59 @@ bool ListInferDeploymentPodsRequest::fromJson(const web::json::value& val)
             setPodRoleName(refVal);
         }
     }
+    if(val.has_field(utility::conversions::to_string_t("pod_ip"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("pod_ip"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPodIp(refVal);
+        }
+    }
     return ok;
 }
 
 
-std::string ListInferDeploymentPodsRequest::getId() const
+std::string ListInferDeploymentPodsRequest::getServiceId() const
 {
-    return id_;
+    return serviceId_;
 }
 
-void ListInferDeploymentPodsRequest::setId(const std::string& value)
+void ListInferDeploymentPodsRequest::setServiceId(const std::string& value)
 {
-    id_ = value;
-    idIsSet_ = true;
+    serviceId_ = value;
+    serviceIdIsSet_ = true;
 }
 
-bool ListInferDeploymentPodsRequest::idIsSet() const
+bool ListInferDeploymentPodsRequest::serviceIdIsSet() const
 {
-    return idIsSet_;
+    return serviceIdIsSet_;
 }
 
-void ListInferDeploymentPodsRequest::unsetid()
+void ListInferDeploymentPodsRequest::unsetserviceId()
 {
-    idIsSet_ = false;
+    serviceIdIsSet_ = false;
 }
 
-std::string ListInferDeploymentPodsRequest::getDeploymentName() const
+std::string ListInferDeploymentPodsRequest::getDeploymentId() const
 {
-    return deploymentName_;
+    return deploymentId_;
 }
 
-void ListInferDeploymentPodsRequest::setDeploymentName(const std::string& value)
+void ListInferDeploymentPodsRequest::setDeploymentId(const std::string& value)
 {
-    deploymentName_ = value;
-    deploymentNameIsSet_ = true;
+    deploymentId_ = value;
+    deploymentIdIsSet_ = true;
 }
 
-bool ListInferDeploymentPodsRequest::deploymentNameIsSet() const
+bool ListInferDeploymentPodsRequest::deploymentIdIsSet() const
 {
-    return deploymentNameIsSet_;
+    return deploymentIdIsSet_;
 }
 
-void ListInferDeploymentPodsRequest::unsetdeploymentName()
+void ListInferDeploymentPodsRequest::unsetdeploymentId()
 {
-    deploymentNameIsSet_ = false;
+    deploymentIdIsSet_ = false;
 }
 
 std::string ListInferDeploymentPodsRequest::getName() const
@@ -417,6 +431,27 @@ bool ListInferDeploymentPodsRequest::podRoleNameIsSet() const
 void ListInferDeploymentPodsRequest::unsetpodRoleName()
 {
     podRoleNameIsSet_ = false;
+}
+
+std::string ListInferDeploymentPodsRequest::getPodIp() const
+{
+    return podIp_;
+}
+
+void ListInferDeploymentPodsRequest::setPodIp(const std::string& value)
+{
+    podIp_ = value;
+    podIpIsSet_ = true;
+}
+
+bool ListInferDeploymentPodsRequest::podIpIsSet() const
+{
+    return podIpIsSet_;
+}
+
+void ListInferDeploymentPodsRequest::unsetpodIp()
+{
+    podIpIsSet_ = false;
 }
 
 }

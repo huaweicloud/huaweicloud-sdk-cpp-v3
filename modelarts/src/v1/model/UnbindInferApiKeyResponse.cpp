@@ -18,7 +18,7 @@ UnbindInferApiKeyResponse::UnbindInferApiKeyResponse()
     nameIsSet_ = false;
     description_ = "";
     descriptionIsSet_ = false;
-    createTime_ = "";
+    createTime_ = 0L;
     createTimeIsSet_ = false;
     scope_ = "";
     scopeIsSet_ = false;
@@ -106,7 +106,7 @@ bool UnbindInferApiKeyResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_time"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateTime(refVal);
         }
@@ -223,12 +223,12 @@ void UnbindInferApiKeyResponse::unsetdescription()
     descriptionIsSet_ = false;
 }
 
-std::string UnbindInferApiKeyResponse::getCreateTime() const
+int64_t UnbindInferApiKeyResponse::getCreateTime() const
 {
     return createTime_;
 }
 
-void UnbindInferApiKeyResponse::setCreateTime(const std::string& value)
+void UnbindInferApiKeyResponse::setCreateTime(int64_t value)
 {
     createTime_ = value;
     createTimeIsSet_ = true;

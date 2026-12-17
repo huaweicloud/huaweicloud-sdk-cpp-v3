@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/rds/v3/model/SupabaseInstanceCreateRequest.h>
+#include <huaweicloud/rds/v3/model/SupabaseEipConfig.h>
 #include <huaweicloud/rds/v3/model/SupabaseExistingInstanceRequest.h>
 #include <string>
 #include <huaweicloud/rds/v3/model/SupabaseStorageComponentConfig.h>
@@ -70,7 +71,7 @@ public:
     void setVersion(const std::string& value);
 
     /// <summary>
-    /// 部署模式。当前仅支持Single。
+    /// 部署模式。Single为单机，Ha为主备（两个节点）。
     /// </summary>
 
     std::string getMode() const;
@@ -79,7 +80,7 @@ public:
     void setMode(const std::string& value);
 
     /// <summary>
-    /// 规格码，格式 rds.supabase.{...}。
+    /// 规格码，格式 rds.supabase.{...}。Single模式如rds.supabase.n1.large.2；Ha模式必须以.ha结尾，如rds.supabase.n1.large.2.ha。
     /// </summary>
 
     std::string getFlavorRef() const;
@@ -88,7 +89,7 @@ public:
     void setFlavorRef(const std::string& value);
 
     /// <summary>
-    /// 可用区ID。Single模式下为1个可用区。
+    /// 可用区ID。Single模式下为1个可用区；Ha模式下为2个可用区，以英文逗号分隔，第一个为主节点可用区。
     /// </summary>
 
     std::string getAvailabilityZone() const;
@@ -159,6 +160,15 @@ public:
     void unsetexistingInstance();
     void setExistingInstance(const SupabaseExistingInstanceRequest& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    SupabaseEipConfig getEip() const;
+    bool eipIsSet() const;
+    void unseteip();
+    void setEip(const SupabaseEipConfig& value);
+
 
 protected:
     std::string name_;
@@ -187,6 +197,8 @@ protected:
     bool managedInstanceIsSet_;
     SupabaseExistingInstanceRequest existingInstance_;
     bool existingInstanceIsSet_;
+    SupabaseEipConfig eip_;
+    bool eipIsSet_;
 
 };
 

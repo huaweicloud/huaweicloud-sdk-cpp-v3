@@ -83,6 +83,24 @@ public:
     void unsethuaweiComAscendSnt9();
     void setHuaweiComAscendSnt9(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：昇腾1980节点的NPU资源量，包括ascend-1980。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getHuaweiComAscend1980() const;
+    bool huaweiComAscend1980IsSet() const;
+    void unsethuaweiComAscend1980();
+    void setHuaweiComAscend1980(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：节点上加速卡的物理卡数量。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getCard() const;
+    bool cardIsSet() const;
+    void unsetcard();
+    void setCard(const std::string& value);
+
 
 protected:
     std::string cpu_;
@@ -95,6 +113,10 @@ protected:
     bool huaweiComAscendSnt3IsSet_;
     std::string huaweiComAscendSnt9_;
     bool huaweiComAscendSnt9IsSet_;
+    std::string huaweiComAscend1980_;
+    bool huaweiComAscend1980IsSet_;
+    std::string card_;
+    bool cardIsSet_;
 
 };
 

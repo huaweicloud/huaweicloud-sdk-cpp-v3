@@ -39,7 +39,7 @@ public:
     /// ListInferServicesRequest members
 
     /// <summary>
-    /// **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getId() const;
@@ -48,7 +48,7 @@ public:
     void setId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 资源池ID，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getPoolId() const;
@@ -57,7 +57,7 @@ public:
     void setPoolId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 资源池name，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 资源池名称，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getPoolName() const;
@@ -75,7 +75,7 @@ public:
     void setSortKey(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getStatus() const;
@@ -84,7 +84,7 @@ public:
     void setStatus(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getName() const;
@@ -93,7 +93,7 @@ public:
     void setName(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 认证类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
+    /// **参数解释：** 认证类型，默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getAuthType() const;
@@ -102,7 +102,7 @@ public:
     void setAuthType(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 推理服务类型。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
+    /// **参数解释：** 推理服务类型。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getType() const;
@@ -111,7 +111,7 @@ public:
     void setType(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务描述，模糊查询，默认不过滤。由用户[创建服务](CreateInferService.xml)时自行填写。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 服务描述，由用户[创建服务](CreateInferService.xml)时自行填写。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getDescription() const;
@@ -120,7 +120,7 @@ public:
     void setDescription(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** \&quot;0\&quot;。
     /// </summary>
 
     std::string getWorkspaceId() const;
@@ -129,7 +129,7 @@ public:
     void setWorkspaceId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 创建者，即创建服务的用户名。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
+    /// **参数解释：** 创建者，即创建服务的用户名。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getUserName() const;
@@ -147,7 +147,7 @@ public:
     void setTags(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 资产ID，查询使用了指定资产的服务，默认不过滤。可通过[资产管理][模型列表]获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 资产ID，查询使用了指定资产的服务，可通过[资产管理][模型列表]获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getAssetId() const;
@@ -156,13 +156,58 @@ public:
     void setAssetId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getNodeIp() const;
     bool nodeIpIsSet() const;
     void unsetnodeIp();
     void setNodeIp(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 预热任务名称，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getOsWarmUpTaskName() const;
+    bool osWarmUpTaskNameIsSet() const;
+    void unsetosWarmUpTaskName();
+    void setOsWarmUpTaskName(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 服务访问类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getServiceAccessType() const;
+    bool serviceAccessTypeIsSet() const;
+    void unsetserviceAccessType();
+    void setServiceAccessType(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 任务类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getTaskType() const;
+    bool taskTypeIsSet() const;
+    void unsettaskType();
+    void setTaskType(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 用户ID，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getUserId() const;
+    bool userIdIsSet() const;
+    void unsetuserId();
+    void setUserId(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 部署当前状态，查询包含指定部署状态的服务。支持多值查询，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getDeployStatus() const;
+    bool deployStatusIsSet() const;
+    void unsetdeployStatus();
+    void setDeployStatus(const std::string& value);
 
     /// <summary>
     /// **参数解释：** 排序方式 **约束限制：** 不涉及。 **取值范围：** - ASC: 递增排序。 - DESC: 递减排序。 **默认取值：** DESC。
@@ -230,6 +275,16 @@ protected:
     bool assetIdIsSet_;
     std::string nodeIp_;
     bool nodeIpIsSet_;
+    std::string osWarmUpTaskName_;
+    bool osWarmUpTaskNameIsSet_;
+    std::string serviceAccessType_;
+    bool serviceAccessTypeIsSet_;
+    std::string taskType_;
+    bool taskTypeIsSet_;
+    std::string userId_;
+    bool userIdIsSet_;
+    std::string deployStatus_;
+    bool deployStatusIsSet_;
     std::string sortDir_;
     bool sortDirIsSet_;
     int32_t limit_;

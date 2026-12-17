@@ -47,10 +47,21 @@ public:
     void unsetdefaultBackupMethod();
     void setDefaultBackupMethod(const std::string& value);
 
+    /// <summary>
+    /// 是否启用备机备份 - true：启用备机备份。 - false：不启用备机备份。
+    /// </summary>
+
+    bool isEnableStandbyBackup() const;
+    bool enableStandbyBackupIsSet() const;
+    void unsetenableStandbyBackup();
+    void setEnableStandbyBackup(bool value);
+
 
 protected:
     std::string defaultBackupMethod_;
     bool defaultBackupMethodIsSet_;
+    bool enableStandbyBackup_;
+    bool enableStandbyBackupIsSet_;
 
 };
 

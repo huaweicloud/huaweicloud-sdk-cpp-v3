@@ -34,9 +34,9 @@ ShowInferServiceResponse::ShowInferServiceResponse()
     deployTimeoutMinutes_ = 0;
     deployTimeoutMinutesIsSet_ = false;
     scheduleIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
-    updateAt_ = "";
+    updateAt_ = 0L;
     updateAtIsSet_ = false;
     taskType_ = "";
     taskTypeIsSet_ = false;
@@ -237,7 +237,7 @@ bool ShowInferServiceResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -246,7 +246,7 @@ bool ShowInferServiceResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("update_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUpdateAt(refVal);
         }
@@ -555,12 +555,12 @@ void ShowInferServiceResponse::unsetschedule()
     scheduleIsSet_ = false;
 }
 
-std::string ShowInferServiceResponse::getCreateAt() const
+int64_t ShowInferServiceResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void ShowInferServiceResponse::setCreateAt(const std::string& value)
+void ShowInferServiceResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -576,12 +576,12 @@ void ShowInferServiceResponse::unsetcreateAt()
     createAtIsSet_ = false;
 }
 
-std::string ShowInferServiceResponse::getUpdateAt() const
+int64_t ShowInferServiceResponse::getUpdateAt() const
 {
     return updateAt_;
 }
 
-void ShowInferServiceResponse::setUpdateAt(const std::string& value)
+void ShowInferServiceResponse::setUpdateAt(int64_t value)
 {
     updateAt_ = value;
     updateAtIsSet_ = true;

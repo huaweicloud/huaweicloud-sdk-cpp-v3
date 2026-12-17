@@ -43,6 +43,11 @@ ServiceItemResponse_data::ServiceItemResponse_data()
     tagsIsSet_ = false;
     scheduleIsSet_ = false;
     frozenInfosIsSet_ = false;
+    deploymentCount_ = 0;
+    deploymentCountIsSet_ = false;
+    resourcesIsSet_ = false;
+    resourceDetailsIsSet_ = false;
+    deploymentStatusCountIsSet_ = false;
 }
 
 ServiceItemResponse_data::~ServiceItemResponse_data() = default;
@@ -105,6 +110,18 @@ web::json::value ServiceItemResponse_data::toJson() const
     }
     if(frozenInfosIsSet_) {
         val[utility::conversions::to_string_t("frozen_infos")] = ModelBase::toJson(frozenInfos_);
+    }
+    if(deploymentCountIsSet_) {
+        val[utility::conversions::to_string_t("deployment_count")] = ModelBase::toJson(deploymentCount_);
+    }
+    if(resourcesIsSet_) {
+        val[utility::conversions::to_string_t("resources")] = ModelBase::toJson(resources_);
+    }
+    if(resourceDetailsIsSet_) {
+        val[utility::conversions::to_string_t("resource_details")] = ModelBase::toJson(resourceDetails_);
+    }
+    if(deploymentStatusCountIsSet_) {
+        val[utility::conversions::to_string_t("deployment_status_count")] = ModelBase::toJson(deploymentStatusCount_);
     }
 
     return val;
@@ -264,6 +281,42 @@ bool ServiceItemResponse_data::fromJson(const web::json::value& val)
             std::vector<FrozenInfo> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setFrozenInfos(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("deployment_count"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deployment_count"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDeploymentCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("resources"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("resources"));
+        if(!fieldValue.is_null())
+        {
+            ResourceSummary refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setResources(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("resource_details"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("resource_details"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<ResourceUsageDetail> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setResourceDetails(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("deployment_status_count"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deployment_status_count"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<DeploymentStatusCount> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDeploymentStatusCount(refVal);
         }
     }
     return ok;
@@ -625,6 +678,90 @@ bool ServiceItemResponse_data::frozenInfosIsSet() const
 void ServiceItemResponse_data::unsetfrozenInfos()
 {
     frozenInfosIsSet_ = false;
+}
+
+int32_t ServiceItemResponse_data::getDeploymentCount() const
+{
+    return deploymentCount_;
+}
+
+void ServiceItemResponse_data::setDeploymentCount(int32_t value)
+{
+    deploymentCount_ = value;
+    deploymentCountIsSet_ = true;
+}
+
+bool ServiceItemResponse_data::deploymentCountIsSet() const
+{
+    return deploymentCountIsSet_;
+}
+
+void ServiceItemResponse_data::unsetdeploymentCount()
+{
+    deploymentCountIsSet_ = false;
+}
+
+ResourceSummary ServiceItemResponse_data::getResources() const
+{
+    return resources_;
+}
+
+void ServiceItemResponse_data::setResources(const ResourceSummary& value)
+{
+    resources_ = value;
+    resourcesIsSet_ = true;
+}
+
+bool ServiceItemResponse_data::resourcesIsSet() const
+{
+    return resourcesIsSet_;
+}
+
+void ServiceItemResponse_data::unsetresources()
+{
+    resourcesIsSet_ = false;
+}
+
+std::vector<ResourceUsageDetail>& ServiceItemResponse_data::getResourceDetails()
+{
+    return resourceDetails_;
+}
+
+void ServiceItemResponse_data::setResourceDetails(const std::vector<ResourceUsageDetail>& value)
+{
+    resourceDetails_ = value;
+    resourceDetailsIsSet_ = true;
+}
+
+bool ServiceItemResponse_data::resourceDetailsIsSet() const
+{
+    return resourceDetailsIsSet_;
+}
+
+void ServiceItemResponse_data::unsetresourceDetails()
+{
+    resourceDetailsIsSet_ = false;
+}
+
+std::vector<DeploymentStatusCount>& ServiceItemResponse_data::getDeploymentStatusCount()
+{
+    return deploymentStatusCount_;
+}
+
+void ServiceItemResponse_data::setDeploymentStatusCount(const std::vector<DeploymentStatusCount>& value)
+{
+    deploymentStatusCount_ = value;
+    deploymentStatusCountIsSet_ = true;
+}
+
+bool ServiceItemResponse_data::deploymentStatusCountIsSet() const
+{
+    return deploymentStatusCountIsSet_;
+}
+
+void ServiceItemResponse_data::unsetdeploymentStatusCount()
+{
+    deploymentStatusCountIsSet_ = false;
 }
 
 }

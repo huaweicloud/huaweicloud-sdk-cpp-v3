@@ -27,6 +27,16 @@ ResourceFlavorSpec::ResourceFlavorSpec()
     billingCode_ = "";
     billingCodeIsSet_ = false;
     jobFlavorsIsSet_ = false;
+    dataVolumesIsSet_ = false;
+    rootVolumeIsSet_ = false;
+    nodeConfigTemplate_ = "";
+    nodeConfigTemplateIsSet_ = false;
+    creatingStepsIsSet_ = false;
+    flavorBootType_ = "";
+    flavorBootTypeIsSet_ = false;
+    localDiskDetail_ = "";
+    localDiskDetailIsSet_ = false;
+    attachableQuantityIsSet_ = false;
 }
 
 ResourceFlavorSpec::~ResourceFlavorSpec() = default;
@@ -68,6 +78,27 @@ web::json::value ResourceFlavorSpec::toJson() const
     }
     if(jobFlavorsIsSet_) {
         val[utility::conversions::to_string_t("jobFlavors")] = ModelBase::toJson(jobFlavors_);
+    }
+    if(dataVolumesIsSet_) {
+        val[utility::conversions::to_string_t("dataVolumes")] = ModelBase::toJson(dataVolumes_);
+    }
+    if(rootVolumeIsSet_) {
+        val[utility::conversions::to_string_t("rootVolume")] = ModelBase::toJson(rootVolume_);
+    }
+    if(nodeConfigTemplateIsSet_) {
+        val[utility::conversions::to_string_t("nodeConfigTemplate")] = ModelBase::toJson(nodeConfigTemplate_);
+    }
+    if(creatingStepsIsSet_) {
+        val[utility::conversions::to_string_t("creatingSteps")] = ModelBase::toJson(creatingSteps_);
+    }
+    if(flavorBootTypeIsSet_) {
+        val[utility::conversions::to_string_t("flavorBootType")] = ModelBase::toJson(flavorBootType_);
+    }
+    if(localDiskDetailIsSet_) {
+        val[utility::conversions::to_string_t("localDiskDetail")] = ModelBase::toJson(localDiskDetail_);
+    }
+    if(attachableQuantityIsSet_) {
+        val[utility::conversions::to_string_t("attachableQuantity")] = ModelBase::toJson(attachableQuantity_);
     }
 
     return val;
@@ -164,6 +195,69 @@ bool ResourceFlavorSpec::fromJson(const web::json::value& val)
             std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setJobFlavors(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("dataVolumes"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("dataVolumes"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<DataVolumeItem> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDataVolumes(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("rootVolume"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("rootVolume"));
+        if(!fieldValue.is_null())
+        {
+            RootVolume refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setRootVolume(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("nodeConfigTemplate"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("nodeConfigTemplate"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setNodeConfigTemplate(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("creatingSteps"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("creatingSteps"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<FlavorCreatingStepVO> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setCreatingSteps(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("flavorBootType"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("flavorBootType"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setFlavorBootType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("localDiskDetail"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("localDiskDetail"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setLocalDiskDetail(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("attachableQuantity"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("attachableQuantity"));
+        if(!fieldValue.is_null())
+        {
+            AttachableQuantityVO refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAttachableQuantity(refVal);
         }
     }
     return ok;
@@ -378,6 +472,153 @@ bool ResourceFlavorSpec::jobFlavorsIsSet() const
 void ResourceFlavorSpec::unsetjobFlavors()
 {
     jobFlavorsIsSet_ = false;
+}
+
+std::vector<DataVolumeItem>& ResourceFlavorSpec::getDataVolumes()
+{
+    return dataVolumes_;
+}
+
+void ResourceFlavorSpec::setDataVolumes(const std::vector<DataVolumeItem>& value)
+{
+    dataVolumes_ = value;
+    dataVolumesIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::dataVolumesIsSet() const
+{
+    return dataVolumesIsSet_;
+}
+
+void ResourceFlavorSpec::unsetdataVolumes()
+{
+    dataVolumesIsSet_ = false;
+}
+
+RootVolume ResourceFlavorSpec::getRootVolume() const
+{
+    return rootVolume_;
+}
+
+void ResourceFlavorSpec::setRootVolume(const RootVolume& value)
+{
+    rootVolume_ = value;
+    rootVolumeIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::rootVolumeIsSet() const
+{
+    return rootVolumeIsSet_;
+}
+
+void ResourceFlavorSpec::unsetrootVolume()
+{
+    rootVolumeIsSet_ = false;
+}
+
+std::string ResourceFlavorSpec::getNodeConfigTemplate() const
+{
+    return nodeConfigTemplate_;
+}
+
+void ResourceFlavorSpec::setNodeConfigTemplate(const std::string& value)
+{
+    nodeConfigTemplate_ = value;
+    nodeConfigTemplateIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::nodeConfigTemplateIsSet() const
+{
+    return nodeConfigTemplateIsSet_;
+}
+
+void ResourceFlavorSpec::unsetnodeConfigTemplate()
+{
+    nodeConfigTemplateIsSet_ = false;
+}
+
+std::vector<FlavorCreatingStepVO>& ResourceFlavorSpec::getCreatingSteps()
+{
+    return creatingSteps_;
+}
+
+void ResourceFlavorSpec::setCreatingSteps(const std::vector<FlavorCreatingStepVO>& value)
+{
+    creatingSteps_ = value;
+    creatingStepsIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::creatingStepsIsSet() const
+{
+    return creatingStepsIsSet_;
+}
+
+void ResourceFlavorSpec::unsetcreatingSteps()
+{
+    creatingStepsIsSet_ = false;
+}
+
+std::string ResourceFlavorSpec::getFlavorBootType() const
+{
+    return flavorBootType_;
+}
+
+void ResourceFlavorSpec::setFlavorBootType(const std::string& value)
+{
+    flavorBootType_ = value;
+    flavorBootTypeIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::flavorBootTypeIsSet() const
+{
+    return flavorBootTypeIsSet_;
+}
+
+void ResourceFlavorSpec::unsetflavorBootType()
+{
+    flavorBootTypeIsSet_ = false;
+}
+
+std::string ResourceFlavorSpec::getLocalDiskDetail() const
+{
+    return localDiskDetail_;
+}
+
+void ResourceFlavorSpec::setLocalDiskDetail(const std::string& value)
+{
+    localDiskDetail_ = value;
+    localDiskDetailIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::localDiskDetailIsSet() const
+{
+    return localDiskDetailIsSet_;
+}
+
+void ResourceFlavorSpec::unsetlocalDiskDetail()
+{
+    localDiskDetailIsSet_ = false;
+}
+
+AttachableQuantityVO ResourceFlavorSpec::getAttachableQuantity() const
+{
+    return attachableQuantity_;
+}
+
+void ResourceFlavorSpec::setAttachableQuantity(const AttachableQuantityVO& value)
+{
+    attachableQuantity_ = value;
+    attachableQuantityIsSet_ = true;
+}
+
+bool ResourceFlavorSpec::attachableQuantityIsSet() const
+{
+    return attachableQuantityIsSet_;
+}
+
+void ResourceFlavorSpec::unsetattachableQuantity()
+{
+    attachableQuantityIsSet_ = false;
 }
 
 }

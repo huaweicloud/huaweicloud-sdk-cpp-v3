@@ -14,6 +14,7 @@
 #include <huaweicloud/modelarts/v1/model/Image.h>
 #include <huaweicloud/modelarts/v1/model/VolumeRes.h>
 #include <string>
+#include <huaweicloud/modelarts/v1/model/PodSpecResp.h>
 #include <huaweicloud/modelarts/v1/model/Lease.h>
 #include <huaweicloud/modelarts/v1/model/AffinityType.h>
 #include <huaweicloud/modelarts/v1/model/Pool.h>
@@ -71,7 +72,7 @@ public:
     void setDescription(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：本地IDE（如PyCharm、VS Code）或SSH客户端，通过SSH远程接入Notebook实例时需要的相关配置。
+    /// **参数解释**：创建Jupyter或者Code-Server，本地IDE（如VS Code）或通过SSH远程接入Notebook实例时需要的相关配置
     /// </summary>
 
     std::vector<EndpointsRes>& getEndpoints();
@@ -197,7 +198,7 @@ public:
     void setWorkspaceId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - DEFAULT：CodeLab免费规格实例，每个用户最多只能创建一个。 - NOTEBOOK：计费规格实例。
+    /// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：计费规格实例。
     /// </summary>
 
     std::string getFeature() const;
@@ -304,6 +305,15 @@ public:
     void unsettags();
     void setTags(const std::vector<TmsTagResponse>& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    PodSpecResp getPodSpec() const;
+    bool podSpecIsSet() const;
+    void unsetpodSpec();
+    void setPodSpec(const PodSpecResp& value);
+
 
 protected:
     std::vector<JobProgress> actionProgress_;
@@ -362,6 +372,8 @@ protected:
     bool jupyterVersionIsSet_;
     std::vector<TmsTagResponse> tags_;
     bool tagsIsSet_;
+    PodSpecResp podSpec_;
+    bool podSpecIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

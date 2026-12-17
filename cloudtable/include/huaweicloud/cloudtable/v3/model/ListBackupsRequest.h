@@ -1,0 +1,148 @@
+
+#ifndef HUAWEICLOUD_SDK_CLOUDTABLE_V3_MODEL_ListBackupsRequest_H_
+#define HUAWEICLOUD_SDK_CLOUDTABLE_V3_MODEL_ListBackupsRequest_H_
+
+
+#include <huaweicloud/cloudtable/v3/CloudTableExport.h>
+
+#include <huaweicloud/core/utils/ModelBase.h>
+#include <huaweicloud/core/utils/Utils.h>
+#include <huaweicloud/core/http/HttpResponse.h>
+
+#include <string>
+
+namespace HuaweiCloud {
+namespace Sdk {
+namespace Cloudtable {
+namespace V3 {
+namespace Model {
+
+using namespace HuaweiCloud::Sdk::Core::Utils;
+using namespace HuaweiCloud::Sdk::Core::Http;
+/// <summary>
+/// Request Object
+/// </summary>
+class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  ListBackupsRequest
+    : public ModelBase
+{
+public:
+    ListBackupsRequest();
+    virtual ~ListBackupsRequest();
+
+    /////////////////////////////////////////////
+    /// ModelBase overrides
+
+    void validate() override;
+    web::json::value toJson() const override;
+    bool fromJson(const web::json::value& json) override;
+    /////////////////////////////////////////////
+    /// ListBackupsRequest members
+
+    /// <summary>
+    /// **参数解释**：集群 ID。获取方法，请参见[获取集群ID](cloudtable_api_0016.xml)。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getClusterId() const;
+    bool clusterIdIsSet() const;
+    void unsetclusterId();
+    void setClusterId(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+    /// </summary>
+
+    std::string getXLanguage() const;
+    bool xLanguageIsSet() const;
+    void unsetxLanguage();
+    void setXLanguage(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：每页返回的数据条数，用于分页控制。 **约束限制**：不涉及。 **取值范围**：[1,100]。 **默认取值**：10。
+    /// </summary>
+
+    int32_t getLimit() const;
+    bool limitIsSet() const;
+    void unsetlimit();
+    void setLimit(int32_t value);
+
+    /// <summary>
+    /// **参数解释**：分页偏移量，从 0 开始。 **约束限制**：不涉及。 **取值范围**：大于等于 0。 **默认取值**：0。
+    /// </summary>
+
+    int32_t getOffset() const;
+    bool offsetIsSet() const;
+    void unsetoffset();
+    void setOffset(int32_t value);
+
+    /// <summary>
+    /// **参数解释**：备份来源，AUTO 为定时任务备份，MANUAL 为手动备份。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getBackupSource() const;
+    bool backupSourceIsSet() const;
+    void unsetbackupSource();
+    void setBackupSource(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：关键字搜索，支持按名称或任务ID进行模糊匹配；不传则返回所有符合条件的记录。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getKeyword() const;
+    bool keywordIsSet() const;
+    void unsetkeyword();
+    void setKeyword(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：排序字段。 **约束限制**：不涉及。 **取值范围**：create_time（创建时间）。 **默认取值**：create_time。
+    /// </summary>
+
+    std::string getSortKey() const;
+    bool sortKeyIsSet() const;
+    void unsetsortKey();
+    void setSortKey(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：排序方向。 **约束限制**：不涉及。 **取值范围**：asc（升序）、desc（降序）。 **默认取值**：desc，表示降序。
+    /// </summary>
+
+    std::string getSortDir() const;
+    bool sortDirIsSet() const;
+    void unsetsortDir();
+    void setSortDir(const std::string& value);
+
+
+protected:
+    std::string clusterId_;
+    bool clusterIdIsSet_;
+    std::string xLanguage_;
+    bool xLanguageIsSet_;
+    int32_t limit_;
+    bool limitIsSet_;
+    int32_t offset_;
+    bool offsetIsSet_;
+    std::string backupSource_;
+    bool backupSourceIsSet_;
+    std::string keyword_;
+    bool keywordIsSet_;
+    std::string sortKey_;
+    bool sortKeyIsSet_;
+    std::string sortDir_;
+    bool sortDirIsSet_;
+
+#ifdef RTTR_FLAG
+    RTTR_ENABLE()
+public:
+    ListBackupsRequest& dereference_from_shared_ptr(std::shared_ptr<ListBackupsRequest> ptr) {
+        return *ptr;
+    }
+#endif
+};
+
+
+}
+}
+}
+}
+}
+
+#endif // HUAWEICLOUD_SDK_CLOUDTABLE_V3_MODEL_ListBackupsRequest_H_

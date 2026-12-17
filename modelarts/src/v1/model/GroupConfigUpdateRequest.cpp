@@ -50,6 +50,10 @@ GroupConfigUpdateRequest::GroupConfigUpdateRequest()
     deploymentTaskLimitIsSet_ = false;
     scheduleStrategy_ = "";
     scheduleStrategyIsSet_ = false;
+    asyncScheduling_ = false;
+    asyncSchedulingIsSet_ = false;
+    agencyName_ = "";
+    agencyNameIsSet_ = false;
 }
 
 GroupConfigUpdateRequest::~GroupConfigUpdateRequest() = default;
@@ -124,6 +128,12 @@ web::json::value GroupConfigUpdateRequest::toJson() const
     }
     if(scheduleStrategyIsSet_) {
         val[utility::conversions::to_string_t("schedule_strategy")] = ModelBase::toJson(scheduleStrategy_);
+    }
+    if(asyncSchedulingIsSet_) {
+        val[utility::conversions::to_string_t("async_scheduling")] = ModelBase::toJson(asyncScheduling_);
+    }
+    if(agencyNameIsSet_) {
+        val[utility::conversions::to_string_t("agency_name")] = ModelBase::toJson(agencyName_);
     }
 
     return val;
@@ -319,6 +329,24 @@ bool GroupConfigUpdateRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setScheduleStrategy(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("async_scheduling"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("async_scheduling"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAsyncScheduling(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("agency_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("agency_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAgencyName(refVal);
         }
     }
     return ok;
@@ -764,6 +792,48 @@ bool GroupConfigUpdateRequest::scheduleStrategyIsSet() const
 void GroupConfigUpdateRequest::unsetscheduleStrategy()
 {
     scheduleStrategyIsSet_ = false;
+}
+
+bool GroupConfigUpdateRequest::isAsyncScheduling() const
+{
+    return asyncScheduling_;
+}
+
+void GroupConfigUpdateRequest::setAsyncScheduling(bool value)
+{
+    asyncScheduling_ = value;
+    asyncSchedulingIsSet_ = true;
+}
+
+bool GroupConfigUpdateRequest::asyncSchedulingIsSet() const
+{
+    return asyncSchedulingIsSet_;
+}
+
+void GroupConfigUpdateRequest::unsetasyncScheduling()
+{
+    asyncSchedulingIsSet_ = false;
+}
+
+std::string GroupConfigUpdateRequest::getAgencyName() const
+{
+    return agencyName_;
+}
+
+void GroupConfigUpdateRequest::setAgencyName(const std::string& value)
+{
+    agencyName_ = value;
+    agencyNameIsSet_ = true;
+}
+
+bool GroupConfigUpdateRequest::agencyNameIsSet() const
+{
+    return agencyNameIsSet_;
+}
+
+void GroupConfigUpdateRequest::unsetagencyName()
+{
+    agencyNameIsSet_ = false;
 }
 
 }

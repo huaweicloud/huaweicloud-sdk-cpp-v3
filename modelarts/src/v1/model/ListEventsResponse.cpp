@@ -18,6 +18,8 @@ ListEventsResponse::ListEventsResponse()
     kindIsSet_ = false;
     metadataIsSet_ = false;
     itemsIsSet_ = false;
+    total_ = 0;
+    totalIsSet_ = false;
 }
 
 ListEventsResponse::~ListEventsResponse() = default;
@@ -41,6 +43,9 @@ web::json::value ListEventsResponse::toJson() const
     }
     if(itemsIsSet_) {
         val[utility::conversions::to_string_t("items")] = ModelBase::toJson(items_);
+    }
+    if(totalIsSet_) {
+        val[utility::conversions::to_string_t("total")] = ModelBase::toJson(total_);
     }
 
     return val;
@@ -83,6 +88,15 @@ bool ListEventsResponse::fromJson(const web::json::value& val)
             std::vector<EventModel> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setItems(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("total"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("total"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setTotal(refVal);
         }
     }
     return ok;
@@ -171,6 +185,27 @@ bool ListEventsResponse::itemsIsSet() const
 void ListEventsResponse::unsetitems()
 {
     itemsIsSet_ = false;
+}
+
+int32_t ListEventsResponse::getTotal() const
+{
+    return total_;
+}
+
+void ListEventsResponse::setTotal(int32_t value)
+{
+    total_ = value;
+    totalIsSet_ = true;
+}
+
+bool ListEventsResponse::totalIsSet() const
+{
+    return totalIsSet_;
+}
+
+void ListEventsResponse::unsettotal()
+{
+    totalIsSet_ = false;
 }
 
 }

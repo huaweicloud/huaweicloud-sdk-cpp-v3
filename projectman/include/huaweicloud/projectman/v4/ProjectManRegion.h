@@ -58,6 +58,26 @@ public:
             { 
                 "https://projectman-ext.sa-brazil-1.myhuaweicloud.com"
             });
+        regions["la-south-2"] = Region("la-south-2",
+            { 
+                "https://projectman-ext.la-south-2.myhuaweicloud.com"
+            });
+        regions["af-south-1"] = Region("af-south-1",
+            { 
+                "https://projectman-ext.af-south-1.myhuaweicloud.com"
+            });
+        regions["tr-west-1"] = Region("tr-west-1",
+            { 
+                "https://projectman-ext.tr-west-1.myhuaweicloud.com"
+            });
+        regions["af-north-1"] = Region("af-north-1",
+            { 
+                "https://projectman-ext.af-north-1.myhuaweicloud.com"
+            });
+        regions["me-east-1"] = Region("me-east-1",
+            { 
+                "https://projectman-ext.me-east-1.myhuaweicloud.com"
+            });
         return regions;
     }
 private:

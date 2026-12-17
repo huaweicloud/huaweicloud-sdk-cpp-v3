@@ -18,6 +18,8 @@ Taints::Taints()
     valueIsSet_ = false;
     effect_ = "";
     effectIsSet_ = false;
+    timeAdded_ = utility::datetime();
+    timeAddedIsSet_ = false;
 }
 
 Taints::~Taints() = default;
@@ -38,6 +40,9 @@ web::json::value Taints::toJson() const
     }
     if(effectIsSet_) {
         val[utility::conversions::to_string_t("effect")] = ModelBase::toJson(effect_);
+    }
+    if(timeAddedIsSet_) {
+        val[utility::conversions::to_string_t("timeAdded")] = ModelBase::toJson(timeAdded_);
     }
 
     return val;
@@ -71,6 +76,15 @@ bool Taints::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEffect(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("timeAdded"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("timeAdded"));
+        if(!fieldValue.is_null())
+        {
+            utility::datetime refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setTimeAdded(refVal);
         }
     }
     return ok;
@@ -138,6 +152,27 @@ bool Taints::effectIsSet() const
 void Taints::unseteffect()
 {
     effectIsSet_ = false;
+}
+
+utility::datetime Taints::getTimeAdded() const
+{
+    return timeAdded_;
+}
+
+void Taints::setTimeAdded(const utility::datetime& value)
+{
+    timeAdded_ = value;
+    timeAddedIsSet_ = true;
+}
+
+bool Taints::timeAddedIsSet() const
+{
+    return timeAddedIsSet_;
+}
+
+void Taints::unsettimeAdded()
+{
+    timeAddedIsSet_ = false;
 }
 
 }

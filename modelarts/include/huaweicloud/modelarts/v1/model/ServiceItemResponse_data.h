@@ -9,7 +9,10 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/ResourceSummary.h>
+#include <huaweicloud/modelarts/v1/model/ResourceUsageDetail.h>
 #include <huaweicloud/modelarts/v1/model/TagsResponse.h>
+#include <huaweicloud/modelarts/v1/model/DeploymentStatusCount.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/ScheduleConfigResponse.h>
 #include <huaweicloud/modelarts/v1/model/FrozenInfo.h>
@@ -70,7 +73,7 @@ public:
     void setStatus(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。
+    /// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。
     /// </summary>
 
     std::string getVersion() const;
@@ -195,6 +198,42 @@ public:
     void unsetfrozenInfos();
     void setFrozenInfos(const std::vector<FrozenInfo>& value);
 
+    /// <summary>
+    /// **参数解释：** 部署总数 **取值范围：** 不涉及。
+    /// </summary>
+
+    int32_t getDeploymentCount() const;
+    bool deploymentCountIsSet() const;
+    void unsetdeploymentCount();
+    void setDeploymentCount(int32_t value);
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    ResourceSummary getResources() const;
+    bool resourcesIsSet() const;
+    void unsetresources();
+    void setResources(const ResourceSummary& value);
+
+    /// <summary>
+    /// **参数解释：** 资源用量明细。
+    /// </summary>
+
+    std::vector<ResourceUsageDetail>& getResourceDetails();
+    bool resourceDetailsIsSet() const;
+    void unsetresourceDetails();
+    void setResourceDetails(const std::vector<ResourceUsageDetail>& value);
+
+    /// <summary>
+    /// **参数解释：** 按部署状态统计数量。
+    /// </summary>
+
+    std::vector<DeploymentStatusCount>& getDeploymentStatusCount();
+    bool deploymentStatusCountIsSet() const;
+    void unsetdeploymentStatusCount();
+    void setDeploymentStatusCount(const std::vector<DeploymentStatusCount>& value);
+
 
 protected:
     std::string id_;
@@ -231,6 +270,14 @@ protected:
     bool scheduleIsSet_;
     std::vector<FrozenInfo> frozenInfos_;
     bool frozenInfosIsSet_;
+    int32_t deploymentCount_;
+    bool deploymentCountIsSet_;
+    ResourceSummary resources_;
+    bool resourcesIsSet_;
+    std::vector<ResourceUsageDetail> resourceDetails_;
+    bool resourceDetailsIsSet_;
+    std::vector<DeploymentStatusCount> deploymentStatusCount_;
+    bool deploymentStatusCountIsSet_;
 
 };
 

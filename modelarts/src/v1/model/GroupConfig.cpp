@@ -49,7 +49,7 @@ GroupConfig::GroupConfig()
     deployTypeIsSet_ = false;
     mirrorTrafficEnable_ = false;
     mirrorTrafficEnableIsSet_ = false;
-    mirrorTrafficWeight_ = "";
+    mirrorTrafficWeight_ = 0;
     mirrorTrafficWeightIsSet_ = false;
     versionCount_ = 0;
     versionCountIsSet_ = false;
@@ -59,6 +59,10 @@ GroupConfig::GroupConfig()
     updateAtIsSet_ = false;
     modelIsSet_ = false;
     advancedConfigIsSet_ = false;
+    asyncScheduling_ = false;
+    asyncSchedulingIsSet_ = false;
+    agencyName_ = "";
+    agencyNameIsSet_ = false;
 }
 
 GroupConfig::~GroupConfig() = default;
@@ -145,6 +149,12 @@ web::json::value GroupConfig::toJson() const
     }
     if(advancedConfigIsSet_) {
         val[utility::conversions::to_string_t("advanced_config")] = ModelBase::toJson(advancedConfig_);
+    }
+    if(asyncSchedulingIsSet_) {
+        val[utility::conversions::to_string_t("async_scheduling")] = ModelBase::toJson(asyncScheduling_);
+    }
+    if(agencyNameIsSet_) {
+        val[utility::conversions::to_string_t("agency_name")] = ModelBase::toJson(agencyName_);
     }
 
     return val;
@@ -328,7 +338,7 @@ bool GroupConfig::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mirror_traffic_weight"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMirrorTrafficWeight(refVal);
         }
@@ -376,6 +386,24 @@ bool GroupConfig::fromJson(const web::json::value& val)
             AdvancedConfig refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAdvancedConfig(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("async_scheduling"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("async_scheduling"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAsyncScheduling(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("agency_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("agency_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAgencyName(refVal);
         }
     }
     return ok;
@@ -781,12 +809,12 @@ void GroupConfig::unsetmirrorTrafficEnable()
     mirrorTrafficEnableIsSet_ = false;
 }
 
-std::string GroupConfig::getMirrorTrafficWeight() const
+int32_t GroupConfig::getMirrorTrafficWeight() const
 {
     return mirrorTrafficWeight_;
 }
 
-void GroupConfig::setMirrorTrafficWeight(const std::string& value)
+void GroupConfig::setMirrorTrafficWeight(int32_t value)
 {
     mirrorTrafficWeight_ = value;
     mirrorTrafficWeightIsSet_ = true;
@@ -905,6 +933,48 @@ bool GroupConfig::advancedConfigIsSet() const
 void GroupConfig::unsetadvancedConfig()
 {
     advancedConfigIsSet_ = false;
+}
+
+bool GroupConfig::isAsyncScheduling() const
+{
+    return asyncScheduling_;
+}
+
+void GroupConfig::setAsyncScheduling(bool value)
+{
+    asyncScheduling_ = value;
+    asyncSchedulingIsSet_ = true;
+}
+
+bool GroupConfig::asyncSchedulingIsSet() const
+{
+    return asyncSchedulingIsSet_;
+}
+
+void GroupConfig::unsetasyncScheduling()
+{
+    asyncSchedulingIsSet_ = false;
+}
+
+std::string GroupConfig::getAgencyName() const
+{
+    return agencyName_;
+}
+
+void GroupConfig::setAgencyName(const std::string& value)
+{
+    agencyName_ = value;
+    agencyNameIsSet_ = true;
+}
+
+bool GroupConfig::agencyNameIsSet() const
+{
+    return agencyNameIsSet_;
+}
+
+void GroupConfig::unsetagencyName()
+{
+    agencyNameIsSet_ = false;
 }
 
 }

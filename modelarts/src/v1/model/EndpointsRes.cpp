@@ -14,12 +14,15 @@ EndpointsRes::EndpointsRes()
 {
     devService_ = "";
     devServiceIsSet_ = false;
+    keyPairNamesIsSet_ = false;
     service_ = "";
     serviceIsSet_ = false;
     uri_ = "";
     uriIsSet_ = false;
-    keyPairNamesIsSet_ = false;
+    version_ = "";
+    versionIsSet_ = false;
     extensionsIsSet_ = false;
+    allowedAccessIpsIsSet_ = false;
 }
 
 EndpointsRes::~EndpointsRes() = default;
@@ -35,17 +38,23 @@ web::json::value EndpointsRes::toJson() const
     if(devServiceIsSet_) {
         val[utility::conversions::to_string_t("dev_service")] = ModelBase::toJson(devService_);
     }
+    if(keyPairNamesIsSet_) {
+        val[utility::conversions::to_string_t("key_pair_names")] = ModelBase::toJson(keyPairNames_);
+    }
     if(serviceIsSet_) {
         val[utility::conversions::to_string_t("service")] = ModelBase::toJson(service_);
     }
     if(uriIsSet_) {
         val[utility::conversions::to_string_t("uri")] = ModelBase::toJson(uri_);
     }
-    if(keyPairNamesIsSet_) {
-        val[utility::conversions::to_string_t("key_pair_names")] = ModelBase::toJson(keyPairNames_);
+    if(versionIsSet_) {
+        val[utility::conversions::to_string_t("version")] = ModelBase::toJson(version_);
     }
     if(extensionsIsSet_) {
         val[utility::conversions::to_string_t("extensions")] = ModelBase::toJson(extensions_);
+    }
+    if(allowedAccessIpsIsSet_) {
+        val[utility::conversions::to_string_t("allowed_access_ips")] = ModelBase::toJson(allowedAccessIps_);
     }
 
     return val;
@@ -61,6 +70,15 @@ bool EndpointsRes::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setDevService(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("key_pair_names"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("key_pair_names"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setKeyPairNames(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("service"))) {
@@ -81,13 +99,13 @@ bool EndpointsRes::fromJson(const web::json::value& val)
             setUri(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("key_pair_names"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("key_pair_names"));
+    if(val.has_field(utility::conversions::to_string_t("version"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("version"));
         if(!fieldValue.is_null())
         {
-            std::vector<std::string> refVal;
+            std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setKeyPairNames(refVal);
+            setVersion(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("extensions"))) {
@@ -97,6 +115,15 @@ bool EndpointsRes::fromJson(const web::json::value& val)
             std::map<std::string, std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setExtensions(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("allowed_access_ips"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("allowed_access_ips"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAllowedAccessIps(refVal);
         }
     }
     return ok;
@@ -122,6 +149,27 @@ bool EndpointsRes::devServiceIsSet() const
 void EndpointsRes::unsetdevService()
 {
     devServiceIsSet_ = false;
+}
+
+std::vector<std::string>& EndpointsRes::getKeyPairNames()
+{
+    return keyPairNames_;
+}
+
+void EndpointsRes::setKeyPairNames(const std::vector<std::string>& value)
+{
+    keyPairNames_ = value;
+    keyPairNamesIsSet_ = true;
+}
+
+bool EndpointsRes::keyPairNamesIsSet() const
+{
+    return keyPairNamesIsSet_;
+}
+
+void EndpointsRes::unsetkeyPairNames()
+{
+    keyPairNamesIsSet_ = false;
 }
 
 std::string EndpointsRes::getService() const
@@ -166,25 +214,25 @@ void EndpointsRes::unseturi()
     uriIsSet_ = false;
 }
 
-std::vector<std::string>& EndpointsRes::getKeyPairNames()
+std::string EndpointsRes::getVersion() const
 {
-    return keyPairNames_;
+    return version_;
 }
 
-void EndpointsRes::setKeyPairNames(const std::vector<std::string>& value)
+void EndpointsRes::setVersion(const std::string& value)
 {
-    keyPairNames_ = value;
-    keyPairNamesIsSet_ = true;
+    version_ = value;
+    versionIsSet_ = true;
 }
 
-bool EndpointsRes::keyPairNamesIsSet() const
+bool EndpointsRes::versionIsSet() const
 {
-    return keyPairNamesIsSet_;
+    return versionIsSet_;
 }
 
-void EndpointsRes::unsetkeyPairNames()
+void EndpointsRes::unsetversion()
 {
-    keyPairNamesIsSet_ = false;
+    versionIsSet_ = false;
 }
 
 std::map<std::string, std::string>& EndpointsRes::getExtensions()
@@ -206,6 +254,27 @@ bool EndpointsRes::extensionsIsSet() const
 void EndpointsRes::unsetextensions()
 {
     extensionsIsSet_ = false;
+}
+
+std::vector<std::string>& EndpointsRes::getAllowedAccessIps()
+{
+    return allowedAccessIps_;
+}
+
+void EndpointsRes::setAllowedAccessIps(const std::vector<std::string>& value)
+{
+    allowedAccessIps_ = value;
+    allowedAccessIpsIsSet_ = true;
+}
+
+bool EndpointsRes::allowedAccessIpsIsSet() const
+{
+    return allowedAccessIpsIsSet_;
+}
+
+void EndpointsRes::unsetallowedAccessIps()
+{
+    allowedAccessIpsIsSet_ = false;
 }
 
 }

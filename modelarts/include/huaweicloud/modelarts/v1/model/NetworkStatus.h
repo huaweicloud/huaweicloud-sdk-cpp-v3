@@ -9,8 +9,11 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/SubnetStatus.h>
 #include <string>
+#include <huaweicloud/modelarts/v1/model/ExpressGatewayStatus.h>
 #include <huaweicloud/modelarts/v1/model/NetworkConnectionStatus.h>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -49,6 +52,60 @@ public:
     void setPhase(const std::string& value);
 
     /// <summary>
+    /// **参数解释**：网络异常原因的描述信息。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getMessage() const;
+    bool messageIsSet() const;
+    void unsetmessage();
+    void setMessage(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：网络是否已启用ipv6。 **取值范围**：不涉及。
+    /// </summary>
+
+    bool isIpv6enable() const;
+    bool ipv6enableIsSet() const;
+    void unsetipv6enable();
+    void setIpv6enable(bool value);
+
+    /// <summary>
+    /// **参数解释**：网络对应的VPC ID。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getVpcId() const;
+    bool vpcIdIsSet() const;
+    void unsetvpcId();
+    void setVpcId(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：已添加的扩展网段列表。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::vector<std::string>& getExtendCidrs();
+    bool extendCidrsIsSet() const;
+    void unsetextendCidrs();
+    void setExtendCidrs(const std::vector<std::string>& value);
+
+    /// <summary>
+    /// **参数解释**：网络中子网的状态信息列表。
+    /// </summary>
+
+    std::vector<SubnetStatus>& getSubnets();
+    bool subnetsIsSet() const;
+    void unsetsubnets();
+    void setSubnets(const std::vector<SubnetStatus>& value);
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    ExpressGatewayStatus getExpressGateway() const;
+    bool expressGatewayIsSet() const;
+    void unsetexpressGateway();
+    void setExpressGateway(const ExpressGatewayStatus& value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -61,6 +118,18 @@ public:
 protected:
     std::string phase_;
     bool phaseIsSet_;
+    std::string message_;
+    bool messageIsSet_;
+    bool ipv6enable_;
+    bool ipv6enableIsSet_;
+    std::string vpcId_;
+    bool vpcIdIsSet_;
+    std::vector<std::string> extendCidrs_;
+    bool extendCidrsIsSet_;
+    std::vector<SubnetStatus> subnets_;
+    bool subnetsIsSet_;
+    ExpressGatewayStatus expressGateway_;
+    bool expressGatewayIsSet_;
     NetworkConnectionStatus connectionStatus_;
     bool connectionStatusIsSet_;
 

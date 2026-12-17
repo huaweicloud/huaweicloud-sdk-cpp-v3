@@ -20,6 +20,9 @@ DataVolumesReq::DataVolumesReq()
     uriIsSet_ = false;
     efsId_ = "";
     efsIdIsSet_ = false;
+    readOnly_ = false;
+    readOnlyIsSet_ = false;
+    mountOptionsIsSet_ = false;
 }
 
 DataVolumesReq::~DataVolumesReq() = default;
@@ -43,6 +46,12 @@ web::json::value DataVolumesReq::toJson() const
     }
     if(efsIdIsSet_) {
         val[utility::conversions::to_string_t("efs_id")] = ModelBase::toJson(efsId_);
+    }
+    if(readOnlyIsSet_) {
+        val[utility::conversions::to_string_t("read_only")] = ModelBase::toJson(readOnly_);
+    }
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
     }
 
     return val;
@@ -85,6 +94,24 @@ bool DataVolumesReq::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEfsId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("read_only"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("read_only"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setReadOnly(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountOptions(refVal);
         }
     }
     return ok;
@@ -173,6 +200,48 @@ bool DataVolumesReq::efsIdIsSet() const
 void DataVolumesReq::unsetefsId()
 {
     efsIdIsSet_ = false;
+}
+
+bool DataVolumesReq::isReadOnly() const
+{
+    return readOnly_;
+}
+
+void DataVolumesReq::setReadOnly(bool value)
+{
+    readOnly_ = value;
+    readOnlyIsSet_ = true;
+}
+
+bool DataVolumesReq::readOnlyIsSet() const
+{
+    return readOnlyIsSet_;
+}
+
+void DataVolumesReq::unsetreadOnly()
+{
+    readOnlyIsSet_ = false;
+}
+
+std::vector<std::string>& DataVolumesReq::getMountOptions()
+{
+    return mountOptions_;
+}
+
+void DataVolumesReq::setMountOptions(const std::vector<std::string>& value)
+{
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
+}
+
+bool DataVolumesReq::mountOptionsIsSet() const
+{
+    return mountOptionsIsSet_;
+}
+
+void DataVolumesReq::unsetmountOptions()
+{
+    mountOptionsIsSet_ = false;
 }
 
 }

@@ -107,10 +107,10 @@ public:
     /// **参数解释：** 镜像流量权重。 **取值范围：** 50。
     /// </summary>
 
-    std::string getMirrorTrafficWeight() const;
+    int32_t getMirrorTrafficWeight() const;
     bool mirrorTrafficWeightIsSet() const;
     void unsetmirrorTrafficWeight();
-    void setMirrorTrafficWeight(const std::string& value);
+    void setMirrorTrafficWeight(int32_t value);
 
     /// <summary>
     /// **参数解释：** 权重百分比，分配到此模型的流量权重，仅当模型部署为在线服务时需要配置。 **取值范围：** [0, 100]。
@@ -184,6 +184,24 @@ public:
     void unsetfrozenInfos();
     void setFrozenInfos(const std::vector<FrozenInfo>& value);
 
+    /// <summary>
+    /// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+    /// </summary>
+
+    bool isAsyncScheduling() const;
+    bool asyncSchedulingIsSet() const;
+    void unsetasyncScheduling();
+    void setAsyncScheduling(bool value);
+
+    /// <summary>
+    /// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+    /// </summary>
+
+    std::string getSchedulerOrder() const;
+    bool schedulerOrderIsSet() const;
+    void unsetschedulerOrder();
+    void setSchedulerOrder(const std::string& value);
+
 
 protected:
     std::string id_;
@@ -200,7 +218,7 @@ protected:
     bool ltsStateIsSet_;
     bool mirrorTrafficEnable_;
     bool mirrorTrafficEnableIsSet_;
-    std::string mirrorTrafficWeight_;
+    int32_t mirrorTrafficWeight_;
     bool mirrorTrafficWeightIsSet_;
     int32_t weight_;
     bool weightIsSet_;
@@ -218,6 +236,10 @@ protected:
     bool updateAtIsSet_;
     std::vector<FrozenInfo> frozenInfos_;
     bool frozenInfosIsSet_;
+    bool asyncScheduling_;
+    bool asyncSchedulingIsSet_;
+    std::string schedulerOrder_;
+    bool schedulerOrderIsSet_;
 
 };
 

@@ -43,19 +43,19 @@ public:
     /// **参数解释：** 服务唯一id
     /// </summary>
 
-    std::string getId() const;
-    bool idIsSet() const;
-    void unsetid();
-    void setId(const std::string& value);
+    std::string getServiceId() const;
+    bool serviceIdIsSet() const;
+    void unsetserviceId();
+    void setServiceId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务部署名字，可以为all
+    /// **参数解释：** 服务部署id，可以为all
     /// </summary>
 
-    std::string getName() const;
-    bool nameIsSet() const;
-    void unsetname();
-    void setName(const std::string& value);
+    std::string getDeploymentId() const;
+    bool deploymentIdIsSet() const;
+    void unsetdeploymentId();
+    void setDeploymentId(const std::string& value);
 
     /// <summary>
     /// **参数解释：** 服务实例状态，一次支持多种状态筛选，多种状态以\&quot;,\&quot;连接，不能存在空格。默认不过滤。取值范围有4种RUNNING（运行中）、ERROR（错误）、INIT（初始化）、DELETED（已删除)。 **约束限制：** 不涉及。
@@ -95,10 +95,10 @@ public:
 
 
 protected:
-    std::string id_;
-    bool idIsSet_;
-    std::string name_;
-    bool nameIsSet_;
+    std::string serviceId_;
+    bool serviceIdIsSet_;
+    std::string deploymentId_;
+    bool deploymentIdIsSet_;
     std::vector<std::string> status_;
     bool statusIsSet_;
     int32_t limit_;

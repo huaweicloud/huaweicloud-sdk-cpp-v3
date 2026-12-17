@@ -80,7 +80,7 @@ bool NetworkCreationRequest::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("spec"));
         if(!fieldValue.is_null())
         {
-            NetworkSpec refVal;
+            NetworkSpecCreation refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setSpec(refVal);
         }
@@ -152,12 +152,12 @@ void NetworkCreationRequest::unsetmetadata()
     metadataIsSet_ = false;
 }
 
-NetworkSpec NetworkCreationRequest::getSpec() const
+NetworkSpecCreation NetworkCreationRequest::getSpec() const
 {
     return spec_;
 }
 
-void NetworkCreationRequest::setSpec(const NetworkSpec& value)
+void NetworkCreationRequest::setSpec(const NetworkSpecCreation& value)
 {
     spec_ = value;
     specIsSet_ = true;

@@ -18,6 +18,8 @@ CreateApiKeyReq::CreateApiKeyReq()
     descriptionIsSet_ = false;
     scope_ = "";
     scopeIsSet_ = false;
+    workspaceId_ = "";
+    workspaceIdIsSet_ = false;
 }
 
 CreateApiKeyReq::~CreateApiKeyReq() = default;
@@ -38,6 +40,9 @@ web::json::value CreateApiKeyReq::toJson() const
     }
     if(scopeIsSet_) {
         val[utility::conversions::to_string_t("scope")] = ModelBase::toJson(scope_);
+    }
+    if(workspaceIdIsSet_) {
+        val[utility::conversions::to_string_t("workspace_id")] = ModelBase::toJson(workspaceId_);
     }
 
     return val;
@@ -71,6 +76,15 @@ bool CreateApiKeyReq::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setScope(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("workspace_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("workspace_id"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setWorkspaceId(refVal);
         }
     }
     return ok;
@@ -138,6 +152,27 @@ bool CreateApiKeyReq::scopeIsSet() const
 void CreateApiKeyReq::unsetscope()
 {
     scopeIsSet_ = false;
+}
+
+std::string CreateApiKeyReq::getWorkspaceId() const
+{
+    return workspaceId_;
+}
+
+void CreateApiKeyReq::setWorkspaceId(const std::string& value)
+{
+    workspaceId_ = value;
+    workspaceIdIsSet_ = true;
+}
+
+bool CreateApiKeyReq::workspaceIdIsSet() const
+{
+    return workspaceIdIsSet_;
+}
+
+void CreateApiKeyReq::unsetworkspaceId()
+{
+    workspaceIdIsSet_ = false;
 }
 
 }

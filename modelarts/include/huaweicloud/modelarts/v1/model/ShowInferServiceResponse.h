@@ -90,7 +90,7 @@ public:
     void setDeployType(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 服务当前状态。 **取值范围：** - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。 - INIT：待部署。
+    /// **参数解释：** 服务当前状态。 **取值范围：** - INIT：待部署。 - CREATING：创建中 。 - QUEUE：排队中 。 - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。
     /// </summary>
 
     std::string getStatus() const;
@@ -165,19 +165,19 @@ public:
     /// **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
     /// </summary>
 
-    std::string getCreateAt() const;
+    int64_t getCreateAt() const;
     bool createAtIsSet() const;
     void unsetcreateAt();
-    void setCreateAt(const std::string& value);
+    void setCreateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
     /// </summary>
 
-    std::string getUpdateAt() const;
+    int64_t getUpdateAt() const;
     bool updateAtIsSet() const;
     void unsetupdateAt();
-    void setUpdateAt(const std::string& value);
+    void setUpdateAt(int64_t value);
 
     /// <summary>
     /// **参数解释：** 模型类型。 **取值范围：** - TEXT_GENERATION：文本生成 - IMAGE_UNDERSTANDING：图像理解 - VIDEO_GENERATION：视频生成 - IMAGE_GENERATION：图像生成 - RERANK：重排序 - VECTOR_MODEL：向量模型 - EMBEDDING：Embedding嵌入
@@ -234,9 +234,9 @@ protected:
     bool deployTimeoutMinutesIsSet_;
     std::vector<ScheduleConfigResponse> schedule_;
     bool scheduleIsSet_;
-    std::string createAt_;
+    int64_t createAt_;
     bool createAtIsSet_;
-    std::string updateAt_;
+    int64_t updateAt_;
     bool updateAtIsSet_;
     std::string taskType_;
     bool taskTypeIsSet_;

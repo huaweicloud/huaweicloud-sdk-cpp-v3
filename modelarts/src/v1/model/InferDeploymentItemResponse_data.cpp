@@ -26,7 +26,7 @@ InferDeploymentItemResponse_data::InferDeploymentItemResponse_data()
     ltsStateIsSet_ = false;
     mirrorTrafficEnable_ = false;
     mirrorTrafficEnableIsSet_ = false;
-    mirrorTrafficWeight_ = "";
+    mirrorTrafficWeight_ = 0;
     mirrorTrafficWeightIsSet_ = false;
     weight_ = 0;
     weightIsSet_ = false;
@@ -43,6 +43,10 @@ InferDeploymentItemResponse_data::InferDeploymentItemResponse_data()
     updateAt_ = 0L;
     updateAtIsSet_ = false;
     frozenInfosIsSet_ = false;
+    asyncScheduling_ = false;
+    asyncSchedulingIsSet_ = false;
+    schedulerOrder_ = "";
+    schedulerOrderIsSet_ = false;
 }
 
 InferDeploymentItemResponse_data::~InferDeploymentItemResponse_data() = default;
@@ -102,6 +106,12 @@ web::json::value InferDeploymentItemResponse_data::toJson() const
     }
     if(frozenInfosIsSet_) {
         val[utility::conversions::to_string_t("frozen_infos")] = ModelBase::toJson(frozenInfos_);
+    }
+    if(asyncSchedulingIsSet_) {
+        val[utility::conversions::to_string_t("async_scheduling")] = ModelBase::toJson(asyncScheduling_);
+    }
+    if(schedulerOrderIsSet_) {
+        val[utility::conversions::to_string_t("scheduler_order")] = ModelBase::toJson(schedulerOrder_);
     }
 
     return val;
@@ -177,7 +187,7 @@ bool InferDeploymentItemResponse_data::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mirror_traffic_weight"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMirrorTrafficWeight(refVal);
         }
@@ -252,6 +262,24 @@ bool InferDeploymentItemResponse_data::fromJson(const web::json::value& val)
             std::vector<FrozenInfo> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setFrozenInfos(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("async_scheduling"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("async_scheduling"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAsyncScheduling(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("scheduler_order"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("scheduler_order"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setSchedulerOrder(refVal);
         }
     }
     return ok;
@@ -405,12 +433,12 @@ void InferDeploymentItemResponse_data::unsetmirrorTrafficEnable()
     mirrorTrafficEnableIsSet_ = false;
 }
 
-std::string InferDeploymentItemResponse_data::getMirrorTrafficWeight() const
+int32_t InferDeploymentItemResponse_data::getMirrorTrafficWeight() const
 {
     return mirrorTrafficWeight_;
 }
 
-void InferDeploymentItemResponse_data::setMirrorTrafficWeight(const std::string& value)
+void InferDeploymentItemResponse_data::setMirrorTrafficWeight(int32_t value)
 {
     mirrorTrafficWeight_ = value;
     mirrorTrafficWeightIsSet_ = true;
@@ -592,6 +620,48 @@ bool InferDeploymentItemResponse_data::frozenInfosIsSet() const
 void InferDeploymentItemResponse_data::unsetfrozenInfos()
 {
     frozenInfosIsSet_ = false;
+}
+
+bool InferDeploymentItemResponse_data::isAsyncScheduling() const
+{
+    return asyncScheduling_;
+}
+
+void InferDeploymentItemResponse_data::setAsyncScheduling(bool value)
+{
+    asyncScheduling_ = value;
+    asyncSchedulingIsSet_ = true;
+}
+
+bool InferDeploymentItemResponse_data::asyncSchedulingIsSet() const
+{
+    return asyncSchedulingIsSet_;
+}
+
+void InferDeploymentItemResponse_data::unsetasyncScheduling()
+{
+    asyncSchedulingIsSet_ = false;
+}
+
+std::string InferDeploymentItemResponse_data::getSchedulerOrder() const
+{
+    return schedulerOrder_;
+}
+
+void InferDeploymentItemResponse_data::setSchedulerOrder(const std::string& value)
+{
+    schedulerOrder_ = value;
+    schedulerOrderIsSet_ = true;
+}
+
+bool InferDeploymentItemResponse_data::schedulerOrderIsSet() const
+{
+    return schedulerOrderIsSet_;
+}
+
+void InferDeploymentItemResponse_data::unsetschedulerOrder()
+{
+    schedulerOrderIsSet_ = false;
 }
 
 }

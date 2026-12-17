@@ -30,6 +30,7 @@ NotebookUpdateRequest::NotebookUpdateRequest()
     dewSecretNameIsSet_ = false;
     dataVolumesIsSet_ = false;
     publicNetworkConfigIsSet_ = false;
+    volumeIsSet_ = false;
 }
 
 NotebookUpdateRequest::~NotebookUpdateRequest() = default;
@@ -77,6 +78,9 @@ web::json::value NotebookUpdateRequest::toJson() const
     }
     if(publicNetworkConfigIsSet_) {
         val[utility::conversions::to_string_t("public_network_config")] = ModelBase::toJson(publicNetworkConfig_);
+    }
+    if(volumeIsSet_) {
+        val[utility::conversions::to_string_t("volume")] = ModelBase::toJson(volume_);
     }
 
     return val;
@@ -191,6 +195,15 @@ bool NotebookUpdateRequest::fromJson(const web::json::value& val)
             PublicNetworkConfig refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPublicNetworkConfig(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("volume"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("volume"));
+        if(!fieldValue.is_null())
+        {
+            VolumeUpdateRequest refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setVolume(refVal);
         }
     }
     return ok;
@@ -447,6 +460,27 @@ bool NotebookUpdateRequest::publicNetworkConfigIsSet() const
 void NotebookUpdateRequest::unsetpublicNetworkConfig()
 {
     publicNetworkConfigIsSet_ = false;
+}
+
+VolumeUpdateRequest NotebookUpdateRequest::getVolume() const
+{
+    return volume_;
+}
+
+void NotebookUpdateRequest::setVolume(const VolumeUpdateRequest& value)
+{
+    volume_ = value;
+    volumeIsSet_ = true;
+}
+
+bool NotebookUpdateRequest::volumeIsSet() const
+{
+    return volumeIsSet_;
+}
+
+void NotebookUpdateRequest::unsetvolume()
+{
+    volumeIsSet_ = false;
 }
 
 }

@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/modelarts/v1/model/WorkloadStatisticsInfo.h>
+#include <huaweicloud/modelarts/v1/model/RunningResource.h>
 #include <string>
 
 namespace HuaweiCloud {
@@ -58,6 +59,15 @@ public:
     void setQueue(const WorkloadStatisticsInfo& value);
 
     /// <summary>
+    /// 
+    /// </summary>
+
+    RunningResource getRunningResource() const;
+    bool runningResourceIsSet() const;
+    void unsetrunningResource();
+    void setRunningResource(const RunningResource& value);
+
+    /// <summary>
     /// UTC时间，格式yyyy-MM-dd&#39;T&#39;HH:mm:ss&#39;Z&#39;。
     /// </summary>
 
@@ -81,6 +91,8 @@ protected:
     bool allocatedIsSet_;
     WorkloadStatisticsInfo queue_;
     bool queueIsSet_;
+    RunningResource runningResource_;
+    bool runningResourceIsSet_;
     std::string timestamp_;
     bool timestampIsSet_;
     std::string window_;

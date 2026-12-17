@@ -24,6 +24,8 @@ PoolStatus::PoolStatus()
     root_ = "";
     rootIsSet_ = false;
     clustersIsSet_ = false;
+    nodeFragmentationIsSet_ = false;
+    nodePoolFragmentationIsSet_ = false;
 }
 
 PoolStatus::~PoolStatus() = default;
@@ -59,6 +61,12 @@ web::json::value PoolStatus::toJson() const
     }
     if(clustersIsSet_) {
         val[utility::conversions::to_string_t("clusters")] = ModelBase::toJson(clusters_);
+    }
+    if(nodeFragmentationIsSet_) {
+        val[utility::conversions::to_string_t("nodeFragmentation")] = ModelBase::toJson(nodeFragmentation_);
+    }
+    if(nodePoolFragmentationIsSet_) {
+        val[utility::conversions::to_string_t("nodePoolFragmentation")] = ModelBase::toJson(nodePoolFragmentation_);
     }
 
     return val;
@@ -137,6 +145,24 @@ bool PoolStatus::fromJson(const web::json::value& val)
             PoolStatus_clusters refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setClusters(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("nodeFragmentation"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("nodeFragmentation"));
+        if(!fieldValue.is_null())
+        {
+            NodeFragmentation refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setNodeFragmentation(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("nodePoolFragmentation"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("nodePoolFragmentation"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<NodeFragmentation> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setNodePoolFragmentation(refVal);
         }
     }
     return ok;
@@ -309,6 +335,48 @@ bool PoolStatus::clustersIsSet() const
 void PoolStatus::unsetclusters()
 {
     clustersIsSet_ = false;
+}
+
+NodeFragmentation PoolStatus::getNodeFragmentation() const
+{
+    return nodeFragmentation_;
+}
+
+void PoolStatus::setNodeFragmentation(const NodeFragmentation& value)
+{
+    nodeFragmentation_ = value;
+    nodeFragmentationIsSet_ = true;
+}
+
+bool PoolStatus::nodeFragmentationIsSet() const
+{
+    return nodeFragmentationIsSet_;
+}
+
+void PoolStatus::unsetnodeFragmentation()
+{
+    nodeFragmentationIsSet_ = false;
+}
+
+std::vector<NodeFragmentation>& PoolStatus::getNodePoolFragmentation()
+{
+    return nodePoolFragmentation_;
+}
+
+void PoolStatus::setNodePoolFragmentation(const std::vector<NodeFragmentation>& value)
+{
+    nodePoolFragmentation_ = value;
+    nodePoolFragmentationIsSet_ = true;
+}
+
+bool PoolStatus::nodePoolFragmentationIsSet() const
+{
+    return nodePoolFragmentationIsSet_;
+}
+
+void PoolStatus::unsetnodePoolFragmentation()
+{
+    nodePoolFragmentationIsSet_ = false;
 }
 
 }

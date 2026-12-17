@@ -14,6 +14,8 @@ ListFrequencyControlRuleRequest::ListFrequencyControlRuleRequest()
 {
     domainName_ = "";
     domainNameIsSet_ = false;
+    overseasType_ = 0;
+    overseasTypeIsSet_ = false;
 }
 
 ListFrequencyControlRuleRequest::~ListFrequencyControlRuleRequest() = default;
@@ -29,6 +31,9 @@ web::json::value ListFrequencyControlRuleRequest::toJson() const
     if(domainNameIsSet_) {
         val[utility::conversions::to_string_t("domain_name")] = ModelBase::toJson(domainName_);
     }
+    if(overseasTypeIsSet_) {
+        val[utility::conversions::to_string_t("overseas_type")] = ModelBase::toJson(overseasType_);
+    }
 
     return val;
 }
@@ -43,6 +48,15 @@ bool ListFrequencyControlRuleRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setDomainName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("overseas_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("overseas_type"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOverseasType(refVal);
         }
     }
     return ok;
@@ -68,6 +82,27 @@ bool ListFrequencyControlRuleRequest::domainNameIsSet() const
 void ListFrequencyControlRuleRequest::unsetdomainName()
 {
     domainNameIsSet_ = false;
+}
+
+int32_t ListFrequencyControlRuleRequest::getOverseasType() const
+{
+    return overseasType_;
+}
+
+void ListFrequencyControlRuleRequest::setOverseasType(int32_t value)
+{
+    overseasType_ = value;
+    overseasTypeIsSet_ = true;
+}
+
+bool ListFrequencyControlRuleRequest::overseasTypeIsSet() const
+{
+    return overseasTypeIsSet_;
+}
+
+void ListFrequencyControlRuleRequest::unsetoverseasType()
+{
+    overseasTypeIsSet_ = false;
 }
 
 }

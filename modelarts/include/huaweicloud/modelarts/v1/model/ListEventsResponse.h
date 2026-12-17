@@ -77,6 +77,15 @@ public:
     void unsetitems();
     void setItems(const std::vector<EventModel>& value);
 
+    /// <summary>
+    /// **参数解释**：总事件条数。 **取值范围**：不涉及。
+    /// </summary>
+
+    int32_t getTotal() const;
+    bool totalIsSet() const;
+    void unsettotal();
+    void setTotal(int32_t value);
+
 
 protected:
     std::string apiVersion_;
@@ -87,6 +96,8 @@ protected:
     bool metadataIsSet_;
     std::vector<EventModel> items_;
     bool itemsIsSet_;
+    int32_t total_;
+    bool totalIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

@@ -103,6 +103,15 @@ public:
     void unsetenterpriseProjectId();
     void setEnterpriseProjectId(const std::string& value);
 
+    /// <summary>
+    /// 实例类型，0-大陆，1-海外
+    /// </summary>
+
+    int32_t getOverseasType() const;
+    bool overseasTypeIsSet() const;
+    void unsetoverseasType();
+    void setOverseasType(int32_t value);
+
 
 protected:
     std::string instanceId_;
@@ -119,6 +128,8 @@ protected:
     bool instanceStatusIsSet_;
     std::string enterpriseProjectId_;
     bool enterpriseProjectIdIsSet_;
+    int32_t overseasType_;
+    bool overseasTypeIsSet_;
 
 };
 

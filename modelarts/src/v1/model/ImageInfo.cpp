@@ -20,6 +20,8 @@ ImageInfo::ImageInfo()
     swrPathIsSet_ = false;
     category_ = "";
     categoryIsSet_ = false;
+    osWarmUpName_ = "";
+    osWarmUpNameIsSet_ = false;
 }
 
 ImageInfo::~ImageInfo() = default;
@@ -43,6 +45,9 @@ web::json::value ImageInfo::toJson() const
     }
     if(categoryIsSet_) {
         val[utility::conversions::to_string_t("category")] = ModelBase::toJson(category_);
+    }
+    if(osWarmUpNameIsSet_) {
+        val[utility::conversions::to_string_t("os_warm_up_name")] = ModelBase::toJson(osWarmUpName_);
     }
 
     return val;
@@ -85,6 +90,15 @@ bool ImageInfo::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCategory(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("os_warm_up_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("os_warm_up_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOsWarmUpName(refVal);
         }
     }
     return ok;
@@ -173,6 +187,27 @@ bool ImageInfo::categoryIsSet() const
 void ImageInfo::unsetcategory()
 {
     categoryIsSet_ = false;
+}
+
+std::string ImageInfo::getOsWarmUpName() const
+{
+    return osWarmUpName_;
+}
+
+void ImageInfo::setOsWarmUpName(const std::string& value)
+{
+    osWarmUpName_ = value;
+    osWarmUpNameIsSet_ = true;
+}
+
+bool ImageInfo::osWarmUpNameIsSet() const
+{
+    return osWarmUpNameIsSet_;
+}
+
+void ImageInfo::unsetosWarmUpName()
+{
+    osWarmUpNameIsSet_ = false;
 }
 
 }

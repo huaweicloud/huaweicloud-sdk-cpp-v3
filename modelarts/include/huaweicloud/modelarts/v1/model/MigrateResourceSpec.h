@@ -9,12 +9,12 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
-#include <huaweicloud/modelarts/v1/model/Taints.h>
 #include <huaweicloud/modelarts/v1/model/RootVolume.h>
 #include <huaweicloud/modelarts/v1/model/DataVolumeItem.h>
 #include <huaweicloud/modelarts/v1/model/VolumeGroupConfig.h>
 #include <huaweicloud/modelarts/v1/model/UserTags.h>
 #include <string>
+#include <huaweicloud/modelarts/v1/model/Taint.h>
 #include <huaweicloud/modelarts/v1/model/NodeNetwork.h>
 #include <huaweicloud/modelarts/v1/model/CreatingStep.h>
 #include <map>
@@ -115,10 +115,10 @@ public:
     /// **参数解释**：支持给创建出来的节点加taints来设置反亲和性，非特权池不能指定。新建节点池时有效。 **约束限制**：不涉及。
     /// </summary>
 
-    std::vector<Taints>& getTaints();
+    std::vector<Taint>& getTaints();
     bool taintsIsSet() const;
     void unsettaints();
-    void setTaints(const std::vector<Taints>& value);
+    void setTaints(const std::vector<Taint>& value);
 
     /// <summary>
     /// **参数解释**：资源标签。新建节点池时有效。 **约束限制**：不涉及。
@@ -163,7 +163,7 @@ protected:
     bool volumeGroupConfigsIsSet_;
     std::map<std::string, std::string> labels_;
     bool labelsIsSet_;
-    std::vector<Taints> taints_;
+    std::vector<Taint> taints_;
     bool taintsIsSet_;
     std::vector<UserTags> tags_;
     bool tagsIsSet_;

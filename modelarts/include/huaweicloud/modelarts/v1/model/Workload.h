@@ -12,6 +12,7 @@
 #include <huaweicloud/modelarts/v1/model/WorkloadNodeVO.h>
 #include <huaweicloud/modelarts/v1/model/Workload_resourceRequirement.h>
 #include <string>
+#include <huaweicloud/modelarts/v1/model/WorkloadResourceRequirement.h>
 #include <vector>
 
 namespace HuaweiCloud {
@@ -150,6 +151,15 @@ public:
     void setResourceRequirement(const Workload_resourceRequirement& value);
 
     /// <summary>
+    /// **参数解释**：作业按照资源规格分组的资源请求量。
+    /// </summary>
+
+    std::vector<WorkloadResourceRequirement>& getResourceRequirementList();
+    bool resourceRequirementListIsSet() const;
+    void unsetresourceRequirementList();
+    void setResourceRequirementList(const std::vector<WorkloadResourceRequirement>& value);
+
+    /// <summary>
     /// **参数解释**：作业的优先级。 **取值范围**：不涉及。
     /// </summary>
 
@@ -247,6 +257,8 @@ protected:
     bool userNameIsSet_;
     Workload_resourceRequirement resourceRequirement_;
     bool resourceRequirementIsSet_;
+    std::vector<WorkloadResourceRequirement> resourceRequirementList_;
+    bool resourceRequirementListIsSet_;
     std::string priority_;
     bool priorityIsSet_;
     int32_t runningDuration_;

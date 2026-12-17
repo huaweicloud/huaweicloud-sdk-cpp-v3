@@ -9,6 +9,10 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/RootVolume.h>
+#include <huaweicloud/modelarts/v1/model/AttachableQuantityVO.h>
+#include <huaweicloud/modelarts/v1/model/DataVolumeItem.h>
+#include <huaweicloud/modelarts/v1/model/FlavorCreatingStepVO.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/ResourceFlavorXpu.h>
 #include <huaweicloud/modelarts/v1/model/ResourceFlavorSpec_dataVolume.h>
@@ -131,6 +135,69 @@ public:
     void unsetjobFlavors();
     void setJobFlavors(const std::vector<std::string>& value);
 
+    /// <summary>
+    /// **参数解释**：规格内置的数据盘列表。
+    /// </summary>
+
+    std::vector<DataVolumeItem>& getDataVolumes();
+    bool dataVolumesIsSet() const;
+    void unsetdataVolumes();
+    void setDataVolumes(const std::vector<DataVolumeItem>& value);
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    RootVolume getRootVolume() const;
+    bool rootVolumeIsSet() const;
+    void unsetrootVolume();
+    void setRootVolume(const RootVolume& value);
+
+    /// <summary>
+    /// **参数解释**：资源规格使用的节点配置模板。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getNodeConfigTemplate() const;
+    bool nodeConfigTemplateIsSet() const;
+    void unsetnodeConfigTemplate();
+    void setNodeConfigTemplate(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：资源规格支持按步长创建节点的信息。
+    /// </summary>
+
+    std::vector<FlavorCreatingStepVO>& getCreatingSteps();
+    bool creatingStepsIsSet() const;
+    void unsetcreatingSteps();
+    void setCreatingSteps(const std::vector<FlavorCreatingStepVO>& value);
+
+    /// <summary>
+    /// **参数解释**：裸金属服务器启动源。 **取值范围**：枚举值如下： - LocalDisk：本地盘 - Volume：云硬盘（快速发放）
+    /// </summary>
+
+    std::string getFlavorBootType() const;
+    bool flavorBootTypeIsSet() const;
+    void unsetflavorBootType();
+    void setFlavorBootType(const std::string& value);
+
+    /// <summary>
+    /// **参数解释**：磁盘物理规格描述信息。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getLocalDiskDetail() const;
+    bool localDiskDetailIsSet() const;
+    void unsetlocalDiskDetail();
+    void setLocalDiskDetail(const std::string& value);
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    AttachableQuantityVO getAttachableQuantity() const;
+    bool attachableQuantityIsSet() const;
+    void unsetattachableQuantity();
+    void setAttachableQuantity(const AttachableQuantityVO& value);
+
 
 protected:
     std::string type_;
@@ -153,6 +220,20 @@ protected:
     bool billingCodeIsSet_;
     std::vector<std::string> jobFlavors_;
     bool jobFlavorsIsSet_;
+    std::vector<DataVolumeItem> dataVolumes_;
+    bool dataVolumesIsSet_;
+    RootVolume rootVolume_;
+    bool rootVolumeIsSet_;
+    std::string nodeConfigTemplate_;
+    bool nodeConfigTemplateIsSet_;
+    std::vector<FlavorCreatingStepVO> creatingSteps_;
+    bool creatingStepsIsSet_;
+    std::string flavorBootType_;
+    bool flavorBootTypeIsSet_;
+    std::string localDiskDetail_;
+    bool localDiskDetailIsSet_;
+    AttachableQuantityVO attachableQuantity_;
+    bool attachableQuantityIsSet_;
 
 };
 

@@ -258,7 +258,7 @@ bool ShowAssetByCodeAndVersionResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("support_actions"));
         if(!fieldValue.is_null())
         {
-            Object refVal;
+            std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setSupportActions(refVal);
         }
@@ -612,12 +612,12 @@ void ShowAssetByCodeAndVersionResponse::unsettags()
     tagsIsSet_ = false;
 }
 
-Object ShowAssetByCodeAndVersionResponse::getSupportActions() const
+std::vector<std::string>& ShowAssetByCodeAndVersionResponse::getSupportActions()
 {
     return supportActions_;
 }
 
-void ShowAssetByCodeAndVersionResponse::setSupportActions(const Object& value)
+void ShowAssetByCodeAndVersionResponse::setSupportActions(const std::vector<std::string>& value)
 {
     supportActions_ = value;
     supportActionsIsSet_ = true;

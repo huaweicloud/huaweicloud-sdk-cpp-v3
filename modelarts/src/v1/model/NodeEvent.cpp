@@ -22,6 +22,8 @@ NodeEvent::NodeEvent()
     instanceIdIsSet_ = false;
     instanceType_ = "";
     instanceTypeIsSet_ = false;
+    privateIp_ = "";
+    privateIpIsSet_ = false;
     underLyingInstanceId_ = "";
     underLyingInstanceIdIsSet_ = false;
     flavorSupportRedeploy_ = false;
@@ -66,6 +68,9 @@ web::json::value NodeEvent::toJson() const
     }
     if(instanceTypeIsSet_) {
         val[utility::conversions::to_string_t("instanceType")] = ModelBase::toJson(instanceType_);
+    }
+    if(privateIpIsSet_) {
+        val[utility::conversions::to_string_t("privateIp")] = ModelBase::toJson(privateIp_);
     }
     if(underLyingInstanceIdIsSet_) {
         val[utility::conversions::to_string_t("underLyingInstanceId")] = ModelBase::toJson(underLyingInstanceId_);
@@ -144,6 +149,15 @@ bool NodeEvent::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setInstanceType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("privateIp"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("privateIp"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPrivateIp(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("underLyingInstanceId"))) {
@@ -334,6 +348,27 @@ bool NodeEvent::instanceTypeIsSet() const
 void NodeEvent::unsetinstanceType()
 {
     instanceTypeIsSet_ = false;
+}
+
+std::string NodeEvent::getPrivateIp() const
+{
+    return privateIp_;
+}
+
+void NodeEvent::setPrivateIp(const std::string& value)
+{
+    privateIp_ = value;
+    privateIpIsSet_ = true;
+}
+
+bool NodeEvent::privateIpIsSet() const
+{
+    return privateIpIsSet_;
+}
+
+void NodeEvent::unsetprivateIp()
+{
+    privateIpIsSet_ = false;
 }
 
 std::string NodeEvent::getUnderLyingInstanceId() const

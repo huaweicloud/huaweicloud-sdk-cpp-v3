@@ -65,6 +65,15 @@ public:
     void unsettnt004();
     void setTnt004(const std::string& value);
 
+    /// <summary>
+    /// NPU/GPU卡的数量。
+    /// </summary>
+
+    std::string getCard() const;
+    bool cardIsSet() const;
+    void unsetcard();
+    void setCard(const std::string& value);
+
 
 protected:
     std::string cpu_;
@@ -73,6 +82,8 @@ protected:
     bool memoryIsSet_;
     std::string tnt004_;
     bool tnt004IsSet_;
+    std::string card_;
+    bool cardIsSet_;
 
 };
 

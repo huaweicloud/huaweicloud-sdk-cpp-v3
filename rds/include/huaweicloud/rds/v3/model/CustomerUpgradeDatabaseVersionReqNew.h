@@ -9,6 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <string>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -64,6 +65,15 @@ public:
     void unsetsupportRollback();
     void setSupportRollback(bool value);
 
+    /// <summary>
+    /// **参数解释**： 指定升级的目标小版本号。 **约束限制**： 仅 RDS for PostgreSQL 实例支持；仅当实例支持指定小版本升级时生效。 **取值范围**： 格式为 x.y.z，例如 16.6.241100。 **默认取值**： 不传时默认升级到当前大版本的最新小版本。
+    /// </summary>
+
+    std::string getTargetVersion() const;
+    bool targetVersionIsSet() const;
+    void unsettargetVersion();
+    void setTargetVersion(const std::string& value);
+
 
 protected:
     bool isDelayed_;
@@ -72,6 +82,8 @@ protected:
     bool secondSwitchIsSet_;
     bool supportRollback_;
     bool supportRollbackIsSet_;
+    std::string targetVersion_;
+    bool targetVersionIsSet_;
 
 };
 

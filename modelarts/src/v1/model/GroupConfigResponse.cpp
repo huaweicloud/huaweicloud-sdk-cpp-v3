@@ -49,7 +49,7 @@ GroupConfigResponse::GroupConfigResponse()
     deployTypeIsSet_ = false;
     mirrorTrafficEnable_ = false;
     mirrorTrafficEnableIsSet_ = false;
-    mirrorTrafficWeight_ = "";
+    mirrorTrafficWeight_ = 0;
     mirrorTrafficWeightIsSet_ = false;
     versionCount_ = 0;
     versionCountIsSet_ = false;
@@ -65,10 +65,12 @@ GroupConfigResponse::GroupConfigResponse()
     advancedConfigIsSet_ = false;
     description_ = "";
     descriptionIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
     scheduleStrategy_ = "";
     scheduleStrategyIsSet_ = false;
+    agencyName_ = "";
+    agencyNameIsSet_ = false;
 }
 
 GroupConfigResponse::~GroupConfigResponse() = default;
@@ -170,6 +172,9 @@ web::json::value GroupConfigResponse::toJson() const
     }
     if(scheduleStrategyIsSet_) {
         val[utility::conversions::to_string_t("schedule_strategy")] = ModelBase::toJson(scheduleStrategy_);
+    }
+    if(agencyNameIsSet_) {
+        val[utility::conversions::to_string_t("agency_name")] = ModelBase::toJson(agencyName_);
     }
 
     return val;
@@ -353,7 +358,7 @@ bool GroupConfigResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mirror_traffic_weight"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMirrorTrafficWeight(refVal);
         }
@@ -416,7 +421,7 @@ bool GroupConfigResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("advanced_config"));
         if(!fieldValue.is_null())
         {
-            AdvancedConfig refVal;
+            AdvancedConfigResponse refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAdvancedConfig(refVal);
         }
@@ -434,7 +439,7 @@ bool GroupConfigResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -446,6 +451,15 @@ bool GroupConfigResponse::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setScheduleStrategy(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("agency_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("agency_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAgencyName(refVal);
         }
     }
     return ok;
@@ -851,12 +865,12 @@ void GroupConfigResponse::unsetmirrorTrafficEnable()
     mirrorTrafficEnableIsSet_ = false;
 }
 
-std::string GroupConfigResponse::getMirrorTrafficWeight() const
+int32_t GroupConfigResponse::getMirrorTrafficWeight() const
 {
     return mirrorTrafficWeight_;
 }
 
-void GroupConfigResponse::setMirrorTrafficWeight(const std::string& value)
+void GroupConfigResponse::setMirrorTrafficWeight(int32_t value)
 {
     mirrorTrafficWeight_ = value;
     mirrorTrafficWeightIsSet_ = true;
@@ -998,12 +1012,12 @@ void GroupConfigResponse::unsetmodel()
     modelIsSet_ = false;
 }
 
-AdvancedConfig GroupConfigResponse::getAdvancedConfig() const
+AdvancedConfigResponse GroupConfigResponse::getAdvancedConfig() const
 {
     return advancedConfig_;
 }
 
-void GroupConfigResponse::setAdvancedConfig(const AdvancedConfig& value)
+void GroupConfigResponse::setAdvancedConfig(const AdvancedConfigResponse& value)
 {
     advancedConfig_ = value;
     advancedConfigIsSet_ = true;
@@ -1040,12 +1054,12 @@ void GroupConfigResponse::unsetdescription()
     descriptionIsSet_ = false;
 }
 
-std::string GroupConfigResponse::getCreateAt() const
+int64_t GroupConfigResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void GroupConfigResponse::setCreateAt(const std::string& value)
+void GroupConfigResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -1080,6 +1094,27 @@ bool GroupConfigResponse::scheduleStrategyIsSet() const
 void GroupConfigResponse::unsetscheduleStrategy()
 {
     scheduleStrategyIsSet_ = false;
+}
+
+std::string GroupConfigResponse::getAgencyName() const
+{
+    return agencyName_;
+}
+
+void GroupConfigResponse::setAgencyName(const std::string& value)
+{
+    agencyName_ = value;
+    agencyNameIsSet_ = true;
+}
+
+bool GroupConfigResponse::agencyNameIsSet() const
+{
+    return agencyNameIsSet_;
+}
+
+void GroupConfigResponse::unsetagencyName()
+{
+    agencyNameIsSet_ = false;
 }
 
 }

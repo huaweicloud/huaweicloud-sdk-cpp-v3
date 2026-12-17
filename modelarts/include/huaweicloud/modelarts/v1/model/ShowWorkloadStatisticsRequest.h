@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -47,10 +48,21 @@ public:
     void unsetpoolName();
     void setPoolName(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：节点IP地址，用于过滤在该节点上运行的workload。支持多个IP，传递多个参数或用逗号分隔. **约束限制**：指定此参数时，不支持分页（limit/offset会被忽略）。 **取值范围**：不涉及。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::vector<std::string>& getHostip();
+    bool hostipIsSet() const;
+    void unsethostip();
+    void setHostip(const std::vector<std::string>& value);
+
 
 protected:
     std::string poolName_;
     bool poolNameIsSet_;
+    std::vector<std::string> hostip_;
+    bool hostipIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

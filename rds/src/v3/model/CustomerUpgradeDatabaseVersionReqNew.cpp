@@ -18,6 +18,8 @@ CustomerUpgradeDatabaseVersionReqNew::CustomerUpgradeDatabaseVersionReqNew()
     secondSwitchIsSet_ = false;
     supportRollback_ = false;
     supportRollbackIsSet_ = false;
+    targetVersion_ = "";
+    targetVersionIsSet_ = false;
 }
 
 CustomerUpgradeDatabaseVersionReqNew::~CustomerUpgradeDatabaseVersionReqNew() = default;
@@ -38,6 +40,9 @@ web::json::value CustomerUpgradeDatabaseVersionReqNew::toJson() const
     }
     if(supportRollbackIsSet_) {
         val[utility::conversions::to_string_t("support_rollback")] = ModelBase::toJson(supportRollback_);
+    }
+    if(targetVersionIsSet_) {
+        val[utility::conversions::to_string_t("target_version")] = ModelBase::toJson(targetVersion_);
     }
 
     return val;
@@ -71,6 +76,15 @@ bool CustomerUpgradeDatabaseVersionReqNew::fromJson(const web::json::value& val)
             bool refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setSupportRollback(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("target_version"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("target_version"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setTargetVersion(refVal);
         }
     }
     return ok;
@@ -138,6 +152,27 @@ bool CustomerUpgradeDatabaseVersionReqNew::supportRollbackIsSet() const
 void CustomerUpgradeDatabaseVersionReqNew::unsetsupportRollback()
 {
     supportRollbackIsSet_ = false;
+}
+
+std::string CustomerUpgradeDatabaseVersionReqNew::getTargetVersion() const
+{
+    return targetVersion_;
+}
+
+void CustomerUpgradeDatabaseVersionReqNew::setTargetVersion(const std::string& value)
+{
+    targetVersion_ = value;
+    targetVersionIsSet_ = true;
+}
+
+bool CustomerUpgradeDatabaseVersionReqNew::targetVersionIsSet() const
+{
+    return targetVersionIsSet_;
+}
+
+void CustomerUpgradeDatabaseVersionReqNew::unsettargetVersion()
+{
+    targetVersionIsSet_ = false;
 }
 
 }

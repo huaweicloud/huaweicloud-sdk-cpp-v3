@@ -9,7 +9,6 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
-#include <huaweicloud/core/utils/Object.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/AssetActionRsp.h>
 #include <map>
@@ -163,10 +162,10 @@ public:
     /// **参数解释**：资产支持的操作列表，例如监督微调:SFT,LORA微调:LORA,在线部署:ONLINE-DEPLOY,强化学习:AgenticRL。 **约束限制**：不涉及。
     /// </summary>
 
-    Object getSupportActions() const;
+    std::vector<std::string>& getSupportActions();
     bool supportActionsIsSet() const;
     void unsetsupportActions();
-    void setSupportActions(const Object& value);
+    void setSupportActions(const std::vector<std::string>& value);
 
     /// <summary>
     /// **参数解释**：资产文件存储地址,支持OBS（对象存储服务）协议的URL和相对路径。 **取值范围**：0-1024位字符。
@@ -268,7 +267,7 @@ protected:
     bool assetVersionIsSet_;
     std::map<std::string, std::vector<std::string>> tags_;
     bool tagsIsSet_;
-    Object supportActions_;
+    std::vector<std::string> supportActions_;
     bool supportActionsIsSet_;
     std::string assetLocation_;
     bool assetLocationIsSet_;

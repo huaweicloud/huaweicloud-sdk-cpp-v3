@@ -137,6 +137,15 @@ public:
     void unsetosModelartsPoolSchedulerQueueStrategyConfig();
     void setOsModelartsPoolSchedulerQueueStrategyConfig(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：包周期资源池购买策略。 **约束限制**：包周期包多年，当前只支持零预付。 **取值范围**：ZERO_PAY **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getOsModelartsFeeInstallMode() const;
+    bool osModelartsFeeInstallModeIsSet() const;
+    void unsetosModelartsFeeInstallMode();
+    void setOsModelartsFeeInstallMode(const std::string& value);
+
 
 protected:
     std::string osModelartsDescription_;
@@ -161,6 +170,8 @@ protected:
     bool osModelartsPoolSchedulerQueueStrategyIsSet_;
     std::string osModelartsPoolSchedulerQueueStrategyConfig_;
     bool osModelartsPoolSchedulerQueueStrategyConfigIsSet_;
+    std::string osModelartsFeeInstallMode_;
+    bool osModelartsFeeInstallModeIsSet_;
 
 };
 

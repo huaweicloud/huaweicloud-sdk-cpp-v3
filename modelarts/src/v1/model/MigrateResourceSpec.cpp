@@ -144,7 +144,7 @@ bool MigrateResourceSpec::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("taints"));
         if(!fieldValue.is_null())
         {
-            std::vector<Taints> refVal;
+            std::vector<Taint> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setTaints(refVal);
         }
@@ -327,12 +327,12 @@ void MigrateResourceSpec::unsetlabels()
     labelsIsSet_ = false;
 }
 
-std::vector<Taints>& MigrateResourceSpec::getTaints()
+std::vector<Taint>& MigrateResourceSpec::getTaints()
 {
     return taints_;
 }
 
-void MigrateResourceSpec::setTaints(const std::vector<Taints>& value)
+void MigrateResourceSpec::setTaints(const std::vector<Taint>& value)
 {
     taints_ = value;
     taintsIsSet_ = true;

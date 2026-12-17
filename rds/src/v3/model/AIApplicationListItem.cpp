@@ -16,6 +16,8 @@ AIApplicationListItem::AIApplicationListItem()
     idIsSet_ = false;
     name_ = "";
     nameIsSet_ = false;
+    mode_ = "";
+    modeIsSet_ = false;
     status_ = "";
     statusIsSet_ = false;
     managedInstanceId_ = "";
@@ -37,6 +39,9 @@ web::json::value AIApplicationListItem::toJson() const
     }
     if(nameIsSet_) {
         val[utility::conversions::to_string_t("name")] = ModelBase::toJson(name_);
+    }
+    if(modeIsSet_) {
+        val[utility::conversions::to_string_t("mode")] = ModelBase::toJson(mode_);
     }
     if(statusIsSet_) {
         val[utility::conversions::to_string_t("status")] = ModelBase::toJson(status_);
@@ -67,6 +72,15 @@ bool AIApplicationListItem::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("mode"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mode"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMode(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("status"))) {
@@ -131,6 +145,27 @@ bool AIApplicationListItem::nameIsSet() const
 void AIApplicationListItem::unsetname()
 {
     nameIsSet_ = false;
+}
+
+std::string AIApplicationListItem::getMode() const
+{
+    return mode_;
+}
+
+void AIApplicationListItem::setMode(const std::string& value)
+{
+    mode_ = value;
+    modeIsSet_ = true;
+}
+
+bool AIApplicationListItem::modeIsSet() const
+{
+    return modeIsSet_;
+}
+
+void AIApplicationListItem::unsetmode()
+{
+    modeIsSet_ = false;
 }
 
 std::string AIApplicationListItem::getStatus() const

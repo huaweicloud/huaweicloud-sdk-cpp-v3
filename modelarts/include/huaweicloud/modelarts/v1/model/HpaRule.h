@@ -110,6 +110,24 @@ public:
     void unsetstatus();
     void setStatus(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** 指标类型，支持CPU，内存，NPU等 **取值范围：** CPU/MEMORY/GPU/GPU_MEMORY/NPU/QPS
+    /// </summary>
+
+    std::string getMetricType() const;
+    bool metricTypeIsSet() const;
+    void unsetmetricType();
+    void setMetricType(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 指标扩缩容期望值 **取值范围：** 1-100整数
+    /// </summary>
+
+    int32_t getMetricValue() const;
+    bool metricValueIsSet() const;
+    void unsetmetricValue();
+    void setMetricValue(int32_t value);
+
 
 protected:
     std::string id_;
@@ -128,6 +146,10 @@ protected:
     bool disableIsSet_;
     std::string status_;
     bool statusIsSet_;
+    std::string metricType_;
+    bool metricTypeIsSet_;
+    int32_t metricValue_;
+    bool metricValueIsSet_;
 
 };
 

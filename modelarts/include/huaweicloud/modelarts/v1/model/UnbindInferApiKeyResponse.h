@@ -71,10 +71,10 @@ public:
     /// **参数解释：** api-key的创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
     /// </summary>
 
-    std::string getCreateTime() const;
+    int64_t getCreateTime() const;
     bool createTimeIsSet() const;
     void unsetcreateTime();
-    void setCreateTime(const std::string& value);
+    void setCreateTime(int64_t value);
 
     /// <summary>
     /// **参数解释：** api-key生效范围。 **取值范围：** - USER：表示生效范围为用户级别，可以访问该用户创建的所有在线服务。 - SERVICE：表示生效范围为单个服务，可以访问绑定该api-key的在线服务。
@@ -129,7 +129,7 @@ protected:
     bool nameIsSet_;
     std::string description_;
     bool descriptionIsSet_;
-    std::string createTime_;
+    int64_t createTime_;
     bool createTimeIsSet_;
     std::string scope_;
     bool scopeIsSet_;

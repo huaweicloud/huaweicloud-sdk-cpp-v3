@@ -40,6 +40,16 @@ ListInferServicesRequest::ListInferServicesRequest()
     assetIdIsSet_ = false;
     nodeIp_ = "";
     nodeIpIsSet_ = false;
+    osWarmUpTaskName_ = "";
+    osWarmUpTaskNameIsSet_ = false;
+    serviceAccessType_ = "";
+    serviceAccessTypeIsSet_ = false;
+    taskType_ = "";
+    taskTypeIsSet_ = false;
+    userId_ = "";
+    userIdIsSet_ = false;
+    deployStatus_ = "";
+    deployStatusIsSet_ = false;
     sortDir_ = "";
     sortDirIsSet_ = false;
     limit_ = 0;
@@ -101,6 +111,21 @@ web::json::value ListInferServicesRequest::toJson() const
     }
     if(nodeIpIsSet_) {
         val[utility::conversions::to_string_t("node_ip")] = ModelBase::toJson(nodeIp_);
+    }
+    if(osWarmUpTaskNameIsSet_) {
+        val[utility::conversions::to_string_t("os_warm_up_task_name")] = ModelBase::toJson(osWarmUpTaskName_);
+    }
+    if(serviceAccessTypeIsSet_) {
+        val[utility::conversions::to_string_t("service_access_type")] = ModelBase::toJson(serviceAccessType_);
+    }
+    if(taskTypeIsSet_) {
+        val[utility::conversions::to_string_t("task_type")] = ModelBase::toJson(taskType_);
+    }
+    if(userIdIsSet_) {
+        val[utility::conversions::to_string_t("user_id")] = ModelBase::toJson(userId_);
+    }
+    if(deployStatusIsSet_) {
+        val[utility::conversions::to_string_t("deploy_status")] = ModelBase::toJson(deployStatus_);
     }
     if(sortDirIsSet_) {
         val[utility::conversions::to_string_t("sort_dir")] = ModelBase::toJson(sortDir_);
@@ -245,6 +270,51 @@ bool ListInferServicesRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setNodeIp(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("os_warm_up_task_name"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("os_warm_up_task_name"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOsWarmUpTaskName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("service_access_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("service_access_type"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setServiceAccessType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("task_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("task_type"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setTaskType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("user_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("user_id"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setUserId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("deploy_status"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("deploy_status"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDeployStatus(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("sort_dir"))) {
@@ -579,6 +649,111 @@ bool ListInferServicesRequest::nodeIpIsSet() const
 void ListInferServicesRequest::unsetnodeIp()
 {
     nodeIpIsSet_ = false;
+}
+
+std::string ListInferServicesRequest::getOsWarmUpTaskName() const
+{
+    return osWarmUpTaskName_;
+}
+
+void ListInferServicesRequest::setOsWarmUpTaskName(const std::string& value)
+{
+    osWarmUpTaskName_ = value;
+    osWarmUpTaskNameIsSet_ = true;
+}
+
+bool ListInferServicesRequest::osWarmUpTaskNameIsSet() const
+{
+    return osWarmUpTaskNameIsSet_;
+}
+
+void ListInferServicesRequest::unsetosWarmUpTaskName()
+{
+    osWarmUpTaskNameIsSet_ = false;
+}
+
+std::string ListInferServicesRequest::getServiceAccessType() const
+{
+    return serviceAccessType_;
+}
+
+void ListInferServicesRequest::setServiceAccessType(const std::string& value)
+{
+    serviceAccessType_ = value;
+    serviceAccessTypeIsSet_ = true;
+}
+
+bool ListInferServicesRequest::serviceAccessTypeIsSet() const
+{
+    return serviceAccessTypeIsSet_;
+}
+
+void ListInferServicesRequest::unsetserviceAccessType()
+{
+    serviceAccessTypeIsSet_ = false;
+}
+
+std::string ListInferServicesRequest::getTaskType() const
+{
+    return taskType_;
+}
+
+void ListInferServicesRequest::setTaskType(const std::string& value)
+{
+    taskType_ = value;
+    taskTypeIsSet_ = true;
+}
+
+bool ListInferServicesRequest::taskTypeIsSet() const
+{
+    return taskTypeIsSet_;
+}
+
+void ListInferServicesRequest::unsettaskType()
+{
+    taskTypeIsSet_ = false;
+}
+
+std::string ListInferServicesRequest::getUserId() const
+{
+    return userId_;
+}
+
+void ListInferServicesRequest::setUserId(const std::string& value)
+{
+    userId_ = value;
+    userIdIsSet_ = true;
+}
+
+bool ListInferServicesRequest::userIdIsSet() const
+{
+    return userIdIsSet_;
+}
+
+void ListInferServicesRequest::unsetuserId()
+{
+    userIdIsSet_ = false;
+}
+
+std::string ListInferServicesRequest::getDeployStatus() const
+{
+    return deployStatus_;
+}
+
+void ListInferServicesRequest::setDeployStatus(const std::string& value)
+{
+    deployStatus_ = value;
+    deployStatusIsSet_ = true;
+}
+
+bool ListInferServicesRequest::deployStatusIsSet() const
+{
+    return deployStatusIsSet_;
+}
+
+void ListInferServicesRequest::unsetdeployStatus()
+{
+    deployStatusIsSet_ = false;
 }
 
 std::string ListInferServicesRequest::getSortDir() const

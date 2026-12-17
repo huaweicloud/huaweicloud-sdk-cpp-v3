@@ -48,7 +48,7 @@ public:
     void setId(const std::string& value);
 
     /// <summary>
-    /// **参数解释：** 镜像类别，标识镜像来源。 **取值范围：** - SWR：软件仓库服务。
+    /// **参数解释：** 镜像类别，标识镜像来源。 **约束限制：** 不涉及。 **取值范围：** - SWR：软件仓库服务。 - [IMAGE：[通用镜像]。](tag:hws,hws_hk) - SWR_PRO：企业镜像服务。 **默认取值：** 不涉及。
     /// </summary>
 
     std::string getSource() const;
@@ -74,6 +74,15 @@ public:
     void unsetcategory();
     void setCategory(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** 预热镜像名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getOsWarmUpName() const;
+    bool osWarmUpNameIsSet() const;
+    void unsetosWarmUpName();
+    void setOsWarmUpName(const std::string& value);
+
 
 protected:
     std::string id_;
@@ -84,6 +93,8 @@ protected:
     bool swrPathIsSet_;
     std::string category_;
     bool categoryIsSet_;
+    std::string osWarmUpName_;
+    bool osWarmUpNameIsSet_;
 
 };
 

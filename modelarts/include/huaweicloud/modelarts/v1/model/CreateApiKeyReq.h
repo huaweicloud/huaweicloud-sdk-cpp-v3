@@ -65,6 +65,15 @@ public:
     void unsetscope();
     void setScope(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** 工作空间ID。[获取方法请参见[查询工作空间列表](ListWorkspace.xml)。](tag:hc)未创建工作空间时默认值为\&quot;0\&quot;，存在创建并使用的工作空间，以实际取值为准。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** \&quot;0\&quot;。
+    /// </summary>
+
+    std::string getWorkspaceId() const;
+    bool workspaceIdIsSet() const;
+    void unsetworkspaceId();
+    void setWorkspaceId(const std::string& value);
+
 
 protected:
     std::string name_;
@@ -73,6 +82,8 @@ protected:
     bool descriptionIsSet_;
     std::string scope_;
     bool scopeIsSet_;
+    std::string workspaceId_;
+    bool workspaceIdIsSet_;
 
 };
 

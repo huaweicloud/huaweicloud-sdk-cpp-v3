@@ -14,6 +14,7 @@ ShowWorkloadStatisticsRequest::ShowWorkloadStatisticsRequest()
 {
     poolName_ = "";
     poolNameIsSet_ = false;
+    hostipIsSet_ = false;
 }
 
 ShowWorkloadStatisticsRequest::~ShowWorkloadStatisticsRequest() = default;
@@ -29,6 +30,9 @@ web::json::value ShowWorkloadStatisticsRequest::toJson() const
     if(poolNameIsSet_) {
         val[utility::conversions::to_string_t("pool_name")] = ModelBase::toJson(poolName_);
     }
+    if(hostipIsSet_) {
+        val[utility::conversions::to_string_t("hostip")] = ModelBase::toJson(hostip_);
+    }
 
     return val;
 }
@@ -43,6 +47,15 @@ bool ShowWorkloadStatisticsRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPoolName(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("hostip"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("hostip"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setHostip(refVal);
         }
     }
     return ok;
@@ -68,6 +81,27 @@ bool ShowWorkloadStatisticsRequest::poolNameIsSet() const
 void ShowWorkloadStatisticsRequest::unsetpoolName()
 {
     poolNameIsSet_ = false;
+}
+
+std::vector<std::string>& ShowWorkloadStatisticsRequest::getHostip()
+{
+    return hostip_;
+}
+
+void ShowWorkloadStatisticsRequest::setHostip(const std::vector<std::string>& value)
+{
+    hostip_ = value;
+    hostipIsSet_ = true;
+}
+
+bool ShowWorkloadStatisticsRequest::hostipIsSet() const
+{
+    return hostipIsSet_;
+}
+
+void ShowWorkloadStatisticsRequest::unsethostip()
+{
+    hostipIsSet_ = false;
 }
 
 }

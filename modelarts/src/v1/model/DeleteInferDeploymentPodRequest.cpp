@@ -12,8 +12,8 @@ namespace Model {
 
 DeleteInferDeploymentPodRequest::DeleteInferDeploymentPodRequest()
 {
-    id_ = "";
-    idIsSet_ = false;
+    serviceId_ = "";
+    serviceIdIsSet_ = false;
     deploymentName_ = "";
     deploymentNameIsSet_ = false;
     instanceName_ = "";
@@ -34,8 +34,8 @@ web::json::value DeleteInferDeploymentPodRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
-    if(idIsSet_) {
-        val[utility::conversions::to_string_t("id")] = ModelBase::toJson(id_);
+    if(serviceIdIsSet_) {
+        val[utility::conversions::to_string_t("service_id")] = ModelBase::toJson(serviceId_);
     }
     if(deploymentNameIsSet_) {
         val[utility::conversions::to_string_t("deployment_name")] = ModelBase::toJson(deploymentName_);
@@ -56,13 +56,13 @@ bool DeleteInferDeploymentPodRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
-    if(val.has_field(utility::conversions::to_string_t("id"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("id"));
+    if(val.has_field(utility::conversions::to_string_t("service_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("service_id"));
         if(!fieldValue.is_null())
         {
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setId(refVal);
+            setServiceId(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("deployment_name"))) {
@@ -105,25 +105,25 @@ bool DeleteInferDeploymentPodRequest::fromJson(const web::json::value& val)
 }
 
 
-std::string DeleteInferDeploymentPodRequest::getId() const
+std::string DeleteInferDeploymentPodRequest::getServiceId() const
 {
-    return id_;
+    return serviceId_;
 }
 
-void DeleteInferDeploymentPodRequest::setId(const std::string& value)
+void DeleteInferDeploymentPodRequest::setServiceId(const std::string& value)
 {
-    id_ = value;
-    idIsSet_ = true;
+    serviceId_ = value;
+    serviceIdIsSet_ = true;
 }
 
-bool DeleteInferDeploymentPodRequest::idIsSet() const
+bool DeleteInferDeploymentPodRequest::serviceIdIsSet() const
 {
-    return idIsSet_;
+    return serviceIdIsSet_;
 }
 
-void DeleteInferDeploymentPodRequest::unsetid()
+void DeleteInferDeploymentPodRequest::unsetserviceId()
 {
-    idIsSet_ = false;
+    serviceIdIsSet_ = false;
 }
 
 std::string DeleteInferDeploymentPodRequest::getDeploymentName() const

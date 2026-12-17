@@ -9,9 +9,9 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/NetworkSpecCreation.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/NetworkMetadataCreation.h>
-#include <huaweicloud/modelarts/v1/model/NetworkSpec.h>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -71,10 +71,10 @@ public:
     /// 
     /// </summary>
 
-    NetworkSpec getSpec() const;
+    NetworkSpecCreation getSpec() const;
     bool specIsSet() const;
     void unsetspec();
-    void setSpec(const NetworkSpec& value);
+    void setSpec(const NetworkSpecCreation& value);
 
 
 protected:
@@ -84,7 +84,7 @@ protected:
     bool kindIsSet_;
     NetworkMetadataCreation metadata_;
     bool metadataIsSet_;
-    NetworkSpec spec_;
+    NetworkSpecCreation spec_;
     bool specIsSet_;
 
 };

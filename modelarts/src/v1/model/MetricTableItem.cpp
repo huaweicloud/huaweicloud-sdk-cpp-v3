@@ -16,6 +16,8 @@ MetricTableItem::MetricTableItem()
     capacityIsSet_ = false;
     availableIsSet_ = false;
     workloadIsSet_ = false;
+    remainingAvailableIsSet_ = false;
+    parentRemainingAvailableIsSet_ = false;
 }
 
 MetricTableItem::~MetricTableItem() = default;
@@ -39,6 +41,12 @@ web::json::value MetricTableItem::toJson() const
     }
     if(workloadIsSet_) {
         val[utility::conversions::to_string_t("workload")] = ModelBase::toJson(workload_);
+    }
+    if(remainingAvailableIsSet_) {
+        val[utility::conversions::to_string_t("remainingAvailable")] = ModelBase::toJson(remainingAvailable_);
+    }
+    if(parentRemainingAvailableIsSet_) {
+        val[utility::conversions::to_string_t("parentRemainingAvailable")] = ModelBase::toJson(parentRemainingAvailable_);
     }
 
     return val;
@@ -81,6 +89,24 @@ bool MetricTableItem::fromJson(const web::json::value& val)
             WorkloadInfo refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setWorkload(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("remainingAvailable"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("remainingAvailable"));
+        if(!fieldValue.is_null())
+        {
+            RemainingAvailable refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setRemainingAvailable(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("parentRemainingAvailable"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("parentRemainingAvailable"));
+        if(!fieldValue.is_null())
+        {
+            ParentRemainingAvailable refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setParentRemainingAvailable(refVal);
         }
     }
     return ok;
@@ -169,6 +195,48 @@ bool MetricTableItem::workloadIsSet() const
 void MetricTableItem::unsetworkload()
 {
     workloadIsSet_ = false;
+}
+
+RemainingAvailable MetricTableItem::getRemainingAvailable() const
+{
+    return remainingAvailable_;
+}
+
+void MetricTableItem::setRemainingAvailable(const RemainingAvailable& value)
+{
+    remainingAvailable_ = value;
+    remainingAvailableIsSet_ = true;
+}
+
+bool MetricTableItem::remainingAvailableIsSet() const
+{
+    return remainingAvailableIsSet_;
+}
+
+void MetricTableItem::unsetremainingAvailable()
+{
+    remainingAvailableIsSet_ = false;
+}
+
+ParentRemainingAvailable MetricTableItem::getParentRemainingAvailable() const
+{
+    return parentRemainingAvailable_;
+}
+
+void MetricTableItem::setParentRemainingAvailable(const ParentRemainingAvailable& value)
+{
+    parentRemainingAvailable_ = value;
+    parentRemainingAvailableIsSet_ = true;
+}
+
+bool MetricTableItem::parentRemainingAvailableIsSet() const
+{
+    return parentRemainingAvailableIsSet_;
+}
+
+void MetricTableItem::unsetparentRemainingAvailable()
+{
+    parentRemainingAvailableIsSet_ = false;
 }
 
 }

@@ -22,6 +22,9 @@ VolumeResponse::VolumeResponse()
     statusIsSet_ = false;
     mountType_ = "";
     mountTypeIsSet_ = false;
+    mountOptionsIsSet_ = false;
+    readOnly_ = false;
+    readOnlyIsSet_ = false;
 }
 
 VolumeResponse::~VolumeResponse() = default;
@@ -48,6 +51,12 @@ web::json::value VolumeResponse::toJson() const
     }
     if(mountTypeIsSet_) {
         val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    }
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
+    }
+    if(readOnlyIsSet_) {
+        val[utility::conversions::to_string_t("read_only")] = ModelBase::toJson(readOnly_);
     }
 
     return val;
@@ -99,6 +108,24 @@ bool VolumeResponse::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMountType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountOptions(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("read_only"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("read_only"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setReadOnly(refVal);
         }
     }
     return ok;
@@ -208,6 +235,48 @@ bool VolumeResponse::mountTypeIsSet() const
 void VolumeResponse::unsetmountType()
 {
     mountTypeIsSet_ = false;
+}
+
+std::vector<std::string>& VolumeResponse::getMountOptions()
+{
+    return mountOptions_;
+}
+
+void VolumeResponse::setMountOptions(const std::vector<std::string>& value)
+{
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
+}
+
+bool VolumeResponse::mountOptionsIsSet() const
+{
+    return mountOptionsIsSet_;
+}
+
+void VolumeResponse::unsetmountOptions()
+{
+    mountOptionsIsSet_ = false;
+}
+
+bool VolumeResponse::isReadOnly() const
+{
+    return readOnly_;
+}
+
+void VolumeResponse::setReadOnly(bool value)
+{
+    readOnly_ = value;
+    readOnlyIsSet_ = true;
+}
+
+bool VolumeResponse::readOnlyIsSet() const
+{
+    return readOnlyIsSet_;
+}
+
+void VolumeResponse::unsetreadOnly()
+{
+    readOnlyIsSet_ = false;
 }
 
 }

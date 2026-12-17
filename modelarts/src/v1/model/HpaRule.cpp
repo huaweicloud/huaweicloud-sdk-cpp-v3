@@ -28,6 +28,10 @@ HpaRule::HpaRule()
     disableIsSet_ = false;
     status_ = "";
     statusIsSet_ = false;
+    metricType_ = "";
+    metricTypeIsSet_ = false;
+    metricValue_ = 0;
+    metricValueIsSet_ = false;
 }
 
 HpaRule::~HpaRule() = default;
@@ -63,6 +67,12 @@ web::json::value HpaRule::toJson() const
     }
     if(statusIsSet_) {
         val[utility::conversions::to_string_t("status")] = ModelBase::toJson(status_);
+    }
+    if(metricTypeIsSet_) {
+        val[utility::conversions::to_string_t("metric_type")] = ModelBase::toJson(metricType_);
+    }
+    if(metricValueIsSet_) {
+        val[utility::conversions::to_string_t("metric_value")] = ModelBase::toJson(metricValue_);
     }
 
     return val;
@@ -141,6 +151,24 @@ bool HpaRule::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setStatus(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("metric_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("metric_type"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMetricType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("metric_value"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("metric_value"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMetricValue(refVal);
         }
     }
     return ok;
@@ -313,6 +341,48 @@ bool HpaRule::statusIsSet() const
 void HpaRule::unsetstatus()
 {
     statusIsSet_ = false;
+}
+
+std::string HpaRule::getMetricType() const
+{
+    return metricType_;
+}
+
+void HpaRule::setMetricType(const std::string& value)
+{
+    metricType_ = value;
+    metricTypeIsSet_ = true;
+}
+
+bool HpaRule::metricTypeIsSet() const
+{
+    return metricTypeIsSet_;
+}
+
+void HpaRule::unsetmetricType()
+{
+    metricTypeIsSet_ = false;
+}
+
+int32_t HpaRule::getMetricValue() const
+{
+    return metricValue_;
+}
+
+void HpaRule::setMetricValue(int32_t value)
+{
+    metricValue_ = value;
+    metricValueIsSet_ = true;
+}
+
+bool HpaRule::metricValueIsSet() const
+{
+    return metricValueIsSet_;
+}
+
+void HpaRule::unsetmetricValue()
+{
+    metricValueIsSet_ = false;
 }
 
 }

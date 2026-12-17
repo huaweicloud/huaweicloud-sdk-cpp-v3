@@ -14,17 +14,13 @@ FrequencyControlRule::FrequencyControlRule()
 {
     id_ = "";
     idIsSet_ = false;
-    producer_ = 0;
-    producerIsSet_ = false;
     name_ = "";
     nameIsSet_ = false;
-    url_ = "";
-    urlIsSet_ = false;
-    limitNum_ = "";
+    limitNum_ = 0;
     limitNumIsSet_ = false;
-    limitPeriod_ = "";
+    limitPeriod_ = 0;
     limitPeriodIsSet_ = false;
-    lockTime_ = "";
+    lockTime_ = 0;
     lockTimeIsSet_ = false;
     tagType_ = "";
     tagTypeIsSet_ = false;
@@ -32,8 +28,6 @@ FrequencyControlRule::FrequencyControlRule()
     tagIndexIsSet_ = false;
     tagConditionIsSet_ = false;
     actionIsSet_ = false;
-    mode_ = "";
-    modeIsSet_ = false;
     conditionsIsSet_ = false;
     unlockNum_ = 0;
     unlockNumIsSet_ = false;
@@ -60,14 +54,8 @@ web::json::value FrequencyControlRule::toJson() const
     if(idIsSet_) {
         val[utility::conversions::to_string_t("id")] = ModelBase::toJson(id_);
     }
-    if(producerIsSet_) {
-        val[utility::conversions::to_string_t("producer")] = ModelBase::toJson(producer_);
-    }
     if(nameIsSet_) {
         val[utility::conversions::to_string_t("name")] = ModelBase::toJson(name_);
-    }
-    if(urlIsSet_) {
-        val[utility::conversions::to_string_t("url")] = ModelBase::toJson(url_);
     }
     if(limitNumIsSet_) {
         val[utility::conversions::to_string_t("limit_num")] = ModelBase::toJson(limitNum_);
@@ -89,9 +77,6 @@ web::json::value FrequencyControlRule::toJson() const
     }
     if(actionIsSet_) {
         val[utility::conversions::to_string_t("action")] = ModelBase::toJson(action_);
-    }
-    if(modeIsSet_) {
-        val[utility::conversions::to_string_t("mode")] = ModelBase::toJson(mode_);
     }
     if(conditionsIsSet_) {
         val[utility::conversions::to_string_t("conditions")] = ModelBase::toJson(conditions_);
@@ -127,15 +112,6 @@ bool FrequencyControlRule::fromJson(const web::json::value& val)
             setId(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("producer"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("producer"));
-        if(!fieldValue.is_null())
-        {
-            int32_t refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setProducer(refVal);
-        }
-    }
     if(val.has_field(utility::conversions::to_string_t("name"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("name"));
         if(!fieldValue.is_null())
@@ -145,20 +121,11 @@ bool FrequencyControlRule::fromJson(const web::json::value& val)
             setName(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("url"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("url"));
-        if(!fieldValue.is_null())
-        {
-            std::string refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setUrl(refVal);
-        }
-    }
     if(val.has_field(utility::conversions::to_string_t("limit_num"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("limit_num"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLimitNum(refVal);
         }
@@ -167,7 +134,7 @@ bool FrequencyControlRule::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("limit_period"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLimitPeriod(refVal);
         }
@@ -176,7 +143,7 @@ bool FrequencyControlRule::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("lock_time"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLockTime(refVal);
         }
@@ -217,20 +184,11 @@ bool FrequencyControlRule::fromJson(const web::json::value& val)
             setAction(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("mode"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mode"));
-        if(!fieldValue.is_null())
-        {
-            std::string refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setMode(refVal);
-        }
-    }
     if(val.has_field(utility::conversions::to_string_t("conditions"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("conditions"));
         if(!fieldValue.is_null())
         {
-            std::vector<Condition> refVal;
+            std::vector<FrequencyControlCondition> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setConditions(refVal);
         }
@@ -305,27 +263,6 @@ void FrequencyControlRule::unsetid()
     idIsSet_ = false;
 }
 
-int32_t FrequencyControlRule::getProducer() const
-{
-    return producer_;
-}
-
-void FrequencyControlRule::setProducer(int32_t value)
-{
-    producer_ = value;
-    producerIsSet_ = true;
-}
-
-bool FrequencyControlRule::producerIsSet() const
-{
-    return producerIsSet_;
-}
-
-void FrequencyControlRule::unsetproducer()
-{
-    producerIsSet_ = false;
-}
-
 std::string FrequencyControlRule::getName() const
 {
     return name_;
@@ -347,33 +284,12 @@ void FrequencyControlRule::unsetname()
     nameIsSet_ = false;
 }
 
-std::string FrequencyControlRule::getUrl() const
-{
-    return url_;
-}
-
-void FrequencyControlRule::setUrl(const std::string& value)
-{
-    url_ = value;
-    urlIsSet_ = true;
-}
-
-bool FrequencyControlRule::urlIsSet() const
-{
-    return urlIsSet_;
-}
-
-void FrequencyControlRule::unseturl()
-{
-    urlIsSet_ = false;
-}
-
-std::string FrequencyControlRule::getLimitNum() const
+int32_t FrequencyControlRule::getLimitNum() const
 {
     return limitNum_;
 }
 
-void FrequencyControlRule::setLimitNum(const std::string& value)
+void FrequencyControlRule::setLimitNum(int32_t value)
 {
     limitNum_ = value;
     limitNumIsSet_ = true;
@@ -389,12 +305,12 @@ void FrequencyControlRule::unsetlimitNum()
     limitNumIsSet_ = false;
 }
 
-std::string FrequencyControlRule::getLimitPeriod() const
+int32_t FrequencyControlRule::getLimitPeriod() const
 {
     return limitPeriod_;
 }
 
-void FrequencyControlRule::setLimitPeriod(const std::string& value)
+void FrequencyControlRule::setLimitPeriod(int32_t value)
 {
     limitPeriod_ = value;
     limitPeriodIsSet_ = true;
@@ -410,12 +326,12 @@ void FrequencyControlRule::unsetlimitPeriod()
     limitPeriodIsSet_ = false;
 }
 
-std::string FrequencyControlRule::getLockTime() const
+int32_t FrequencyControlRule::getLockTime() const
 {
     return lockTime_;
 }
 
-void FrequencyControlRule::setLockTime(const std::string& value)
+void FrequencyControlRule::setLockTime(int32_t value)
 {
     lockTime_ = value;
     lockTimeIsSet_ = true;
@@ -515,33 +431,12 @@ void FrequencyControlRule::unsetaction()
     actionIsSet_ = false;
 }
 
-std::string FrequencyControlRule::getMode() const
-{
-    return mode_;
-}
-
-void FrequencyControlRule::setMode(const std::string& value)
-{
-    mode_ = value;
-    modeIsSet_ = true;
-}
-
-bool FrequencyControlRule::modeIsSet() const
-{
-    return modeIsSet_;
-}
-
-void FrequencyControlRule::unsetmode()
-{
-    modeIsSet_ = false;
-}
-
-std::vector<Condition>& FrequencyControlRule::getConditions()
+std::vector<FrequencyControlCondition>& FrequencyControlRule::getConditions()
 {
     return conditions_;
 }
 
-void FrequencyControlRule::setConditions(const std::vector<Condition>& value)
+void FrequencyControlRule::setConditions(const std::vector<FrequencyControlCondition>& value)
 {
     conditions_ = value;
     conditionsIsSet_ = true;

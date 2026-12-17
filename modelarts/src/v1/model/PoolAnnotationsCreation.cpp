@@ -34,6 +34,8 @@ PoolAnnotationsCreation::PoolAnnotationsCreation()
     osModelartsPoolSchedulerQueueStrategyIsSet_ = false;
     osModelartsPoolSchedulerQueueStrategyConfig_ = "";
     osModelartsPoolSchedulerQueueStrategyConfigIsSet_ = false;
+    osModelartsFeeInstallMode_ = "";
+    osModelartsFeeInstallModeIsSet_ = false;
 }
 
 PoolAnnotationsCreation::~PoolAnnotationsCreation() = default;
@@ -78,6 +80,9 @@ web::json::value PoolAnnotationsCreation::toJson() const
     }
     if(osModelartsPoolSchedulerQueueStrategyConfigIsSet_) {
         val[utility::conversions::to_string_t("os.modelarts.pool/scheduler.queue.strategy.config")] = ModelBase::toJson(osModelartsPoolSchedulerQueueStrategyConfig_);
+    }
+    if(osModelartsFeeInstallModeIsSet_) {
+        val[utility::conversions::to_string_t("os.modelarts/fee.install.mode")] = ModelBase::toJson(osModelartsFeeInstallMode_);
     }
 
     return val;
@@ -183,6 +188,15 @@ bool PoolAnnotationsCreation::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setOsModelartsPoolSchedulerQueueStrategyConfig(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("os.modelarts/fee.install.mode"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("os.modelarts/fee.install.mode"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOsModelartsFeeInstallMode(refVal);
         }
     }
     return ok;
@@ -418,6 +432,27 @@ bool PoolAnnotationsCreation::osModelartsPoolSchedulerQueueStrategyConfigIsSet()
 void PoolAnnotationsCreation::unsetosModelartsPoolSchedulerQueueStrategyConfig()
 {
     osModelartsPoolSchedulerQueueStrategyConfigIsSet_ = false;
+}
+
+std::string PoolAnnotationsCreation::getOsModelartsFeeInstallMode() const
+{
+    return osModelartsFeeInstallMode_;
+}
+
+void PoolAnnotationsCreation::setOsModelartsFeeInstallMode(const std::string& value)
+{
+    osModelartsFeeInstallMode_ = value;
+    osModelartsFeeInstallModeIsSet_ = true;
+}
+
+bool PoolAnnotationsCreation::osModelartsFeeInstallModeIsSet() const
+{
+    return osModelartsFeeInstallModeIsSet_;
+}
+
+void PoolAnnotationsCreation::unsetosModelartsFeeInstallMode()
+{
+    osModelartsFeeInstallModeIsSet_ = false;
 }
 
 }

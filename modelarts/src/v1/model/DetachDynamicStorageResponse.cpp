@@ -24,10 +24,13 @@ DetachDynamicStorageResponse::DetachDynamicStorageResponse()
     uriIsSet_ = false;
     failureReason_ = "";
     failureReasonIsSet_ = false;
-    efsId_ = "";
-    efsIdIsSet_ = false;
     mountType_ = "";
     mountTypeIsSet_ = false;
+    efsId_ = "";
+    efsIdIsSet_ = false;
+    mountOptionsIsSet_ = false;
+    readOnly_ = false;
+    readOnlyIsSet_ = false;
 }
 
 DetachDynamicStorageResponse::~DetachDynamicStorageResponse() = default;
@@ -58,11 +61,17 @@ web::json::value DetachDynamicStorageResponse::toJson() const
     if(failureReasonIsSet_) {
         val[utility::conversions::to_string_t("failure_reason")] = ModelBase::toJson(failureReason_);
     }
+    if(mountTypeIsSet_) {
+        val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    }
     if(efsIdIsSet_) {
         val[utility::conversions::to_string_t("efs_id")] = ModelBase::toJson(efsId_);
     }
-    if(mountTypeIsSet_) {
-        val[utility::conversions::to_string_t("mount_type")] = ModelBase::toJson(mountType_);
+    if(mountOptionsIsSet_) {
+        val[utility::conversions::to_string_t("mount_options")] = ModelBase::toJson(mountOptions_);
+    }
+    if(readOnlyIsSet_) {
+        val[utility::conversions::to_string_t("read_only")] = ModelBase::toJson(readOnly_);
     }
 
     return val;
@@ -125,6 +134,15 @@ bool DetachDynamicStorageResponse::fromJson(const web::json::value& val)
             setFailureReason(refVal);
         }
     }
+    if(val.has_field(utility::conversions::to_string_t("mount_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_type"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setMountType(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("efs_id"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("efs_id"));
         if(!fieldValue.is_null())
@@ -134,13 +152,22 @@ bool DetachDynamicStorageResponse::fromJson(const web::json::value& val)
             setEfsId(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("mount_type"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_type"));
+    if(val.has_field(utility::conversions::to_string_t("mount_options"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("mount_options"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setMountType(refVal);
+            setMountOptions(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("read_only"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("read_only"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setReadOnly(refVal);
         }
     }
     return ok;
@@ -273,6 +300,27 @@ void DetachDynamicStorageResponse::unsetfailureReason()
     failureReasonIsSet_ = false;
 }
 
+std::string DetachDynamicStorageResponse::getMountType() const
+{
+    return mountType_;
+}
+
+void DetachDynamicStorageResponse::setMountType(const std::string& value)
+{
+    mountType_ = value;
+    mountTypeIsSet_ = true;
+}
+
+bool DetachDynamicStorageResponse::mountTypeIsSet() const
+{
+    return mountTypeIsSet_;
+}
+
+void DetachDynamicStorageResponse::unsetmountType()
+{
+    mountTypeIsSet_ = false;
+}
+
 std::string DetachDynamicStorageResponse::getEfsId() const
 {
     return efsId_;
@@ -294,25 +342,46 @@ void DetachDynamicStorageResponse::unsetefsId()
     efsIdIsSet_ = false;
 }
 
-std::string DetachDynamicStorageResponse::getMountType() const
+std::vector<std::string>& DetachDynamicStorageResponse::getMountOptions()
 {
-    return mountType_;
+    return mountOptions_;
 }
 
-void DetachDynamicStorageResponse::setMountType(const std::string& value)
+void DetachDynamicStorageResponse::setMountOptions(const std::vector<std::string>& value)
 {
-    mountType_ = value;
-    mountTypeIsSet_ = true;
+    mountOptions_ = value;
+    mountOptionsIsSet_ = true;
 }
 
-bool DetachDynamicStorageResponse::mountTypeIsSet() const
+bool DetachDynamicStorageResponse::mountOptionsIsSet() const
 {
-    return mountTypeIsSet_;
+    return mountOptionsIsSet_;
 }
 
-void DetachDynamicStorageResponse::unsetmountType()
+void DetachDynamicStorageResponse::unsetmountOptions()
 {
-    mountTypeIsSet_ = false;
+    mountOptionsIsSet_ = false;
+}
+
+bool DetachDynamicStorageResponse::isReadOnly() const
+{
+    return readOnly_;
+}
+
+void DetachDynamicStorageResponse::setReadOnly(bool value)
+{
+    readOnly_ = value;
+    readOnlyIsSet_ = true;
+}
+
+bool DetachDynamicStorageResponse::readOnlyIsSet() const
+{
+    return readOnlyIsSet_;
+}
+
+void DetachDynamicStorageResponse::unsetreadOnly()
+{
+    readOnlyIsSet_ = false;
 }
 
 }

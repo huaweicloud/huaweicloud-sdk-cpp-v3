@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <vector>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -48,7 +49,7 @@ public:
     void setCapacity(int32_t value);
 
     /// <summary>
-    /// **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section5)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super)。 **取值范围**：枚举类型，取值如下： - SFS：弹性文件服务 - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统 - EFS：弹性文件服务（SFS Turbo）
+    /// **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **取值范围**：枚举类型，取值如下： - SFS：弹性文件服务 - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统 - EFS：弹性文件服务（SFS Turbo）
     /// </summary>
 
     std::string getCategory() const;
@@ -137,6 +138,15 @@ public:
     void unsetmountType();
     void setMountType(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::vector<std::string>& getMountOptions();
+    bool mountOptionsIsSet() const;
+    void unsetmountOptions();
+    void setMountOptions(const std::vector<std::string>& value);
+
 
 protected:
     int32_t capacity_;
@@ -161,6 +171,8 @@ protected:
     bool uriIsSet_;
     std::string mountType_;
     bool mountTypeIsSet_;
+    std::vector<std::string> mountOptions_;
+    bool mountOptionsIsSet_;
 
 };
 

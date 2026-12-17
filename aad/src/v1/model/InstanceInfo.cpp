@@ -25,6 +25,8 @@ InstanceInfo::InstanceInfo()
     instanceStatusIsSet_ = false;
     enterpriseProjectId_ = "";
     enterpriseProjectIdIsSet_ = false;
+    overseasType_ = 0;
+    overseasTypeIsSet_ = false;
 }
 
 InstanceInfo::~InstanceInfo() = default;
@@ -57,6 +59,9 @@ web::json::value InstanceInfo::toJson() const
     }
     if(enterpriseProjectIdIsSet_) {
         val[utility::conversions::to_string_t("enterprise_project_id")] = ModelBase::toJson(enterpriseProjectId_);
+    }
+    if(overseasTypeIsSet_) {
+        val[utility::conversions::to_string_t("overseas_type")] = ModelBase::toJson(overseasType_);
     }
 
     return val;
@@ -126,6 +131,15 @@ bool InstanceInfo::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEnterpriseProjectId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("overseas_type"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("overseas_type"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOverseasType(refVal);
         }
     }
     return ok;
@@ -277,6 +291,27 @@ bool InstanceInfo::enterpriseProjectIdIsSet() const
 void InstanceInfo::unsetenterpriseProjectId()
 {
     enterpriseProjectIdIsSet_ = false;
+}
+
+int32_t InstanceInfo::getOverseasType() const
+{
+    return overseasType_;
+}
+
+void InstanceInfo::setOverseasType(int32_t value)
+{
+    overseasType_ = value;
+    overseasTypeIsSet_ = true;
+}
+
+bool InstanceInfo::overseasTypeIsSet() const
+{
+    return overseasTypeIsSet_;
+}
+
+void InstanceInfo::unsetoverseasType()
+{
+    overseasTypeIsSet_ = false;
 }
 
 }

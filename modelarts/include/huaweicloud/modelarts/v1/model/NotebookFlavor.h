@@ -43,7 +43,7 @@ public:
     /// NotebookFlavor members
 
     /// <summary>
-    /// **参数解释**：架构类型。 **取值范围**：枚举类型，取值如下： - x86_64 - aarch64
+    /// **参数解释**：架构类型。 **取值范围**：枚举类型，取值如下： - X86_64 - AARCH64
     /// </summary>
 
     std::string getArch() const;
@@ -88,7 +88,7 @@ public:
     void setDescription(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - DEFAULT：CodeLab免费规格实例，每个用户最多只能创建一个。 - NOTEBOOK：计费规格实例。
+    /// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：计费规格实例。
     /// </summary>
 
     std::string getFeature() const;

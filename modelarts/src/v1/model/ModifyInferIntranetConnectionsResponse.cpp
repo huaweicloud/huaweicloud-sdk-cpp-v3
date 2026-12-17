@@ -44,9 +44,9 @@ ModifyInferIntranetConnectionsResponse::ModifyInferIntranetConnectionsResponse()
     serviceTypeIsSet_ = false;
     poolId_ = "";
     poolIdIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
-    updateAt_ = "";
+    updateAt_ = 0L;
     updateAtIsSet_ = false;
 }
 
@@ -281,7 +281,7 @@ bool ModifyInferIntranetConnectionsResponse::fromJson(const web::json::value& va
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -290,7 +290,7 @@ bool ModifyInferIntranetConnectionsResponse::fromJson(const web::json::value& va
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("update_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUpdateAt(refVal);
         }
@@ -656,12 +656,12 @@ void ModifyInferIntranetConnectionsResponse::unsetpoolId()
     poolIdIsSet_ = false;
 }
 
-std::string ModifyInferIntranetConnectionsResponse::getCreateAt() const
+int64_t ModifyInferIntranetConnectionsResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void ModifyInferIntranetConnectionsResponse::setCreateAt(const std::string& value)
+void ModifyInferIntranetConnectionsResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -677,12 +677,12 @@ void ModifyInferIntranetConnectionsResponse::unsetcreateAt()
     createAtIsSet_ = false;
 }
 
-std::string ModifyInferIntranetConnectionsResponse::getUpdateAt() const
+int64_t ModifyInferIntranetConnectionsResponse::getUpdateAt() const
 {
     return updateAt_;
 }
 
-void ModifyInferIntranetConnectionsResponse::setUpdateAt(const std::string& value)
+void ModifyInferIntranetConnectionsResponse::setUpdateAt(int64_t value)
 {
     updateAt_ = value;
     updateAtIsSet_ = true;

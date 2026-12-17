@@ -39,7 +39,7 @@ public:
     /// PageRespInfo members
 
     /// <summary>
-    /// 页面类型
+    /// 阻断页面类型。自定义阻断页面时。 - application/json - text/html - text/xml。
     /// </summary>
 
     std::string getContentType() const;
@@ -48,7 +48,7 @@ public:
     void setContentType(const std::string& value);
 
     /// <summary>
-    /// 页面内容
+    /// 阻断页面内容。自定义阻断页面时必填，最长8192字符。
     /// </summary>
 
     std::string getContent() const;

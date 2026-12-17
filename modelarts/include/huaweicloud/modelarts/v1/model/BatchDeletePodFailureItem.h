@@ -1,0 +1,86 @@
+
+#ifndef HUAWEICLOUD_SDK_MODELARTS_V1_MODEL_BatchDeletePodFailureItem_H_
+#define HUAWEICLOUD_SDK_MODELARTS_V1_MODEL_BatchDeletePodFailureItem_H_
+
+
+#include <huaweicloud/modelarts/v1/ModelArtsExport.h>
+
+#include <huaweicloud/core/utils/ModelBase.h>
+#include <huaweicloud/core/utils/Utils.h>
+#include <huaweicloud/core/http/HttpResponse.h>
+
+#include <string>
+
+namespace HuaweiCloud {
+namespace Sdk {
+namespace Modelarts {
+namespace V1 {
+namespace Model {
+
+using namespace HuaweiCloud::Sdk::Core::Utils;
+using namespace HuaweiCloud::Sdk::Core::Http;
+/// <summary>
+/// **参数解释：** 批量删除失败的pod ID、错误码和错误信息。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+/// </summary>
+class HUAWEICLOUD_MODELARTS_V1_EXPORT  BatchDeletePodFailureItem
+    : public ModelBase
+{
+public:
+    BatchDeletePodFailureItem();
+    virtual ~BatchDeletePodFailureItem();
+
+    /////////////////////////////////////////////
+    /// ModelBase overrides
+
+    void validate() override;
+    web::json::value toJson() const override;
+    bool fromJson(const web::json::value& json) override;
+    /////////////////////////////////////////////
+    /// BatchDeletePodFailureItem members
+
+    /// <summary>
+    /// **参数解释：** 删除失败的pod ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getPodId() const;
+    bool podIdIsSet() const;
+    void unsetpodId();
+    void setPodId(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 错误码。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getErrorCode() const;
+    bool errorCodeIsSet() const;
+    void unseterrorCode();
+    void setErrorCode(const std::string& value);
+
+    /// <summary>
+    /// **参数解释：** 错误信息。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+    /// </summary>
+
+    std::string getErrorMsg() const;
+    bool errorMsgIsSet() const;
+    void unseterrorMsg();
+    void setErrorMsg(const std::string& value);
+
+
+protected:
+    std::string podId_;
+    bool podIdIsSet_;
+    std::string errorCode_;
+    bool errorCodeIsSet_;
+    std::string errorMsg_;
+    bool errorMsgIsSet_;
+
+};
+
+
+}
+}
+}
+}
+}
+
+#endif // HUAWEICLOUD_SDK_MODELARTS_V1_MODEL_BatchDeletePodFailureItem_H_

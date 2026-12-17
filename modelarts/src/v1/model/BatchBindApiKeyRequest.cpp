@@ -39,7 +39,7 @@ bool BatchBindApiKeyRequest::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("key_ids"));
         if(!fieldValue.is_null())
         {
-            std::vector<BatchBindApiKeyRequest_key_ids> refVal;
+            std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setKeyIds(refVal);
         }
@@ -48,12 +48,12 @@ bool BatchBindApiKeyRequest::fromJson(const web::json::value& val)
 }
 
 
-std::vector<BatchBindApiKeyRequest_key_ids>& BatchBindApiKeyRequest::getKeyIds()
+std::vector<std::string>& BatchBindApiKeyRequest::getKeyIds()
 {
     return keyIds_;
 }
 
-void BatchBindApiKeyRequest::setKeyIds(const std::vector<BatchBindApiKeyRequest_key_ids>& value)
+void BatchBindApiKeyRequest::setKeyIds(const std::vector<std::string>& value)
 {
     keyIds_ = value;
     keyIdsIsSet_ = true;

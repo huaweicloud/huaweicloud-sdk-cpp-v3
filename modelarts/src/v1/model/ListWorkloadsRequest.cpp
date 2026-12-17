@@ -17,6 +17,8 @@ ListWorkloadsRequest::ListWorkloadsRequest()
     hostipIsSet_ = false;
     type_ = "";
     typeIsSet_ = false;
+    userName_ = "";
+    userNameIsSet_ = false;
     status_ = "";
     statusIsSet_ = false;
     sort_ = "";
@@ -47,6 +49,9 @@ web::json::value ListWorkloadsRequest::toJson() const
     }
     if(typeIsSet_) {
         val[utility::conversions::to_string_t("type")] = ModelBase::toJson(type_);
+    }
+    if(userNameIsSet_) {
+        val[utility::conversions::to_string_t("userName")] = ModelBase::toJson(userName_);
     }
     if(statusIsSet_) {
         val[utility::conversions::to_string_t("status")] = ModelBase::toJson(status_);
@@ -95,6 +100,15 @@ bool ListWorkloadsRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setType(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("userName"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("userName"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setUserName(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("status"))) {
@@ -207,6 +221,27 @@ bool ListWorkloadsRequest::typeIsSet() const
 void ListWorkloadsRequest::unsettype()
 {
     typeIsSet_ = false;
+}
+
+std::string ListWorkloadsRequest::getUserName() const
+{
+    return userName_;
+}
+
+void ListWorkloadsRequest::setUserName(const std::string& value)
+{
+    userName_ = value;
+    userNameIsSet_ = true;
+}
+
+bool ListWorkloadsRequest::userNameIsSet() const
+{
+    return userNameIsSet_;
+}
+
+void ListWorkloadsRequest::unsetuserName()
+{
+    userNameIsSet_ = false;
 }
 
 std::string ListWorkloadsRequest::getStatus() const

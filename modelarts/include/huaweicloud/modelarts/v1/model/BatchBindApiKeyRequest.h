@@ -9,7 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
-#include <huaweicloud/modelarts/v1/model/BatchBindApiKeyRequest_key_ids.h>
+#include <string>
 #include <vector>
 
 namespace HuaweiCloud {
@@ -43,14 +43,14 @@ public:
     /// **参数解释：** 请求批量绑定的api-key的id数组。 **约束限制：** 请求批量绑定api-key的id个数不超过10个。
     /// </summary>
 
-    std::vector<BatchBindApiKeyRequest_key_ids>& getKeyIds();
+    std::vector<std::string>& getKeyIds();
     bool keyIdsIsSet() const;
     void unsetkeyIds();
-    void setKeyIds(const std::vector<BatchBindApiKeyRequest_key_ids>& value);
+    void setKeyIds(const std::vector<std::string>& value);
 
 
 protected:
-    std::vector<BatchBindApiKeyRequest_key_ids> keyIds_;
+    std::vector<std::string> keyIds_;
     bool keyIdsIsSet_;
 
 };

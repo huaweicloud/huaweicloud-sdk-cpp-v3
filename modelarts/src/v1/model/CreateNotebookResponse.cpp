@@ -54,6 +54,7 @@ CreateNotebookResponse::CreateNotebookResponse()
     jupyterVersion_ = "";
     jupyterVersionIsSet_ = false;
     tagsIsSet_ = false;
+    podSpecIsSet_ = false;
 }
 
 CreateNotebookResponse::~CreateNotebookResponse() = default;
@@ -149,6 +150,9 @@ web::json::value CreateNotebookResponse::toJson() const
     }
     if(tagsIsSet_) {
         val[utility::conversions::to_string_t("tags")] = ModelBase::toJson(tags_);
+    }
+    if(podSpecIsSet_) {
+        val[utility::conversions::to_string_t("pod_spec")] = ModelBase::toJson(podSpec_);
     }
 
     return val;
@@ -407,6 +411,15 @@ bool CreateNotebookResponse::fromJson(const web::json::value& val)
             std::vector<TmsTagResponse> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setTags(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("pod_spec"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("pod_spec"));
+        if(!fieldValue.is_null())
+        {
+            PodSpecResp refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPodSpec(refVal);
         }
     }
     return ok;
@@ -999,6 +1012,27 @@ bool CreateNotebookResponse::tagsIsSet() const
 void CreateNotebookResponse::unsettags()
 {
     tagsIsSet_ = false;
+}
+
+PodSpecResp CreateNotebookResponse::getPodSpec() const
+{
+    return podSpec_;
+}
+
+void CreateNotebookResponse::setPodSpec(const PodSpecResp& value)
+{
+    podSpec_ = value;
+    podSpecIsSet_ = true;
+}
+
+bool CreateNotebookResponse::podSpecIsSet() const
+{
+    return podSpecIsSet_;
+}
+
+void CreateNotebookResponse::unsetpodSpec()
+{
+    podSpecIsSet_ = false;
 }
 
 }

@@ -13,6 +13,7 @@ namespace Model {
 NetworkMetadataUpdate::NetworkMetadataUpdate()
 {
     annotationsIsSet_ = false;
+    labelsIsSet_ = false;
 }
 
 NetworkMetadataUpdate::~NetworkMetadataUpdate() = default;
@@ -28,6 +29,9 @@ web::json::value NetworkMetadataUpdate::toJson() const
     if(annotationsIsSet_) {
         val[utility::conversions::to_string_t("annotations")] = ModelBase::toJson(annotations_);
     }
+    if(labelsIsSet_) {
+        val[utility::conversions::to_string_t("labels")] = ModelBase::toJson(labels_);
+    }
 
     return val;
 }
@@ -42,6 +46,15 @@ bool NetworkMetadataUpdate::fromJson(const web::json::value& val)
             NetworkMetadataAnnotations refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAnnotations(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("labels"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("labels"));
+        if(!fieldValue.is_null())
+        {
+            NetworkUpdateLabels refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setLabels(refVal);
         }
     }
     return ok;
@@ -67,6 +80,27 @@ bool NetworkMetadataUpdate::annotationsIsSet() const
 void NetworkMetadataUpdate::unsetannotations()
 {
     annotationsIsSet_ = false;
+}
+
+NetworkUpdateLabels NetworkMetadataUpdate::getLabels() const
+{
+    return labels_;
+}
+
+void NetworkMetadataUpdate::setLabels(const NetworkUpdateLabels& value)
+{
+    labels_ = value;
+    labelsIsSet_ = true;
+}
+
+bool NetworkMetadataUpdate::labelsIsSet() const
+{
+    return labelsIsSet_;
+}
+
+void NetworkMetadataUpdate::unsetlabels()
+{
+    labelsIsSet_ = false;
 }
 
 }

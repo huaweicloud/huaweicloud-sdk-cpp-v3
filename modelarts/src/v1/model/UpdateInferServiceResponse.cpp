@@ -34,9 +34,9 @@ UpdateInferServiceResponse::UpdateInferServiceResponse()
     deployTimeoutMinutes_ = 0;
     deployTimeoutMinutesIsSet_ = false;
     scheduleIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
-    updateAt_ = "";
+    updateAt_ = 0L;
     updateAtIsSet_ = false;
     taskType_ = "";
     taskTypeIsSet_ = false;
@@ -237,7 +237,7 @@ bool UpdateInferServiceResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -246,7 +246,7 @@ bool UpdateInferServiceResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("update_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUpdateAt(refVal);
         }
@@ -555,12 +555,12 @@ void UpdateInferServiceResponse::unsetschedule()
     scheduleIsSet_ = false;
 }
 
-std::string UpdateInferServiceResponse::getCreateAt() const
+int64_t UpdateInferServiceResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void UpdateInferServiceResponse::setCreateAt(const std::string& value)
+void UpdateInferServiceResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -576,12 +576,12 @@ void UpdateInferServiceResponse::unsetcreateAt()
     createAtIsSet_ = false;
 }
 
-std::string UpdateInferServiceResponse::getUpdateAt() const
+int64_t UpdateInferServiceResponse::getUpdateAt() const
 {
     return updateAt_;
 }
 
-void UpdateInferServiceResponse::setUpdateAt(const std::string& value)
+void UpdateInferServiceResponse::setUpdateAt(int64_t value)
 {
     updateAt_ = value;
     updateAtIsSet_ = true;

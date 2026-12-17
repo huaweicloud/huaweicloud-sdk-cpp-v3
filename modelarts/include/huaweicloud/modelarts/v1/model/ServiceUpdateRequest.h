@@ -135,15 +135,6 @@ public:
     void setLogConfigs(const std::vector<LtsConfigurationV2>& value);
 
     /// <summary>
-    /// **参数解释：** 服务标签,上限20个 **约束限制：** 不填保留原有值。 **取值范围：** 不涉及 **默认取值：** 不涉及
-    /// </summary>
-
-    std::string getTags() const;
-    bool tagsIsSet() const;
-    void unsettags();
-    void setTags(const std::string& value);
-
-    /// <summary>
     /// **参数解释：** 工作空间id，默认是“0” **约束限制：** 不填保留原有值。 **取值范围：** 不涉及 **默认取值：** 不涉及
     /// </summary>
 
@@ -201,8 +192,6 @@ protected:
     bool ltsStrategyIsSet_;
     std::vector<LtsConfigurationV2> logConfigs_;
     bool logConfigsIsSet_;
-    std::string tags_;
-    bool tagsIsSet_;
     std::string workspaceId_;
     bool workspaceIdIsSet_;
     std::vector<ScheduleConfig> schedule_;

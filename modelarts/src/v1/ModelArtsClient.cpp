@@ -374,6 +374,50 @@ std::shared_ptr<BatchCreateServiceOpensResponse> ModelArtsClient::batchCreateSer
 
     return localVarResult;
 }
+std::shared_ptr<BatchDeleteInferDeploymentPodResponse> ModelArtsClient::batchDeleteInferDeploymentPod(BatchDeleteInferDeploymentPodRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/batch-delete";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
+    localVarPathParams["deployment_name"] = parameterToString(request.getDeploymentName());
+    localVarPathParams["instance_name"] = parameterToString(request.getInstanceName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=utf-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForBatchDeleteInferDeploymentPod());
+
+    std::shared_ptr<BatchDeleteInferDeploymentPodResponse> localVarResult = std::make_shared<BatchDeleteInferDeploymentPodResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
 std::shared_ptr<BatchDeleteInferIntranetConnectionsResponse> ModelArtsClient::batchDeleteInferIntranetConnections(BatchDeleteInferIntranetConnectionsRequest &request)
 {
     std::string localVarPath = "/v2/{project_id}/intranet-connection/delete";
@@ -823,6 +867,48 @@ std::shared_ptr<BatchResetPoolNodesResponse> ModelArtsClient::batchResetPoolNode
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForBatchResetPoolNodes());
 
     std::shared_ptr<BatchResetPoolNodesResponse> localVarResult = std::make_shared<BatchResetPoolNodesResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
+std::shared_ptr<BatchResizeEvaluatePoolNodesResponse> ModelArtsClient::batchResizeEvaluatePoolNodes(BatchResizeEvaluatePoolNodesRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/nodes/batch-resize-evaluation";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForBatchResizeEvaluatePoolNodes());
+
+    std::shared_ptr<BatchResizeEvaluatePoolNodesResponse> localVarResult = std::make_shared<BatchResizeEvaluatePoolNodesResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -3173,14 +3259,14 @@ std::shared_ptr<DeleteInferDeploymentInstanceResponse> ModelArtsClient::deleteIn
 }
 std::shared_ptr<DeleteInferDeploymentPodResponse> ModelArtsClient::deleteInferDeploymentPod(DeleteInferDeploymentPodRequest &request)
 {
-    std::string localVarPath = "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}";
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}";
 
     std::map<std::string, std::string> localVarQueryParams;
     std::map<std::string, std::string> localVarHeaderParams;
     std::map<std::string, std::string> localVarFormParams;
     std::map<std::string, std::string> localVarPathParams;
 
-    localVarPathParams["id"] = parameterToString(request.getId());
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
     localVarPathParams["deployment_name"] = parameterToString(request.getDeploymentName());
     localVarPathParams["instance_name"] = parameterToString(request.getInstanceName());
     localVarPathParams["name"] = parameterToString(request.getName());
@@ -3342,6 +3428,37 @@ std::shared_ptr<DeleteNodePoolResponse> ModelArtsClient::deleteNodePool(DeleteNo
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForDeleteNodePool());
 
     std::shared_ptr<DeleteNodePoolResponse> localVarResult = std::make_shared<DeleteNodePoolResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<DeletePluginResponse> ModelArtsClient::deletePlugin(DeletePluginRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+    localVarPathParams["template_name"] = parameterToString(request.getTemplateName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("DELETE", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForDeletePlugin());
+
+    std::shared_ptr<DeletePluginResponse> localVarResult = std::make_shared<DeletePluginResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -5186,15 +5303,15 @@ std::shared_ptr<ListInferClusterFlavorsResponse> ModelArtsClient::listInferClust
 }
 std::shared_ptr<ListInferDeploymentInstancesResponse> ModelArtsClient::listInferDeploymentInstances(ListInferDeploymentInstancesRequest &request)
 {
-    std::string localVarPath = "/v2/{project_id}/services/{id}/deployments/{name}/instances";
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances";
 
     std::map<std::string, std::string> localVarQueryParams;
     std::map<std::string, std::string> localVarHeaderParams;
     std::map<std::string, std::string> localVarFormParams;
     std::map<std::string, std::string> localVarPathParams;
 
-    localVarPathParams["id"] = parameterToString(request.getId());
-    localVarPathParams["name"] = parameterToString(request.getName());
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
+    localVarPathParams["deployment_id"] = parameterToString(request.getDeploymentId());
 
     bool isJson = false;
     bool isMultiPart = false;
@@ -5229,14 +5346,14 @@ std::shared_ptr<ListInferDeploymentInstancesResponse> ModelArtsClient::listInfer
 }
 std::shared_ptr<ListInferDeploymentPodEventsResponse> ModelArtsClient::listInferDeploymentPodEvents(ListInferDeploymentPodEventsRequest &request)
 {
-    std::string localVarPath = "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events";
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events";
 
     std::map<std::string, std::string> localVarQueryParams;
     std::map<std::string, std::string> localVarHeaderParams;
     std::map<std::string, std::string> localVarFormParams;
     std::map<std::string, std::string> localVarPathParams;
 
-    localVarPathParams["id"] = parameterToString(request.getId());
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
     localVarPathParams["deployment_name"] = parameterToString(request.getDeploymentName());
     localVarPathParams["instance_name"] = parameterToString(request.getInstanceName());
     localVarPathParams["name"] = parameterToString(request.getName());
@@ -5268,15 +5385,15 @@ std::shared_ptr<ListInferDeploymentPodEventsResponse> ModelArtsClient::listInfer
 }
 std::shared_ptr<ListInferDeploymentPodsResponse> ModelArtsClient::listInferDeploymentPods(ListInferDeploymentPodsRequest &request)
 {
-    std::string localVarPath = "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{name}/pods";
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances/{name}/pods";
 
     std::map<std::string, std::string> localVarQueryParams;
     std::map<std::string, std::string> localVarHeaderParams;
     std::map<std::string, std::string> localVarFormParams;
     std::map<std::string, std::string> localVarPathParams;
 
-    localVarPathParams["id"] = parameterToString(request.getId());
-    localVarPathParams["deployment_name"] = parameterToString(request.getDeploymentName());
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
+    localVarPathParams["deployment_id"] = parameterToString(request.getDeploymentId());
     localVarPathParams["name"] = parameterToString(request.getName());
 
     bool isJson = false;
@@ -5308,6 +5425,9 @@ std::shared_ptr<ListInferDeploymentPodsResponse> ModelArtsClient::listInferDeplo
     }
     if (request.podRoleNameIsSet()) {
         localVarQueryParams["pod_role_name"] = parameterToString(request.getPodRoleName());
+    }
+    if (request.podIpIsSet()) {
+        localVarQueryParams["pod_ip"] = parameterToString(request.getPodIp());
     }
 
     std::string localVarHttpBody;
@@ -5701,6 +5821,21 @@ std::shared_ptr<ListInferServicesResponse> ModelArtsClient::listInferServices(Li
     }
     if (request.nodeIpIsSet()) {
         localVarQueryParams["node_ip"] = parameterToString(request.getNodeIp());
+    }
+    if (request.osWarmUpTaskNameIsSet()) {
+        localVarQueryParams["os_warm_up_task_name"] = parameterToString(request.getOsWarmUpTaskName());
+    }
+    if (request.serviceAccessTypeIsSet()) {
+        localVarQueryParams["service_access_type"] = parameterToString(request.getServiceAccessType());
+    }
+    if (request.taskTypeIsSet()) {
+        localVarQueryParams["task_type"] = parameterToString(request.getTaskType());
+    }
+    if (request.userIdIsSet()) {
+        localVarQueryParams["user_id"] = parameterToString(request.getUserId());
+    }
+    if (request.deployStatusIsSet()) {
+        localVarQueryParams["deploy_status"] = parameterToString(request.getDeployStatus());
     }
     if (request.sortDirIsSet()) {
         localVarQueryParams["sort_dir"] = parameterToString(request.getSortDir());
@@ -6574,6 +6709,9 @@ std::shared_ptr<ListWorkloadsResponse> ModelArtsClient::listWorkloads(ListWorklo
     if (request.typeIsSet()) {
         localVarQueryParams["type"] = parameterToString(request.getType());
     }
+    if (request.userNameIsSet()) {
+        localVarQueryParams["userName"] = parameterToString(request.getUserName());
+    }
     if (request.statusIsSet()) {
         localVarQueryParams["status"] = parameterToString(request.getStatus());
     }
@@ -6912,6 +7050,52 @@ std::shared_ptr<PatchNodePoolResponse> ModelArtsClient::patchNodePool(PatchNodeP
 
     return localVarResult;
 }
+std::shared_ptr<PatchPluginResponse> ModelArtsClient::patchPlugin(PatchPluginRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+    localVarPathParams["template_name"] = parameterToString(request.getTemplateName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=UTF-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.contentTypeIsSet()) {
+        localVarHeaderParams["Content-Type"] = parameterToString(request.getContentType());
+    }
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("PATCH", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForPatchPlugin());
+
+    std::shared_ptr<PatchPluginResponse> localVarResult = std::make_shared<PatchPluginResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
 std::shared_ptr<PatchPoolResponse> ModelArtsClient::patchPool(PatchPoolRequest &request)
 {
     std::string localVarPath = "/v2/{project_id}/pools/{pool_name}";
@@ -7133,6 +7317,48 @@ std::shared_ptr<ReinstallDevServerOSResponse> ModelArtsClient::reinstallDevServe
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForReinstallDevServerOS());
 
     std::shared_ptr<ReinstallDevServerOSResponse> localVarResult = std::make_shared<ReinstallDevServerOSResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
+std::shared_ptr<RetryEnablePoolScopeResponse> ModelArtsClient::retryEnablePoolScope(RetryEnablePoolScopeRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/retry-scope";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=UTF-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForRetryEnablePoolScope());
+
+    std::shared_ptr<RetryEnablePoolScopeResponse> localVarResult = std::make_shared<RetryEnablePoolScopeResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -7997,6 +8223,48 @@ std::shared_ptr<ShowInferServiceClusterResponse> ModelArtsClient::showInferServi
 
     return localVarResult;
 }
+std::shared_ptr<ShowInferServiceExecutionResponse> ModelArtsClient::showInferServiceExecution(ShowInferServiceExecutionRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/services/{service_id}/exec";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["service_id"] = parameterToString(request.getServiceId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.instanceGroupIsSet()) {
+        localVarQueryParams["instance_group"] = parameterToString(request.getInstanceGroup());
+    }
+    if (request.instanceNameIsSet()) {
+        localVarQueryParams["instance_name"] = parameterToString(request.getInstanceName());
+    }
+    if (request.podNameIsSet()) {
+        localVarQueryParams["pod_name"] = parameterToString(request.getPodName());
+    }
+    if (request.contentTypeIsSet()) {
+        localVarHeaderParams["Content-Type"] = parameterToString(request.getContentType());
+    }
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowInferServiceExecution());
+
+    std::shared_ptr<ShowInferServiceExecutionResponse> localVarResult = std::make_shared<ShowInferServiceExecutionResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
 std::shared_ptr<ShowInferServiceTagsResponse> ModelArtsClient::showInferServiceTags(ShowInferServiceTagsRequest &request)
 {
     std::string localVarPath = "/v2/{project_id}/modelarts-service-v2/{resource_id}/tags";
@@ -8027,6 +8295,36 @@ std::shared_ptr<ShowInferServiceTagsResponse> ModelArtsClient::showInferServiceT
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowInferServiceTags());
 
     std::shared_ptr<ShowInferServiceTagsResponse> localVarResult = std::make_shared<ShowInferServiceTagsResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<ShowJobResponse> ModelArtsClient::showJob(ShowJobRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/jobs/{job_id}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["job_id"] = parameterToString(request.getJobId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowJob());
+
+    std::shared_ptr<ShowJobResponse> localVarResult = std::make_shared<ShowJobResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -8251,6 +8549,40 @@ std::shared_ptr<ShowOsQuotaResponse> ModelArtsClient::showOsQuota(ShowOsQuotaReq
 
     return localVarResult;
 }
+std::shared_ptr<ShowPluginResponse> ModelArtsClient::showPlugin(ShowPluginRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+    localVarPathParams["template_name"] = parameterToString(request.getTemplateName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.detailIsSet()) {
+        localVarQueryParams["detail"] = parameterToString(request.getDetail());
+    }
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowPlugin());
+
+    std::shared_ptr<ShowPluginResponse> localVarResult = std::make_shared<ShowPluginResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
 std::shared_ptr<ShowPluginTemplateResponse> ModelArtsClient::showPluginTemplate(ShowPluginTemplateRequest &request)
 {
     std::string localVarPath = "/v1/{project_id}/plugintemplates/{plugintemplate_name}";
@@ -8347,6 +8679,36 @@ std::shared_ptr<ShowPoolMonitorResponse> ModelArtsClient::showPoolMonitor(ShowPo
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowPoolMonitor());
 
     std::shared_ptr<ShowPoolMonitorResponse> localVarResult = std::make_shared<ShowPoolMonitorResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<ShowPoolNetworkTopologyResponse> ModelArtsClient::showPoolNetworkTopology(ShowPoolNetworkTopologyRequest &request)
+{
+    std::string localVarPath = "/v2/{project_id}/pools/{pool_name}/networktopology";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowPoolNetworkTopology());
+
+    std::shared_ptr<ShowPoolNetworkTopologyResponse> localVarResult = std::make_shared<ShowPoolNetworkTopologyResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -8529,6 +8891,42 @@ std::shared_ptr<ShowPoolTagsResponse> ModelArtsClient::showPoolTags(ShowPoolTags
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowPoolTags());
 
     std::shared_ptr<ShowPoolTagsResponse> localVarResult = std::make_shared<ShowPoolTagsResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<ShowResourceFlavorResponse> ModelArtsClient::showResourceFlavor(ShowResourceFlavorRequest &request)
+{
+    std::string localVarPath = "/v1/{project_id}/resourceflavors/{resourceflavor_name}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["resourceflavor_name"] = parameterToString(request.getResourceflavorName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.poolIsSet()) {
+        localVarQueryParams["pool"] = parameterToString(request.getPool());
+    }
+    if (request.nodePoolIsSet()) {
+        localVarQueryParams["nodePool"] = parameterToString(request.getNodePool());
+    }
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForShowResourceFlavor());
+
+    std::shared_ptr<ShowResourceFlavorResponse> localVarResult = std::make_shared<ShowResourceFlavorResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -8965,6 +9363,9 @@ std::shared_ptr<ShowWorkloadStatisticsResponse> ModelArtsClient::showWorkloadSta
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.hostipIsSet()) {
+        localVarQueryParams["hostip"] = parameterToString(request.getHostip());
+    }
 
     std::string localVarHttpBody;
 
@@ -9889,6 +10290,48 @@ std::shared_ptr<UpdateInferServiceResponse> ModelArtsClient::updateInferService(
         localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForUpdateInferService());
 
     std::shared_ptr<UpdateInferServiceResponse> localVarResult = std::make_shared<UpdateInferServiceResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
+std::shared_ptr<UpdatePoolTagsResponse> ModelArtsClient::updatePoolTags(UpdatePoolTagsRequest &request)
+{
+    std::string localVarPath = "/v1/{project_id}/pools/{pool_name}/tags";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["pool_name"] = parameterToString(request.getPoolName());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, ModelArtsMeta::genRequestDefForUpdatePoolTags());
+
+    std::shared_ptr<UpdatePoolTagsResponse> localVarResult = std::make_shared<UpdatePoolTagsResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());

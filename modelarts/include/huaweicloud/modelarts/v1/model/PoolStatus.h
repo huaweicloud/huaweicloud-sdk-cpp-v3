@@ -9,6 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/modelarts/v1/model/NodeFragmentation.h>
 #include <huaweicloud/modelarts/v1/model/PoolStatus_clusters.h>
 #include <huaweicloud/modelarts/v1/model/PoolStatus_scope.h>
 #include <string>
@@ -115,6 +116,24 @@ public:
     void unsetclusters();
     void setClusters(const PoolStatus_clusters& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    NodeFragmentation getNodeFragmentation() const;
+    bool nodeFragmentationIsSet() const;
+    void unsetnodeFragmentation();
+    void setNodeFragmentation(const NodeFragmentation& value);
+
+    /// <summary>
+    /// 按节点池统计节点碎片。
+    /// </summary>
+
+    std::vector<NodeFragmentation>& getNodePoolFragmentation();
+    bool nodePoolFragmentationIsSet() const;
+    void unsetnodePoolFragmentation();
+    void setNodePoolFragmentation(const std::vector<NodeFragmentation>& value);
+
 
 protected:
     std::string phase_;
@@ -133,6 +152,10 @@ protected:
     bool rootIsSet_;
     PoolStatus_clusters clusters_;
     bool clustersIsSet_;
+    NodeFragmentation nodeFragmentation_;
+    bool nodeFragmentationIsSet_;
+    std::vector<NodeFragmentation> nodePoolFragmentation_;
+    bool nodePoolFragmentationIsSet_;
 
 };
 

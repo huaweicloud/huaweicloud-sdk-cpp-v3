@@ -9,7 +9,7 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
-#include <huaweicloud/aad/v2/model/Condition.h>
+#include <huaweicloud/aad/v2/model/FrequencyControlCondition.h>
 #include <string>
 #include <huaweicloud/aad/v2/model/ActionInfo.h>
 #include <vector>
@@ -52,16 +52,7 @@ public:
     void setId(const std::string& value);
 
     /// <summary>
-    /// 判断是否是智能cc生成的规则
-    /// </summary>
-
-    int32_t getProducer() const;
-    bool producerIsSet() const;
-    void unsetproducer();
-    void setProducer(int32_t value);
-
-    /// <summary>
-    /// 规则名称
+    /// 规则名称。
     /// </summary>
 
     std::string getName() const;
@@ -70,43 +61,34 @@ public:
     void setName(const std::string& value);
 
     /// <summary>
-    /// 规则应用的url
+    /// 限制频率。
     /// </summary>
 
-    std::string getUrl() const;
-    bool urlIsSet() const;
-    void unseturl();
-    void setUrl(const std::string& value);
-
-    /// <summary>
-    /// 限速频率，单位为次，范围为1~2147483647
-    /// </summary>
-
-    std::string getLimitNum() const;
+    int32_t getLimitNum() const;
     bool limitNumIsSet() const;
     void unsetlimitNum();
-    void setLimitNum(const std::string& value);
+    void setLimitNum(int32_t value);
 
     /// <summary>
-    /// 限速周期，单位为秒，范围1~3600
+    /// 限速周期。
     /// </summary>
 
-    std::string getLimitPeriod() const;
+    int32_t getLimitPeriod() const;
     bool limitPeriodIsSet() const;
     void unsetlimitPeriod();
-    void setLimitPeriod(const std::string& value);
+    void setLimitPeriod(int32_t value);
 
     /// <summary>
-    /// 阻断时间，单位为秒，范围为0~65535
+    /// 阻断时长。
     /// </summary>
 
-    std::string getLockTime() const;
+    int32_t getLockTime() const;
     bool lockTimeIsSet() const;
     void unsetlockTime();
-    void setLockTime(const std::string& value);
+    void setLockTime(int32_t value);
 
     /// <summary>
-    /// 限速模式：ip、cookie、header、other、policy、domain、url。 源限速：ip：IP限速，根据IP区分单个Web访问者。cookie：用户限速，根据Cookie键值区分单个Web访问者。header：用户限速，根据Header区分单个Web访问者。other：根据Referer（自定义请求访问的来源）字段区分单个Web访问者。-目的限速：policy: 策略限速、domain: 域名限速、url: url限速
+    /// 限速模式：源限速、目的限速。 源限速： - ip：IP限速，根据IP区分单个Web访问者。 - cookie：用户限速，根据Cookie键值区分单个Web访问者。 - header：用户限速，根据Header区分单个Web访问者。 - other：根据Referer（自定义请求访问的来源）字段区分单个Web访问者。  目的限速： - policy：策略限速。 - domain：域名限速。 - url：url限速。
     /// </summary>
 
     std::string getTagType() const;
@@ -115,7 +97,7 @@ public:
     void setTagType(const std::string& value);
 
     /// <summary>
-    /// 用户标识，当限速模式为用户限速(cookie或header)时
+    /// 用户标识，当限速模式为用户限速（cookie或header）时。 选择cookie时，为cookie字段名。 选择header时，为需要防护的自定义HTTP首部。
     /// </summary>
 
     std::string getTagIndex() const;
@@ -142,25 +124,16 @@ public:
     void setAction(const ActionInfo& value);
 
     /// <summary>
-    /// cc规则防护模式，0：标准(老版本)，只支持对域名的防护路径做限制。1：高级(新版本)，支持对路径、IP、Cookie、Header、Params字段做限制。修改CC规则时必须传mode
+    /// 限速条件。
     /// </summary>
 
-    std::string getMode() const;
-    bool modeIsSet() const;
-    void unsetmode();
-    void setMode(const std::string& value);
-
-    /// <summary>
-    /// cc规则防护规则限速条件
-    /// </summary>
-
-    std::vector<Condition>& getConditions();
+    std::vector<FrequencyControlCondition>& getConditions();
     bool conditionsIsSet() const;
     void unsetconditions();
-    void setConditions(const std::vector<Condition>& value);
+    void setConditions(const std::vector<FrequencyControlCondition>& value);
 
     /// <summary>
-    /// 放行频率，单位为次，范围为0~2147483647
+    /// 放行频率。
     /// </summary>
 
     int32_t getUnlockNum() const;
@@ -169,7 +142,7 @@ public:
     void setUnlockNum(int32_t value);
 
     /// <summary>
-    /// 域名聚合统计
+    /// 域名聚合统计。
     /// </summary>
 
     bool isDomainAggregation() const;
@@ -178,7 +151,7 @@ public:
     void setDomainAggregation(bool value);
 
     /// <summary>
-    /// 全局计数
+    /// 全局计数。
     /// </summary>
 
     bool isRegionAggregation() const;
@@ -187,7 +160,7 @@ public:
     void setRegionAggregation(bool value);
 
     /// <summary>
-    /// 锁定验证时间
+    /// 锁定验证。
     /// </summary>
 
     int32_t getCaptchaLockTime() const;
@@ -196,7 +169,7 @@ public:
     void setCaptchaLockTime(int32_t value);
 
     /// <summary>
-    /// 是否灰度生效
+    /// 是否灰度生效。 - false：立即生效。
     /// </summary>
 
     bool isGrayscaleTime() const;
@@ -208,17 +181,13 @@ public:
 protected:
     std::string id_;
     bool idIsSet_;
-    int32_t producer_;
-    bool producerIsSet_;
     std::string name_;
     bool nameIsSet_;
-    std::string url_;
-    bool urlIsSet_;
-    std::string limitNum_;
+    int32_t limitNum_;
     bool limitNumIsSet_;
-    std::string limitPeriod_;
+    int32_t limitPeriod_;
     bool limitPeriodIsSet_;
-    std::string lockTime_;
+    int32_t lockTime_;
     bool lockTimeIsSet_;
     std::string tagType_;
     bool tagTypeIsSet_;
@@ -228,9 +197,7 @@ protected:
     bool tagConditionIsSet_;
     ActionInfo action_;
     bool actionIsSet_;
-    std::string mode_;
-    bool modeIsSet_;
-    std::vector<Condition> conditions_;
+    std::vector<FrequencyControlCondition> conditions_;
     bool conditionsIsSet_;
     int32_t unlockNum_;
     bool unlockNumIsSet_;

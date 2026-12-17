@@ -44,9 +44,9 @@ CreateInferIntranetConnectionResponse::CreateInferIntranetConnectionResponse()
     serviceTypeIsSet_ = false;
     poolId_ = "";
     poolIdIsSet_ = false;
-    createAt_ = "";
+    createAt_ = 0L;
     createAtIsSet_ = false;
-    updateAt_ = "";
+    updateAt_ = 0L;
     updateAtIsSet_ = false;
 }
 
@@ -281,7 +281,7 @@ bool CreateInferIntranetConnectionResponse::fromJson(const web::json::value& val
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -290,7 +290,7 @@ bool CreateInferIntranetConnectionResponse::fromJson(const web::json::value& val
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("update_at"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUpdateAt(refVal);
         }
@@ -656,12 +656,12 @@ void CreateInferIntranetConnectionResponse::unsetpoolId()
     poolIdIsSet_ = false;
 }
 
-std::string CreateInferIntranetConnectionResponse::getCreateAt() const
+int64_t CreateInferIntranetConnectionResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void CreateInferIntranetConnectionResponse::setCreateAt(const std::string& value)
+void CreateInferIntranetConnectionResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -677,12 +677,12 @@ void CreateInferIntranetConnectionResponse::unsetcreateAt()
     createAtIsSet_ = false;
 }
 
-std::string CreateInferIntranetConnectionResponse::getUpdateAt() const
+int64_t CreateInferIntranetConnectionResponse::getUpdateAt() const
 {
     return updateAt_;
 }
 
-void CreateInferIntranetConnectionResponse::setUpdateAt(const std::string& value)
+void CreateInferIntranetConnectionResponse::setUpdateAt(int64_t value)
 {
     updateAt_ = value;
     updateAtIsSet_ = true;

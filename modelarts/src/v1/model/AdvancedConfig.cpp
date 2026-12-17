@@ -20,14 +20,14 @@ AdvancedConfig::AdvancedConfig()
     dynamicRoutingEnableIsSet_ = false;
     strategy_ = "";
     strategyIsSet_ = false;
-    emsEnable_ = false;
-    emsEnableIsSet_ = false;
     metricApiScheme_ = "";
     metricApiSchemeIsSet_ = false;
     metricApiPort_ = "";
     metricApiPortIsSet_ = false;
     metricApiPath_ = "";
     metricApiPathIsSet_ = false;
+    emsEnable_ = false;
+    emsEnableIsSet_ = false;
     customMetricsPath_ = "";
     customMetricsPathIsSet_ = false;
     mooncakeEnable_ = false;
@@ -36,6 +36,9 @@ AdvancedConfig::AdvancedConfig()
     portIsSet_ = false;
     protocol_ = "";
     protocolIsSet_ = false;
+    networkIsolationEnable_ = false;
+    networkIsolationEnableIsSet_ = false;
+    portsIsSet_ = false;
 }
 
 AdvancedConfig::~AdvancedConfig() = default;
@@ -63,9 +66,6 @@ web::json::value AdvancedConfig::toJson() const
     if(strategyIsSet_) {
         val[utility::conversions::to_string_t("strategy")] = ModelBase::toJson(strategy_);
     }
-    if(emsEnableIsSet_) {
-        val[utility::conversions::to_string_t("ems_enable")] = ModelBase::toJson(emsEnable_);
-    }
     if(metricApiSchemeIsSet_) {
         val[utility::conversions::to_string_t("metric_api_scheme")] = ModelBase::toJson(metricApiScheme_);
     }
@@ -74,6 +74,9 @@ web::json::value AdvancedConfig::toJson() const
     }
     if(metricApiPathIsSet_) {
         val[utility::conversions::to_string_t("metric_api_path")] = ModelBase::toJson(metricApiPath_);
+    }
+    if(emsEnableIsSet_) {
+        val[utility::conversions::to_string_t("ems_enable")] = ModelBase::toJson(emsEnable_);
     }
     if(customMetricsPathIsSet_) {
         val[utility::conversions::to_string_t("custom_metrics_path")] = ModelBase::toJson(customMetricsPath_);
@@ -86,6 +89,12 @@ web::json::value AdvancedConfig::toJson() const
     }
     if(protocolIsSet_) {
         val[utility::conversions::to_string_t("protocol")] = ModelBase::toJson(protocol_);
+    }
+    if(networkIsolationEnableIsSet_) {
+        val[utility::conversions::to_string_t("network_isolation_enable")] = ModelBase::toJson(networkIsolationEnable_);
+    }
+    if(portsIsSet_) {
+        val[utility::conversions::to_string_t("ports")] = ModelBase::toJson(ports_);
     }
 
     return val;
@@ -139,15 +148,6 @@ bool AdvancedConfig::fromJson(const web::json::value& val)
             setStrategy(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("ems_enable"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("ems_enable"));
-        if(!fieldValue.is_null())
-        {
-            bool refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setEmsEnable(refVal);
-        }
-    }
     if(val.has_field(utility::conversions::to_string_t("metric_api_scheme"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("metric_api_scheme"));
         if(!fieldValue.is_null())
@@ -173,6 +173,15 @@ bool AdvancedConfig::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setMetricApiPath(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("ems_enable"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("ems_enable"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setEmsEnable(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("custom_metrics_path"))) {
@@ -209,6 +218,24 @@ bool AdvancedConfig::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setProtocol(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("network_isolation_enable"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("network_isolation_enable"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setNetworkIsolationEnable(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("ports"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("ports"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<PortConfig> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPorts(refVal);
         }
     }
     return ok;
@@ -320,27 +347,6 @@ void AdvancedConfig::unsetstrategy()
     strategyIsSet_ = false;
 }
 
-bool AdvancedConfig::isEmsEnable() const
-{
-    return emsEnable_;
-}
-
-void AdvancedConfig::setEmsEnable(bool value)
-{
-    emsEnable_ = value;
-    emsEnableIsSet_ = true;
-}
-
-bool AdvancedConfig::emsEnableIsSet() const
-{
-    return emsEnableIsSet_;
-}
-
-void AdvancedConfig::unsetemsEnable()
-{
-    emsEnableIsSet_ = false;
-}
-
 std::string AdvancedConfig::getMetricApiScheme() const
 {
     return metricApiScheme_;
@@ -402,6 +408,27 @@ bool AdvancedConfig::metricApiPathIsSet() const
 void AdvancedConfig::unsetmetricApiPath()
 {
     metricApiPathIsSet_ = false;
+}
+
+bool AdvancedConfig::isEmsEnable() const
+{
+    return emsEnable_;
+}
+
+void AdvancedConfig::setEmsEnable(bool value)
+{
+    emsEnable_ = value;
+    emsEnableIsSet_ = true;
+}
+
+bool AdvancedConfig::emsEnableIsSet() const
+{
+    return emsEnableIsSet_;
+}
+
+void AdvancedConfig::unsetemsEnable()
+{
+    emsEnableIsSet_ = false;
 }
 
 std::string AdvancedConfig::getCustomMetricsPath() const
@@ -486,6 +513,48 @@ bool AdvancedConfig::protocolIsSet() const
 void AdvancedConfig::unsetprotocol()
 {
     protocolIsSet_ = false;
+}
+
+bool AdvancedConfig::isNetworkIsolationEnable() const
+{
+    return networkIsolationEnable_;
+}
+
+void AdvancedConfig::setNetworkIsolationEnable(bool value)
+{
+    networkIsolationEnable_ = value;
+    networkIsolationEnableIsSet_ = true;
+}
+
+bool AdvancedConfig::networkIsolationEnableIsSet() const
+{
+    return networkIsolationEnableIsSet_;
+}
+
+void AdvancedConfig::unsetnetworkIsolationEnable()
+{
+    networkIsolationEnableIsSet_ = false;
+}
+
+std::vector<PortConfig>& AdvancedConfig::getPorts()
+{
+    return ports_;
+}
+
+void AdvancedConfig::setPorts(const std::vector<PortConfig>& value)
+{
+    ports_ = value;
+    portsIsSet_ = true;
+}
+
+bool AdvancedConfig::portsIsSet() const
+{
+    return portsIsSet_;
+}
+
+void AdvancedConfig::unsetports()
+{
+    portsIsSet_ = false;
 }
 
 }

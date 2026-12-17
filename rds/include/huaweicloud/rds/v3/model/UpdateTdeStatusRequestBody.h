@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// sqlserverTDE开关信息
+/// TDE开关信息
 /// </summary>
 class HUAWEICLOUD_RDS_V3_EXPORT  UpdateTdeStatusRequestBody
     : public ModelBase

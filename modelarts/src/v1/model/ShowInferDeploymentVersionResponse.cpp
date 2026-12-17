@@ -69,10 +69,14 @@ ShowInferDeploymentVersionResponse::ShowInferDeploymentVersionResponse()
     lastUsedTimeIsSet_ = false;
     deploymentTaskLimitIsSet_ = false;
     frozenInfosIsSet_ = false;
-    createAt_ = utility::datetime();
+    createAt_ = 0L;
     createAtIsSet_ = false;
-    updateAt_ = utility::datetime();
+    updateAt_ = 0L;
     updateAtIsSet_ = false;
+    asyncScheduling_ = false;
+    asyncSchedulingIsSet_ = false;
+    schedulerOrder_ = "";
+    schedulerOrderIsSet_ = false;
 }
 
 ShowInferDeploymentVersionResponse::~ShowInferDeploymentVersionResponse() = default;
@@ -183,6 +187,12 @@ web::json::value ShowInferDeploymentVersionResponse::toJson() const
     }
     if(updateAtIsSet_) {
         val[utility::conversions::to_string_t("update_at")] = ModelBase::toJson(updateAt_);
+    }
+    if(asyncSchedulingIsSet_) {
+        val[utility::conversions::to_string_t("async_scheduling")] = ModelBase::toJson(asyncScheduling_);
+    }
+    if(schedulerOrderIsSet_) {
+        val[utility::conversions::to_string_t("scheduler_order")] = ModelBase::toJson(schedulerOrder_);
     }
 
     return val;
@@ -402,7 +412,7 @@ bool ShowInferDeploymentVersionResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("advanced_config"));
         if(!fieldValue.is_null())
         {
-            AdvancedConfig refVal;
+            AdvancedConfigResponse refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAdvancedConfig(refVal);
         }
@@ -474,7 +484,7 @@ bool ShowInferDeploymentVersionResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("create_at"));
         if(!fieldValue.is_null())
         {
-            utility::datetime refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setCreateAt(refVal);
         }
@@ -483,9 +493,27 @@ bool ShowInferDeploymentVersionResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("update_at"));
         if(!fieldValue.is_null())
         {
-            utility::datetime refVal;
+            int64_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setUpdateAt(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("async_scheduling"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("async_scheduling"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAsyncScheduling(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("scheduler_order"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("scheduler_order"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setSchedulerOrder(refVal);
         }
     }
     return ok;
@@ -975,12 +1003,12 @@ void ShowInferDeploymentVersionResponse::unsetmodel()
     modelIsSet_ = false;
 }
 
-AdvancedConfig ShowInferDeploymentVersionResponse::getAdvancedConfig() const
+AdvancedConfigResponse ShowInferDeploymentVersionResponse::getAdvancedConfig() const
 {
     return advancedConfig_;
 }
 
-void ShowInferDeploymentVersionResponse::setAdvancedConfig(const AdvancedConfig& value)
+void ShowInferDeploymentVersionResponse::setAdvancedConfig(const AdvancedConfigResponse& value)
 {
     advancedConfig_ = value;
     advancedConfigIsSet_ = true;
@@ -1143,12 +1171,12 @@ void ShowInferDeploymentVersionResponse::unsetfrozenInfos()
     frozenInfosIsSet_ = false;
 }
 
-utility::datetime ShowInferDeploymentVersionResponse::getCreateAt() const
+int64_t ShowInferDeploymentVersionResponse::getCreateAt() const
 {
     return createAt_;
 }
 
-void ShowInferDeploymentVersionResponse::setCreateAt(const utility::datetime& value)
+void ShowInferDeploymentVersionResponse::setCreateAt(int64_t value)
 {
     createAt_ = value;
     createAtIsSet_ = true;
@@ -1164,12 +1192,12 @@ void ShowInferDeploymentVersionResponse::unsetcreateAt()
     createAtIsSet_ = false;
 }
 
-utility::datetime ShowInferDeploymentVersionResponse::getUpdateAt() const
+int64_t ShowInferDeploymentVersionResponse::getUpdateAt() const
 {
     return updateAt_;
 }
 
-void ShowInferDeploymentVersionResponse::setUpdateAt(const utility::datetime& value)
+void ShowInferDeploymentVersionResponse::setUpdateAt(int64_t value)
 {
     updateAt_ = value;
     updateAtIsSet_ = true;
@@ -1183,6 +1211,48 @@ bool ShowInferDeploymentVersionResponse::updateAtIsSet() const
 void ShowInferDeploymentVersionResponse::unsetupdateAt()
 {
     updateAtIsSet_ = false;
+}
+
+bool ShowInferDeploymentVersionResponse::isAsyncScheduling() const
+{
+    return asyncScheduling_;
+}
+
+void ShowInferDeploymentVersionResponse::setAsyncScheduling(bool value)
+{
+    asyncScheduling_ = value;
+    asyncSchedulingIsSet_ = true;
+}
+
+bool ShowInferDeploymentVersionResponse::asyncSchedulingIsSet() const
+{
+    return asyncSchedulingIsSet_;
+}
+
+void ShowInferDeploymentVersionResponse::unsetasyncScheduling()
+{
+    asyncSchedulingIsSet_ = false;
+}
+
+std::string ShowInferDeploymentVersionResponse::getSchedulerOrder() const
+{
+    return schedulerOrder_;
+}
+
+void ShowInferDeploymentVersionResponse::setSchedulerOrder(const std::string& value)
+{
+    schedulerOrder_ = value;
+    schedulerOrderIsSet_ = true;
+}
+
+bool ShowInferDeploymentVersionResponse::schedulerOrderIsSet() const
+{
+    return schedulerOrderIsSet_;
+}
+
+void ShowInferDeploymentVersionResponse::unsetschedulerOrder()
+{
+    schedulerOrderIsSet_ = false;
 }
 
 }

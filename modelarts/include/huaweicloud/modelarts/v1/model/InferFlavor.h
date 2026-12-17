@@ -43,7 +43,7 @@ public:
     /// InferFlavor members
 
     /// <summary>
-    /// **参数解释：** 架构类型。 **取值范围：** - X86_64 - arm64
+    /// **参数解释：** 架构类型。 **取值范围：** - x86_64 - aarch64
     /// </summary>
 
     std::string getArch() const;

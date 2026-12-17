@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <string>
+#include <cpprest/details/basic_types.h>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -65,6 +66,15 @@ public:
     void unseteffect();
     void setEffect(const std::string& value);
 
+    /// <summary>
+    /// **参数解释**：添加污点的时间。
+    /// </summary>
+
+    utility::datetime getTimeAdded() const;
+    bool timeAddedIsSet() const;
+    void unsettimeAdded();
+    void setTimeAdded(const utility::datetime& value);
+
 
 protected:
     std::string key_;
@@ -73,6 +83,8 @@ protected:
     bool valueIsSet_;
     std::string effect_;
     bool effectIsSet_;
+    utility::datetime timeAdded_;
+    bool timeAddedIsSet_;
 
 };
 

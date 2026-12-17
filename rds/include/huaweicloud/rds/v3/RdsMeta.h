@@ -25,6 +25,7 @@ public:
     static HttpRequestDef genRequestDefForBatchStopInstance();
     static HttpRequestDef genRequestDefForBatchTagAddAction();
     static HttpRequestDef genRequestDefForBatchTagDelAction();
+    static HttpRequestDef genRequestDefForBatchUpgradeInstances();
     static HttpRequestDef genRequestDefForChangeBackupConfig();
     static HttpRequestDef genRequestDefForChangeFailoverMode();
     static HttpRequestDef genRequestDefForChangeFailoverStrategy();

@@ -8,7 +8,58 @@ namespace V2 {
 
 using namespace HuaweiCloud::Sdk::Core::Http;
 
+HttpRequestDef AadMeta::genRequestDefForAddFrequencyControlRule() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("DomainName")
+                  .withJsonTag("domain_name")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("OverseasType")
+                  .withJsonTag("overseas_type")
+                  .withLocationType(Query_));
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef AadMeta::genRequestDefForAddWafWhiteIpRule() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForBatchDeleteAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForBatchDeleteCnadAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForCreateAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForCreateCnadAdvancedAlarmConfig() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
@@ -26,12 +77,32 @@ HttpRequestDef AadMeta::genRequestDefForCreateDomain() {
     return reqDefBuilder;
 }
 
+HttpRequestDef AadMeta::genRequestDefForCreateInstance() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef AadMeta::genRequestDefForDeleteDomain() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
         withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForDeleteFrequencyControlRule() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("DomainName")
+                  .withJsonTag("domain_name")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("OverseasType")
+                  .withJsonTag("overseas_type")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -109,6 +180,9 @@ HttpRequestDef AadMeta::genRequestDefForListFrequencyControlRule() {
     reqDefBuilder.withRequestField(FieldDef().withName("DomainName")
                   .withJsonTag("domain_name")
                   .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("OverseasType")
+                  .withJsonTag("overseas_type")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -130,6 +204,9 @@ HttpRequestDef AadMeta::genRequestDefForListInstanceDomains() {
 
 HttpRequestDef AadMeta::genRequestDefForListSourceIp() {
     HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("OverseasType")
+                  .withJsonTag("overseas_type")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -258,6 +335,17 @@ HttpRequestDef AadMeta::genRequestDefForListWhiteBlackIpRule() {
     return reqDefBuilder;
 }
 
+HttpRequestDef AadMeta::genRequestDefForShowAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("Offset")
+                  .withJsonTag("offset")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("Limit")
+                  .withJsonTag("limit")
+                  .withLocationType(Query_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef AadMeta::genRequestDefForShowAlarmConfig() {
     HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
@@ -339,6 +427,24 @@ HttpRequestDef AadMeta::genRequestDefForShowWafQps() {
     return reqDefBuilder;
 }
 
+HttpRequestDef AadMeta::genRequestDefForUpdateAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForUpdateCnadAdvancedAlarmConfig() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef AadMeta::genRequestDefForUpdateDomainConfig() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
@@ -349,6 +455,30 @@ HttpRequestDef AadMeta::genRequestDefForUpdateDomainConfig() {
 }
 
 HttpRequestDef AadMeta::genRequestDefForUpdateForwardRule() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForUpdateFrequencyControlRule() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("DomainName")
+                  .withJsonTag("domain_name")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("OverseasType")
+                  .withJsonTag("overseas_type")
+                  .withLocationType(Query_));
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef AadMeta::genRequestDefForUpdateInstanceName() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.

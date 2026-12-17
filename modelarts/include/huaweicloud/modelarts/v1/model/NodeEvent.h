@@ -84,6 +84,15 @@ public:
     void setInstanceType(const std::string& value);
 
     /// <summary>
+    /// **参数解释**：节点私有IP。 **取值范围**：不涉及。
+    /// </summary>
+
+    std::string getPrivateIp() const;
+    bool privateIpIsSet() const;
+    void unsetprivateIp();
+    void setPrivateIp(const std::string& value);
+
+    /// <summary>
     /// **参数解释**：底层实例Id。 **取值范围**：不涉及。
     /// </summary>
 
@@ -176,6 +185,8 @@ protected:
     bool instanceIdIsSet_;
     std::string instanceType_;
     bool instanceTypeIsSet_;
+    std::string privateIp_;
+    bool privateIpIsSet_;
     std::string underLyingInstanceId_;
     bool underLyingInstanceIdIsSet_;
     bool flavorSupportRedeploy_;

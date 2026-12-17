@@ -31,6 +31,9 @@ PoolResource::PoolResource()
     dataVolumesIsSet_ = false;
     volumeGroupConfigsIsSet_ = false;
     osIsSet_ = false;
+    autoRecoveryIsSet_ = false;
+    variant_ = "";
+    variantIsSet_ = false;
 }
 
 PoolResource::~PoolResource() = default;
@@ -87,6 +90,12 @@ web::json::value PoolResource::toJson() const
     }
     if(osIsSet_) {
         val[utility::conversions::to_string_t("os")] = ModelBase::toJson(os_);
+    }
+    if(autoRecoveryIsSet_) {
+        val[utility::conversions::to_string_t("autoRecovery")] = ModelBase::toJson(autoRecovery_);
+    }
+    if(variantIsSet_) {
+        val[utility::conversions::to_string_t("variant")] = ModelBase::toJson(variant_);
     }
 
     return val;
@@ -228,6 +237,24 @@ bool PoolResource::fromJson(const web::json::value& val)
             Os refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setOs(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("autoRecovery"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("autoRecovery"));
+        if(!fieldValue.is_null())
+        {
+            IdleAutoRecovery refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setAutoRecovery(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("variant"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("variant"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setVariant(refVal);
         }
     }
     return ok;
@@ -547,6 +574,48 @@ bool PoolResource::osIsSet() const
 void PoolResource::unsetos()
 {
     osIsSet_ = false;
+}
+
+IdleAutoRecovery PoolResource::getAutoRecovery() const
+{
+    return autoRecovery_;
+}
+
+void PoolResource::setAutoRecovery(const IdleAutoRecovery& value)
+{
+    autoRecovery_ = value;
+    autoRecoveryIsSet_ = true;
+}
+
+bool PoolResource::autoRecoveryIsSet() const
+{
+    return autoRecoveryIsSet_;
+}
+
+void PoolResource::unsetautoRecovery()
+{
+    autoRecoveryIsSet_ = false;
+}
+
+std::string PoolResource::getVariant() const
+{
+    return variant_;
+}
+
+void PoolResource::setVariant(const std::string& value)
+{
+    variant_ = value;
+    variantIsSet_ = true;
+}
+
+bool PoolResource::variantIsSet() const
+{
+    return variantIsSet_;
+}
+
+void PoolResource::unsetvariant()
+{
+    variantIsSet_ = false;
 }
 
 }

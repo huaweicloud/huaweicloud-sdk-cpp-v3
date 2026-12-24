@@ -12,6 +12,7 @@
 #include <huaweicloud/modelarts/v1/model/Os.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/PoolResourceFlavor_extendParams.h>
+#include <huaweicloud/modelarts/v1/model/NodeDriver.h>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -85,6 +86,15 @@ public:
     void unsetos();
     void setOs(const Os& value);
 
+    /// <summary>
+    /// 
+    /// </summary>
+
+    NodeDriver getDriver() const;
+    bool driverIsSet() const;
+    void unsetdriver();
+    void setDriver(const NodeDriver& value);
+
 
 protected:
     std::string flavor_;
@@ -97,6 +107,8 @@ protected:
     bool extendParamsIsSet_;
     Os os_;
     bool osIsSet_;
+    NodeDriver driver_;
+    bool driverIsSet_;
 
 };
 

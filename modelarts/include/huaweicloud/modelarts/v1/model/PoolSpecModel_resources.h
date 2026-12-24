@@ -108,6 +108,15 @@ public:
     void setDataVolumes(const PoolSpecModel_dataVolumes& value);
 
     /// <summary>
+    /// **参数解释**：资源规格对应芯片的版本（如 a5-e），取自 ResourceFlavor 的 XPU.Variant。 **约束限制**：仅用于接口返回展示，不落 CR；创建/更新请求中传入该字段会被忽略。纯 CPU 规格或规格查询失败时不返回。 **取值范围**：不涉及。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getVariant() const;
+    bool variantIsSet() const;
+    void unsetvariant();
+    void setVariant(const std::string& value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -132,6 +141,8 @@ protected:
     bool osIsSet_;
     PoolSpecModel_dataVolumes dataVolumes_;
     bool dataVolumesIsSet_;
+    std::string variant_;
+    bool variantIsSet_;
     PoolSpecModel_volumeGroupConfigs volumeGroupConfigs_;
     bool volumeGroupConfigsIsSet_;
 

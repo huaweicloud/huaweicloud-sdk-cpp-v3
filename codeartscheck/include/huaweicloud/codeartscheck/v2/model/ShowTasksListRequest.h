@@ -39,6 +39,15 @@ public:
     /// ShowTasksListRequest members
 
     /// <summary>
+    /// **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+    /// </summary>
+
+    std::string getXLanguage() const;
+    bool xLanguageIsSet() const;
+    void unsetxLanguage();
+    void setXLanguage(const std::string& value);
+
+    /// <summary>
     /// **参数解释：** 分页页码。 **约束限制：** 分页页码≥1。 **取值范围:** 1-2147483647 **默认取值：**  不涉及。
     /// </summary>
 
@@ -184,6 +193,8 @@ public:
 
 
 protected:
+    std::string xLanguage_;
+    bool xLanguageIsSet_;
     int32_t page_;
     bool pageIsSet_;
     int32_t pageSize_;

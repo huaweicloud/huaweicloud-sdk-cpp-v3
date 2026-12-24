@@ -175,6 +175,16 @@ HttpRequestDef EcsMeta::genRequestDefForBatchUpdateServersName() {
     return reqDefBuilder;
 }
 
+HttpRequestDef EcsMeta::genRequestDefForCancelScheduledEvent() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withResponseField(FieldDef().
+        withName("xRequestId").
+        withJsonTag("X-Request-Id").
+        withKindName("std::string").
+        withLocationType(Header_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef EcsMeta::genRequestDefForChangeServerChargeMode() {
     HttpRequestDef reqDefBuilder;
     FieldDef bodyParam;
@@ -234,6 +244,20 @@ HttpRequestDef EcsMeta::genRequestDefForCreateLaunchTemplate() {
     return reqDefBuilder;
 }
 
+HttpRequestDef EcsMeta::genRequestDefForCreateLaunchTemplateVersion() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    reqDefBuilder.withResponseField(FieldDef().
+        withName("xRequestId").
+        withJsonTag("X-Request-Id").
+        withKindName("std::string").
+        withLocationType(Header_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef EcsMeta::genRequestDefForCreatePostPaidServers() {
     HttpRequestDef reqDefBuilder;
     FieldDef headerParamXClientToken;
@@ -245,6 +269,20 @@ HttpRequestDef EcsMeta::genRequestDefForCreatePostPaidServers() {
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
         withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef EcsMeta::genRequestDefForCreateScheduledEvent() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    reqDefBuilder.withResponseField(FieldDef().
+        withName("xRequestId").
+        withJsonTag("X-Request-Id").
+        withKindName("std::string").
+        withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -268,6 +306,16 @@ HttpRequestDef EcsMeta::genRequestDefForCreateServers() {
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
         withLocationType(Body_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef EcsMeta::genRequestDefForDeleteLaunchTemplateVersions() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withResponseField(FieldDef().
+        withName("xRequestId").
+        withJsonTag("X-Request-Id").
+        withKindName("std::string").
+        withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -1064,6 +1112,20 @@ HttpRequestDef EcsMeta::genRequestDefForShowServerRemoteConsole() {
 
 HttpRequestDef EcsMeta::genRequestDefForShowServerTags() {
     HttpRequestDef reqDefBuilder;
+    return reqDefBuilder;
+}
+
+HttpRequestDef EcsMeta::genRequestDefForUpdateLaunchTemplateDefaultVersion() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    reqDefBuilder.withResponseField(FieldDef().
+        withName("xRequestId").
+        withJsonTag("X-Request-Id").
+        withKindName("std::string").
+        withLocationType(Header_));
     return reqDefBuilder;
 }
 

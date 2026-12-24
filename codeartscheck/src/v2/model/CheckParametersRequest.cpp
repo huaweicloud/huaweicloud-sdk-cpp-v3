@@ -12,6 +12,8 @@ namespace Model {
 
 CheckParametersRequest::CheckParametersRequest()
 {
+    xLanguage_ = "";
+    xLanguageIsSet_ = false;
     projectId_ = "";
     projectIdIsSet_ = false;
     taskId_ = "";
@@ -32,6 +34,9 @@ web::json::value CheckParametersRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
+    if(xLanguageIsSet_) {
+        val[utility::conversions::to_string_t("X-Language")] = ModelBase::toJson(xLanguage_);
+    }
     if(projectIdIsSet_) {
         val[utility::conversions::to_string_t("project_id")] = ModelBase::toJson(projectId_);
     }
@@ -51,6 +56,15 @@ bool CheckParametersRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
+    if(val.has_field(utility::conversions::to_string_t("X-Language"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("X-Language"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setXLanguage(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("project_id"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("project_id"));
         if(!fieldValue.is_null())
@@ -90,6 +104,27 @@ bool CheckParametersRequest::fromJson(const web::json::value& val)
     return ok;
 }
 
+
+std::string CheckParametersRequest::getXLanguage() const
+{
+    return xLanguage_;
+}
+
+void CheckParametersRequest::setXLanguage(const std::string& value)
+{
+    xLanguage_ = value;
+    xLanguageIsSet_ = true;
+}
+
+bool CheckParametersRequest::xLanguageIsSet() const
+{
+    return xLanguageIsSet_;
+}
+
+void CheckParametersRequest::unsetxLanguage()
+{
+    xLanguageIsSet_ = false;
+}
 
 std::string CheckParametersRequest::getProjectId() const
 {

@@ -371,7 +371,9 @@ public:
     static HttpRequestDef genRequestDefForSyncReplicationMetadata();
     static HttpRequestDef genRequestDefForUpdateStatistics();
     static HttpRequestDef genRequestDefForValidateInstanceConnection();
+    static HttpRequestDef genRequestDefForCloseAutoSqlLimiting();
     static HttpRequestDef genRequestDefForListSqlStatistics();
+    static HttpRequestDef genRequestDefForOpenAutoSqlLimiting();
     static HttpRequestDef genRequestDefForResetViewSqlStatistics();
     static HttpRequestDef genRequestDefForCreateSupabaseApplication();
     static HttpRequestDef genRequestDefForDeleteSupabaseApplication();

@@ -49,7 +49,7 @@ public:
     void setPrimaryNic(const NicSpec& value);
 
     /// <summary>
-    /// 扩展网卡 &gt;创建节点池添加节点时不支持该参数。
+    /// 扩展网卡 &gt;创建节点池添加节点时不支持该参数。 &gt;若已配置spec.provisionOptions参数，则该参数不允许配置。
     /// </summary>
 
     std::vector<NicSpec>& getExtNics();

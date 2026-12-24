@@ -16,10 +16,10 @@ ShowReleaseRequest::ShowReleaseRequest()
     nameIsSet_ = false;
     namespace_ = "";
     namespaceIsSet_ = false;
-    showResources_ = "";
-    showResourcesIsSet_ = false;
     clusterId_ = "";
     clusterIdIsSet_ = false;
+    showResources_ = "";
+    showResourcesIsSet_ = false;
 }
 
 ShowReleaseRequest::~ShowReleaseRequest() = default;
@@ -38,11 +38,11 @@ web::json::value ShowReleaseRequest::toJson() const
     if(namespaceIsSet_) {
         val[utility::conversions::to_string_t("namespace")] = ModelBase::toJson(namespace_);
     }
-    if(showResourcesIsSet_) {
-        val[utility::conversions::to_string_t("show_resources")] = ModelBase::toJson(showResources_);
-    }
     if(clusterIdIsSet_) {
         val[utility::conversions::to_string_t("cluster_id")] = ModelBase::toJson(clusterId_);
+    }
+    if(showResourcesIsSet_) {
+        val[utility::conversions::to_string_t("show_resources")] = ModelBase::toJson(showResources_);
     }
 
     return val;
@@ -69,15 +69,6 @@ bool ShowReleaseRequest::fromJson(const web::json::value& val)
             setNamespace(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("show_resources"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("show_resources"));
-        if(!fieldValue.is_null())
-        {
-            std::string refVal;
-            ok &= ModelBase::fromJson(fieldValue, refVal);
-            setShowResources(refVal);
-        }
-    }
     if(val.has_field(utility::conversions::to_string_t("cluster_id"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("cluster_id"));
         if(!fieldValue.is_null())
@@ -85,6 +76,15 @@ bool ShowReleaseRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setClusterId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("show_resources"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("show_resources"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setShowResources(refVal);
         }
     }
     return ok;
@@ -133,27 +133,6 @@ void ShowReleaseRequest::unsetnamespace()
     namespaceIsSet_ = false;
 }
 
-std::string ShowReleaseRequest::getShowResources() const
-{
-    return showResources_;
-}
-
-void ShowReleaseRequest::setShowResources(const std::string& value)
-{
-    showResources_ = value;
-    showResourcesIsSet_ = true;
-}
-
-bool ShowReleaseRequest::showResourcesIsSet() const
-{
-    return showResourcesIsSet_;
-}
-
-void ShowReleaseRequest::unsetshowResources()
-{
-    showResourcesIsSet_ = false;
-}
-
 std::string ShowReleaseRequest::getClusterId() const
 {
     return clusterId_;
@@ -173,6 +152,27 @@ bool ShowReleaseRequest::clusterIdIsSet() const
 void ShowReleaseRequest::unsetclusterId()
 {
     clusterIdIsSet_ = false;
+}
+
+std::string ShowReleaseRequest::getShowResources() const
+{
+    return showResources_;
+}
+
+void ShowReleaseRequest::setShowResources(const std::string& value)
+{
+    showResources_ = value;
+    showResourcesIsSet_ = true;
+}
+
+bool ShowReleaseRequest::showResourcesIsSet() const
+{
+    return showResourcesIsSet_;
+}
+
+void ShowReleaseRequest::unsetshowResources()
+{
+    showResourcesIsSet_ = false;
 }
 
 }

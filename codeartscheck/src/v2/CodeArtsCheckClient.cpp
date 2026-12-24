@@ -55,6 +55,9 @@ std::shared_ptr<CheckParametersResponse> CodeArtsCheckClient::checkParameters(Ch
     if (request.languageIsSet()) {
         localVarQueryParams["language"] = parameterToString(request.getLanguage());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -98,6 +101,9 @@ std::shared_ptr<CheckRecordResponse> CodeArtsCheckClient::checkRecord(CheckRecor
     if (request.endTimeIsSet()) {
         localVarQueryParams["end_time"] = parameterToString(request.getEndTime());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -139,6 +145,9 @@ std::shared_ptr<CheckRulesetParametersResponse> CodeArtsCheckClient::checkRulese
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -168,6 +177,9 @@ std::shared_ptr<CreateRulesetResponse> CodeArtsCheckClient::createRuleset(Create
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -210,6 +222,9 @@ std::shared_ptr<CreateTaskResponse> CodeArtsCheckClient::createTask(CreateTaskRe
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -253,6 +268,9 @@ std::shared_ptr<DeleteRulesetResponse> CodeArtsCheckClient::deleteRuleset(Delete
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -283,6 +301,9 @@ std::shared_ptr<DeleteTaskResponse> CodeArtsCheckClient::deleteTask(DeleteTaskRe
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -330,6 +351,9 @@ std::shared_ptr<ListCriterionSetsByLanguageResponse> CodeArtsCheckClient::listCr
     if (request.isReliableIsSet()) {
         localVarQueryParams["is_reliable"] = parameterToString(request.getIsReliable());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -371,6 +395,9 @@ std::shared_ptr<ListRulesResponse> CodeArtsCheckClient::listRules(ListRulesReque
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -410,6 +437,9 @@ std::shared_ptr<ListRulesetsResponse> CodeArtsCheckClient::listRulesets(ListRule
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -441,6 +471,9 @@ std::shared_ptr<ListTaskParameterResponse> CodeArtsCheckClient::listTaskParamete
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -484,6 +517,9 @@ std::shared_ptr<ListTaskRulesetResponse> CodeArtsCheckClient::listTaskRuleset(Li
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -530,6 +566,9 @@ std::shared_ptr<ListTemplateRulesResponse> CodeArtsCheckClient::listTemplateRule
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -560,6 +599,9 @@ std::shared_ptr<RunTaskResponse> CodeArtsCheckClient::runTask(RunTaskRequest &re
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -604,6 +646,9 @@ std::shared_ptr<SetDefaulTemplateResponse> CodeArtsCheckClient::setDefaulTemplat
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -634,6 +679,9 @@ std::shared_ptr<ShowProgressDetailResponse> CodeArtsCheckClient::showProgressDet
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -665,6 +713,9 @@ std::shared_ptr<ShowTaskCmetricsResponse> CodeArtsCheckClient::showTaskCmetrics(
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -707,6 +758,9 @@ std::shared_ptr<ShowTaskDefectsResponse> CodeArtsCheckClient::showTaskDefects(Sh
     if (request.severityIsSet()) {
         localVarQueryParams["severity"] = parameterToString(request.getSeverity());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -737,6 +791,9 @@ std::shared_ptr<ShowTaskDefectsStatisticResponse> CodeArtsCheckClient::showTaskD
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -767,6 +824,9 @@ std::shared_ptr<ShowTaskDetailResponse> CodeArtsCheckClient::showTaskDetail(Show
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -802,6 +862,9 @@ std::shared_ptr<ShowTaskInfoByIdResponse> CodeArtsCheckClient::showTaskInfoById(
     }
     if (request.jobIdIsSet()) {
         localVarQueryParams["job_id"] = parameterToString(request.getJobId());
+    }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
     }
     if (request.operatorIsSet()) {
         localVarHeaderParams["operator"] = parameterToString(request.getOperator());
@@ -841,6 +904,9 @@ std::shared_ptr<ShowTaskListByProjectIdResponse> CodeArtsCheckClient::showTaskLi
     }
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
+    }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
     }
 
     std::string localVarHttpBody;
@@ -882,6 +948,9 @@ std::shared_ptr<ShowTaskPathTreeResponse> CodeArtsCheckClient::showTaskPathTree(
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -919,6 +988,9 @@ std::shared_ptr<ShowTaskSettingsResponse> CodeArtsCheckClient::showTaskSettings(
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -952,6 +1024,9 @@ std::shared_ptr<ShowTasklogResponse> CodeArtsCheckClient::showTasklog(ShowTasklo
 
     if (request.executeIdIsSet()) {
         localVarQueryParams["execute_id"] = parameterToString(request.getExecuteId());
+    }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
     }
 
     std::string localVarHttpBody;
@@ -1027,6 +1102,9 @@ std::shared_ptr<ShowTasksListResponse> CodeArtsCheckClient::showTasksList(ShowTa
     if (request.repoUrlFullMatchIsSet()) {
         localVarQueryParams["repo_url_full_match"] = parameterToString(request.getRepoUrlFullMatch());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
     if (request.operatorIsSet()) {
         localVarHeaderParams["operator"] = parameterToString(request.getOperator());
     }
@@ -1067,6 +1145,9 @@ std::shared_ptr<ShowTasksRulesetsResponse> CodeArtsCheckClient::showTasksRuleset
     if (request.limitIsSet()) {
         localVarQueryParams["limit"] = parameterToString(request.getLimit());
     }
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -1097,6 +1178,9 @@ std::shared_ptr<StopTaskByIdResponse> CodeArtsCheckClient::stopTaskById(StopTask
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
 
@@ -1126,6 +1210,9 @@ std::shared_ptr<UpdateCodeGateResponse> CodeArtsCheckClient::updateCodeGate(Upda
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
     if (request.operatorIsSet()) {
         localVarHeaderParams["operator"] = parameterToString(request.getOperator());
     }
@@ -1171,6 +1258,9 @@ std::shared_ptr<UpdateDefectStatusResponse> CodeArtsCheckClient::updateDefectSta
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -1214,6 +1304,9 @@ std::shared_ptr<UpdateIgnorePathResponse> CodeArtsCheckClient::updateIgnorePath(
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -1256,6 +1349,9 @@ std::shared_ptr<UpdateTaskRulesetResponse> CodeArtsCheckClient::updateTaskRulese
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -1299,6 +1395,9 @@ std::shared_ptr<UpdateTaskSettingsResponse> CodeArtsCheckClient::updateTaskSetti
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
+    if (request.xLanguageIsSet()) {
+        localVarHeaderParams["X-Language"] = parameterToString(request.getXLanguage());
+    }
 
     std::string localVarHttpBody;
     if (isJson) {

@@ -62,6 +62,7 @@ ClusterSpec::ClusterSpec()
     clusterOpsIsSet_ = false;
     enableAutopilot_ = false;
     enableAutopilotIsSet_ = false;
+    oidcProviderIsSet_ = false;
     enableAutoResizing_ = false;
     enableAutoResizingIsSet_ = false;
     encryptionConfigIsSet_ = false;
@@ -171,6 +172,9 @@ web::json::value ClusterSpec::toJson() const
     }
     if(enableAutopilotIsSet_) {
         val[utility::conversions::to_string_t("enableAutopilot")] = ModelBase::toJson(enableAutopilot_);
+    }
+    if(oidcProviderIsSet_) {
+        val[utility::conversions::to_string_t("oidcProvider")] = ModelBase::toJson(oidcProvider_);
     }
     if(enableAutoResizingIsSet_) {
         val[utility::conversions::to_string_t("enableAutoResizing")] = ModelBase::toJson(enableAutoResizing_);
@@ -468,6 +472,15 @@ bool ClusterSpec::fromJson(const web::json::value& val)
             bool refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEnableAutopilot(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("oidcProvider"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("oidcProvider"));
+        if(!fieldValue.is_null())
+        {
+            ClusterSpec_oidcProvider refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOidcProvider(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("enableAutoResizing"))) {
@@ -1159,6 +1172,27 @@ bool ClusterSpec::enableAutopilotIsSet() const
 void ClusterSpec::unsetenableAutopilot()
 {
     enableAutopilotIsSet_ = false;
+}
+
+ClusterSpec_oidcProvider ClusterSpec::getOidcProvider() const
+{
+    return oidcProvider_;
+}
+
+void ClusterSpec::setOidcProvider(const ClusterSpec_oidcProvider& value)
+{
+    oidcProvider_ = value;
+    oidcProviderIsSet_ = true;
+}
+
+bool ClusterSpec::oidcProviderIsSet() const
+{
+    return oidcProviderIsSet_;
+}
+
+void ClusterSpec::unsetoidcProvider()
+{
+    oidcProviderIsSet_ = false;
 }
 
 bool ClusterSpec::isEnableAutoResizing() const

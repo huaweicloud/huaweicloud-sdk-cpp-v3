@@ -50,6 +50,15 @@ public:
     void setUserTags(const std::vector<UserTag>& value);
 
     /// <summary>
+    /// **参数解释**： 是否开启云监控（CES）。开启后，节点安装完成时将自动安装 CES Agent，用户可在 CES 控制台查看主机监控指标和告警。  **约束限制**： - 该配置仅在镜像已内置 UniAgent 时生效。部分公共镜像已内置，[例如 Huawei Cloud EulerOS 2.0、Ubuntu 22.04 等，](tag:hws,hws_hk)私有镜像需用户自行内置。 - 对于自定义节点池，重置或纳管节点时该参数不生效，节点将自动继承节点池配置中的对应设置。  **取值范围**： - true：开启 CES 监控 - false：关闭 CES 监控  **默认取值**： false
+    /// </summary>
+
+    bool isEnabledCESMonitoring() const;
+    bool enabledCESMonitoringIsSet() const;
+    void unsetenabledCESMonitoring();
+    void setEnabledCESMonitoring(bool value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -62,6 +71,8 @@ public:
 protected:
     std::vector<UserTag> userTags_;
     bool userTagsIsSet_;
+    bool enabledCESMonitoring_;
+    bool enabledCESMonitoringIsSet_;
     ReinstallVolumeSpec rootVolume_;
     bool rootVolumeIsSet_;
 

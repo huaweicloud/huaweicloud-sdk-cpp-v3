@@ -60,9 +60,29 @@ public:
             { 
                 "https://codearts-check.sa-brazil-1.myhuaweicloud.com"
             });
+        regions["la-south-2"] = Region("la-south-2",
+            { 
+                "https://codearts-check.la-south-2.myhuaweicloud.com"
+            });
         regions["ap-southeast-3"] = Region("ap-southeast-3",
             { 
                 "https://codearts-check.ap-southeast-3.myhuaweicloud.com"
+            });
+        regions["tr-west-1"] = Region("tr-west-1",
+            { 
+                "https://codearts-check.tr-west-1.myhuaweicloud.com"
+            });
+        regions["me-east-1"] = Region("me-east-1",
+            { 
+                "https://check.me-east-1.myhuaweicloud.com"
+            });
+        regions["af-south-1"] = Region("af-south-1",
+            { 
+                "https://check.af-south-1.myhuaweicloud.com"
+            });
+        regions["af-north-1"] = Region("af-north-1",
+            { 
+                "https://check.af-north-1.myhuaweicloud.com"
             });
         return regions;
     }

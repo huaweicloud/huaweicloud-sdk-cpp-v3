@@ -73,6 +73,15 @@ public:
     void unsetstepPercent();
     void setStepPercent(int32_t value);
 
+    /// <summary>
+    /// 备机磁盘使用率达到trigger_threshold字段配置的阈值时，是否触发实例扩容，仅RDS for MySQL的主备实例支持。
+    /// </summary>
+
+    bool isConsiderStandbyDisk() const;
+    bool considerStandbyDiskIsSet() const;
+    void unsetconsiderStandbyDisk();
+    void setConsiderStandbyDisk(bool value);
+
 
 protected:
     bool switchOption_;
@@ -83,6 +92,8 @@ protected:
     bool triggerThresholdIsSet_;
     int32_t stepPercent_;
     bool stepPercentIsSet_;
+    bool considerStandbyDisk_;
+    bool considerStandbyDiskIsSet_;
 
 };
 

@@ -214,7 +214,7 @@ bool ShowDevServerResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("endpoints"));
         if(!fieldValue.is_null())
         {
-            std::vector<EndpointsRes> refVal;
+            std::vector<ServerEndpoint> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEndpoints(refVal);
         }
@@ -499,12 +499,12 @@ void ShowDevServerResponse::unsetvpcId()
     vpcIdIsSet_ = false;
 }
 
-std::vector<EndpointsRes>& ShowDevServerResponse::getEndpoints()
+std::vector<ServerEndpoint>& ShowDevServerResponse::getEndpoints()
 {
     return endpoints_;
 }
 
-void ShowDevServerResponse::setEndpoints(const std::vector<EndpointsRes>& value)
+void ShowDevServerResponse::setEndpoints(const std::vector<ServerEndpoint>& value)
 {
     endpoints_ = value;
     endpointsIsSet_ = true;

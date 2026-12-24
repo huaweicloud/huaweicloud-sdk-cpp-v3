@@ -1026,7 +1026,7 @@ bool IssueVO::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("child_issues"));
         if(!fieldValue.is_null())
         {
-            std::map<std::string, IssueVO> refVal;
+            std::vector<IssueVO> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setChildIssues(refVal);
         }
@@ -2634,12 +2634,12 @@ void IssueVO::unsetproject()
     projectIsSet_ = false;
 }
 
-std::map<std::string, IssueVO>& IssueVO::getChildIssues()
+std::vector<IssueVO>& IssueVO::getChildIssues()
 {
     return *childIssues_;
 }
 
-void IssueVO::setChildIssues(const std::map<std::string, IssueVO>& value)
+void IssueVO::setChildIssues(const std::vector<IssueVO>& value)
 {
     *childIssues_ = value;
     childIssuesIsSet_ = true;

@@ -11,6 +11,7 @@
 
 #include <huaweicloud/cce/v3/model/ClusterOps.h>
 #include <huaweicloud/cce/v3/model/SecretConfig.h>
+#include <huaweicloud/cce/v3/model/ClusterSpec_oidcProvider.h>
 #include <huaweicloud/cce/v3/model/HostNetwork.h>
 #include <huaweicloud/cce/v3/model/Authentication.h>
 #include <huaweicloud/cce/v3/model/CertificateAuthority.h>
@@ -333,6 +334,15 @@ public:
     void setEnableAutopilot(bool value);
 
     /// <summary>
+    /// 
+    /// </summary>
+
+    ClusterSpec_oidcProvider getOidcProvider() const;
+    bool oidcProviderIsSet() const;
+    void unsetoidcProvider();
+    void setOidcProvider(const ClusterSpec_oidcProvider& value);
+
+    /// <summary>
     /// **参数解释：** 是否启用CCE Standard/Turbo集群自动升配功能。 **约束限制：** 当前集群自动升配功能受限开放。 集群支持范围： - 版本范围：v1.27及以上 - 规格范围：cce.s2.*规格的集群支持启用自动升配  **取值范围：** - true: 启用自动升配能力 - false: 禁用自动升配能力  **默认取值：** 默认false 
     /// </summary>
 
@@ -432,6 +442,8 @@ protected:
     bool clusterOpsIsSet_;
     bool enableAutopilot_;
     bool enableAutopilotIsSet_;
+    ClusterSpec_oidcProvider oidcProvider_;
+    bool oidcProviderIsSet_;
     bool enableAutoResizing_;
     bool enableAutoResizingIsSet_;
     EncryptionConfig encryptionConfig_;

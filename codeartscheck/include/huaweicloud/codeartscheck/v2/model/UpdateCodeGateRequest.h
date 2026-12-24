@@ -40,6 +40,15 @@ public:
     /// UpdateCodeGateRequest members
 
     /// <summary>
+    /// **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+    /// </summary>
+
+    std::string getXLanguage() const;
+    bool xLanguageIsSet() const;
+    void unsetxLanguage();
+    void setXLanguage(const std::string& value);
+
+    /// <summary>
     /// **参数解释：** 操作者。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
     /// </summary>
 
@@ -59,6 +68,8 @@ public:
 
 
 protected:
+    std::string xLanguage_;
+    bool xLanguageIsSet_;
     std::string operator_;
     bool operatorIsSet_;
     UpdateCodeGateRequestBody body_;

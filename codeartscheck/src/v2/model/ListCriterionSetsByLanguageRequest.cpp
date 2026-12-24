@@ -12,6 +12,8 @@ namespace Model {
 
 ListCriterionSetsByLanguageRequest::ListCriterionSetsByLanguageRequest()
 {
+    xLanguage_ = "";
+    xLanguageIsSet_ = false;
     language_ = "";
     languageIsSet_ = false;
     search_ = "";
@@ -36,6 +38,9 @@ web::json::value ListCriterionSetsByLanguageRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
+    if(xLanguageIsSet_) {
+        val[utility::conversions::to_string_t("X-Language")] = ModelBase::toJson(xLanguage_);
+    }
     if(languageIsSet_) {
         val[utility::conversions::to_string_t("language")] = ModelBase::toJson(language_);
     }
@@ -61,6 +66,15 @@ bool ListCriterionSetsByLanguageRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
+    if(val.has_field(utility::conversions::to_string_t("X-Language"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("X-Language"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setXLanguage(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("language"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("language"));
         if(!fieldValue.is_null())
@@ -118,6 +132,27 @@ bool ListCriterionSetsByLanguageRequest::fromJson(const web::json::value& val)
     return ok;
 }
 
+
+std::string ListCriterionSetsByLanguageRequest::getXLanguage() const
+{
+    return xLanguage_;
+}
+
+void ListCriterionSetsByLanguageRequest::setXLanguage(const std::string& value)
+{
+    xLanguage_ = value;
+    xLanguageIsSet_ = true;
+}
+
+bool ListCriterionSetsByLanguageRequest::xLanguageIsSet() const
+{
+    return xLanguageIsSet_;
+}
+
+void ListCriterionSetsByLanguageRequest::unsetxLanguage()
+{
+    xLanguageIsSet_ = false;
+}
 
 std::string ListCriterionSetsByLanguageRequest::getLanguage() const
 {

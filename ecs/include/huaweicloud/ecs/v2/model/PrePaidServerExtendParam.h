@@ -173,6 +173,15 @@ public:
     void unsetspotDurationCount();
     void setSpotDurationCount(int32_t value);
 
+    /// <summary>
+    /// 费用分期模式。
+    /// </summary>
+
+    std::string getFeeInstallMode() const;
+    bool feeInstallModeIsSet() const;
+    void unsetfeeInstallMode();
+    void setFeeInstallMode(const std::string& value);
+
 
 protected:
     std::string chargingMode_;
@@ -205,6 +214,8 @@ protected:
     bool cbCsbsBackupIsSet_;
     int32_t spotDurationCount_;
     bool spotDurationCountIsSet_;
+    std::string feeInstallMode_;
+    bool feeInstallModeIsSet_;
 
 };
 

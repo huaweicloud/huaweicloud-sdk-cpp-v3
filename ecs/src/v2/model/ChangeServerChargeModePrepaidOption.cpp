@@ -24,6 +24,8 @@ ChangeServerChargeModePrepaidOption::ChangeServerChargeModePrepaidOption()
     autoPayIsSet_ = false;
     autoRenew_ = false;
     autoRenewIsSet_ = false;
+    feeInstallMode_ = "";
+    feeInstallModeIsSet_ = false;
 }
 
 ChangeServerChargeModePrepaidOption::~ChangeServerChargeModePrepaidOption() = default;
@@ -53,6 +55,9 @@ web::json::value ChangeServerChargeModePrepaidOption::toJson() const
     }
     if(autoRenewIsSet_) {
         val[utility::conversions::to_string_t("auto_renew")] = ModelBase::toJson(autoRenew_);
+    }
+    if(feeInstallModeIsSet_) {
+        val[utility::conversions::to_string_t("fee_install_mode")] = ModelBase::toJson(feeInstallMode_);
     }
 
     return val;
@@ -113,6 +118,15 @@ bool ChangeServerChargeModePrepaidOption::fromJson(const web::json::value& val)
             bool refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAutoRenew(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("fee_install_mode"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("fee_install_mode"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setFeeInstallMode(refVal);
         }
     }
     return ok;
@@ -243,6 +257,27 @@ bool ChangeServerChargeModePrepaidOption::autoRenewIsSet() const
 void ChangeServerChargeModePrepaidOption::unsetautoRenew()
 {
     autoRenewIsSet_ = false;
+}
+
+std::string ChangeServerChargeModePrepaidOption::getFeeInstallMode() const
+{
+    return feeInstallMode_;
+}
+
+void ChangeServerChargeModePrepaidOption::setFeeInstallMode(const std::string& value)
+{
+    feeInstallMode_ = value;
+    feeInstallModeIsSet_ = true;
+}
+
+bool ChangeServerChargeModePrepaidOption::feeInstallModeIsSet() const
+{
+    return feeInstallModeIsSet_;
+}
+
+void ChangeServerChargeModePrepaidOption::unsetfeeInstallMode()
+{
+    feeInstallModeIsSet_ = false;
 }
 
 }

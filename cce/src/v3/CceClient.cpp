@@ -1183,6 +1183,9 @@ std::shared_ptr<DeleteClusterResponse> CceClient::deleteCluster(DeleteClusterReq
     if (request.periodicNodePolicyIsSet()) {
         localVarQueryParams["periodic_node_policy"] = parameterToString(request.getPeriodicNodePolicy());
     }
+    if (request.deleteBackupsIsSet()) {
+        localVarQueryParams["delete_backups"] = parameterToString(request.getDeleteBackups());
+    }
 
     std::string localVarHttpBody;
 
@@ -1317,9 +1320,6 @@ std::shared_ptr<DeleteReleaseResponse> CceClient::deleteRelease(DeleteReleaseReq
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
-    if (request.showResourcesIsSet()) {
-        localVarQueryParams["show_resources"] = parameterToString(request.getShowResources());
-    }
 
     std::string localVarHttpBody;
 
@@ -4152,9 +4152,6 @@ std::shared_ptr<UpdateReleaseResponse> CceClient::updateRelease(UpdateReleaseReq
     std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
     localVarHeaderParams["Content-Type"] = contentType;
 
-    if (request.showResourcesIsSet()) {
-        localVarQueryParams["show_resources"] = parameterToString(request.getShowResources());
-    }
 
     std::string localVarHttpBody;
     if (isJson) {
@@ -4885,6 +4882,9 @@ std::shared_ptr<DeleteAutopilotClusterResponse> CceClient::deleteAutopilotCluste
     }
     if (request.ltsReclaimPolicyIsSet()) {
         localVarQueryParams["lts_reclaim_policy"] = parameterToString(request.getLtsReclaimPolicy());
+    }
+    if (request.deleteBackupsIsSet()) {
+        localVarQueryParams["delete_backups"] = parameterToString(request.getDeleteBackups());
     }
 
     std::string localVarHttpBody;

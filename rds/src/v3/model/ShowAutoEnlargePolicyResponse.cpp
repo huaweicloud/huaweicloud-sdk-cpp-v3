@@ -20,6 +20,8 @@ ShowAutoEnlargePolicyResponse::ShowAutoEnlargePolicyResponse()
     triggerThresholdIsSet_ = false;
     stepPercent_ = 0;
     stepPercentIsSet_ = false;
+    considerStandbyDisk_ = false;
+    considerStandbyDiskIsSet_ = false;
 }
 
 ShowAutoEnlargePolicyResponse::~ShowAutoEnlargePolicyResponse() = default;
@@ -43,6 +45,9 @@ web::json::value ShowAutoEnlargePolicyResponse::toJson() const
     }
     if(stepPercentIsSet_) {
         val[utility::conversions::to_string_t("step_percent")] = ModelBase::toJson(stepPercent_);
+    }
+    if(considerStandbyDiskIsSet_) {
+        val[utility::conversions::to_string_t("consider_standby_disk")] = ModelBase::toJson(considerStandbyDisk_);
     }
 
     return val;
@@ -85,6 +90,15 @@ bool ShowAutoEnlargePolicyResponse::fromJson(const web::json::value& val)
             int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setStepPercent(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("consider_standby_disk"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("consider_standby_disk"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setConsiderStandbyDisk(refVal);
         }
     }
     return ok;
@@ -173,6 +187,27 @@ bool ShowAutoEnlargePolicyResponse::stepPercentIsSet() const
 void ShowAutoEnlargePolicyResponse::unsetstepPercent()
 {
     stepPercentIsSet_ = false;
+}
+
+bool ShowAutoEnlargePolicyResponse::isConsiderStandbyDisk() const
+{
+    return considerStandbyDisk_;
+}
+
+void ShowAutoEnlargePolicyResponse::setConsiderStandbyDisk(bool value)
+{
+    considerStandbyDisk_ = value;
+    considerStandbyDiskIsSet_ = true;
+}
+
+bool ShowAutoEnlargePolicyResponse::considerStandbyDiskIsSet() const
+{
+    return considerStandbyDiskIsSet_;
+}
+
+void ShowAutoEnlargePolicyResponse::unsetconsiderStandbyDisk()
+{
+    considerStandbyDiskIsSet_ = false;
 }
 
 }

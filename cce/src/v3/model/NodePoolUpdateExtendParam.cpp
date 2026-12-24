@@ -24,6 +24,8 @@ NodePoolUpdateExtendParam::NodePoolUpdateExtendParam()
     securityReinforcementTypeIsSet_ = false;
     alphaCceNodeImageID_ = "";
     alphaCceNodeImageIDIsSet_ = false;
+    enabledCESMonitoring_ = false;
+    enabledCESMonitoringIsSet_ = false;
 }
 
 NodePoolUpdateExtendParam::~NodePoolUpdateExtendParam() = default;
@@ -53,6 +55,9 @@ web::json::value NodePoolUpdateExtendParam::toJson() const
     }
     if(alphaCceNodeImageIDIsSet_) {
         val[utility::conversions::to_string_t("alpha.cce/NodeImageID")] = ModelBase::toJson(alphaCceNodeImageID_);
+    }
+    if(enabledCESMonitoringIsSet_) {
+        val[utility::conversions::to_string_t("enabledCESMonitoring")] = ModelBase::toJson(enabledCESMonitoring_);
     }
 
     return val;
@@ -113,6 +118,15 @@ bool NodePoolUpdateExtendParam::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAlphaCceNodeImageID(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("enabledCESMonitoring"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("enabledCESMonitoring"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setEnabledCESMonitoring(refVal);
         }
     }
     return ok;
@@ -243,6 +257,27 @@ bool NodePoolUpdateExtendParam::alphaCceNodeImageIDIsSet() const
 void NodePoolUpdateExtendParam::unsetalphaCceNodeImageID()
 {
     alphaCceNodeImageIDIsSet_ = false;
+}
+
+bool NodePoolUpdateExtendParam::isEnabledCESMonitoring() const
+{
+    return enabledCESMonitoring_;
+}
+
+void NodePoolUpdateExtendParam::setEnabledCESMonitoring(bool value)
+{
+    enabledCESMonitoring_ = value;
+    enabledCESMonitoringIsSet_ = true;
+}
+
+bool NodePoolUpdateExtendParam::enabledCESMonitoringIsSet() const
+{
+    return enabledCESMonitoringIsSet_;
+}
+
+void NodePoolUpdateExtendParam::unsetenabledCESMonitoring()
+{
+    enabledCESMonitoringIsSet_ = false;
 }
 
 }

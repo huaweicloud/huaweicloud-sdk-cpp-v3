@@ -105,6 +105,24 @@ public:
     void setConfigurationSyncedNodeCount(int32_t value);
 
     /// <summary>
+    /// **参数解释**： 节点池中按需计费模式的节点数量。 **约束限制**： 删除中的节点不计入该统计。 **取值范围**： 不涉及 **默认取值**： 不涉及
+    /// </summary>
+
+    int32_t getPostPaidNodeCount() const;
+    bool postPaidNodeCountIsSet() const;
+    void unsetpostPaidNodeCount();
+    void setPostPaidNodeCount(int32_t value);
+
+    /// <summary>
+    /// **参数解释**： 节点池中包周期计费模式的节点数量。 **约束限制**： 删除中的节点不计入该统计。 **取值范围**： 不涉及 **默认取值**： 不涉及
+    /// </summary>
+
+    int32_t getPrePaidNodeCount() const;
+    bool prePaidNodeCountIsSet() const;
+    void unsetprePaidNodeCount();
+    void setPrePaidNodeCount(int32_t value);
+
+    /// <summary>
     /// 节点池状态。 - 空值：可用（节点池当前节点数已达到预期，且无伸缩中的节点） - Synchronizing：伸缩中（节点池当前节点数未达到预期，且无伸缩中的节点） - Synchronized：伸缩等待中（节点池当前节点数未达到预期，或者存在伸缩中的节点） - SoldOut：节点池当前不可扩容（兼容字段，标记节点池资源售罄、资源配额不足等不可扩容状态） &gt; 上述节点池状态已废弃，仅兼容保留，不建议使用，替代感知方式如下： &gt; - 节点池扩缩状态：可通过currentNode/creatingNode/deletingNode节点状态统计信息，精确感知当前节点池扩缩状态。 &gt; - 节点池可扩容状态：可通过conditions感知节点池详细状态，其中\&quot;Scalable\&quot;可替代SoldOut语义。 - Deleting：删除中 - Error：错误 
     /// </summary>
 
@@ -156,6 +174,10 @@ protected:
     bool repairFailedNodeIsSet_;
     int32_t configurationSyncedNodeCount_;
     bool configurationSyncedNodeCountIsSet_;
+    int32_t postPaidNodeCount_;
+    bool postPaidNodeCountIsSet_;
+    int32_t prePaidNodeCount_;
+    bool prePaidNodeCountIsSet_;
     std::string phase_;
     bool phaseIsSet_;
     std::string jobId_;

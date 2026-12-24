@@ -31,15 +31,19 @@ public:
     static HttpRequestDef genRequestDefForBatchStartServers();
     static HttpRequestDef genRequestDefForBatchStopServers();
     static HttpRequestDef genRequestDefForBatchUpdateServersName();
+    static HttpRequestDef genRequestDefForCancelScheduledEvent();
     static HttpRequestDef genRequestDefForChangeServerChargeMode();
     static HttpRequestDef genRequestDefForChangeServerNetworkInterface();
     static HttpRequestDef genRequestDefForChangeServerOsWithCloudInit();
     static HttpRequestDef genRequestDefForChangeServerOsWithoutCloudInit();
     static HttpRequestDef genRequestDefForChangeVpc();
     static HttpRequestDef genRequestDefForCreateLaunchTemplate();
+    static HttpRequestDef genRequestDefForCreateLaunchTemplateVersion();
     static HttpRequestDef genRequestDefForCreatePostPaidServers();
+    static HttpRequestDef genRequestDefForCreateScheduledEvent();
     static HttpRequestDef genRequestDefForCreateServerGroup();
     static HttpRequestDef genRequestDefForCreateServers();
+    static HttpRequestDef genRequestDefForDeleteLaunchTemplateVersions();
     static HttpRequestDef genRequestDefForDeleteLaunchTemplates();
     static HttpRequestDef genRequestDefForDeleteRecycleBinServer();
     static HttpRequestDef genRequestDefForDeleteServerGroup();
@@ -106,6 +110,7 @@ public:
     static HttpRequestDef genRequestDefForShowServerPassword();
     static HttpRequestDef genRequestDefForShowServerRemoteConsole();
     static HttpRequestDef genRequestDefForShowServerTags();
+    static HttpRequestDef genRequestDefForUpdateLaunchTemplateDefaultVersion();
     static HttpRequestDef genRequestDefForUpdateMetadataOptions();
     static HttpRequestDef genRequestDefForUpdateRecycleBin();
     static HttpRequestDef genRequestDefForUpdateRecycleBinPolicy();

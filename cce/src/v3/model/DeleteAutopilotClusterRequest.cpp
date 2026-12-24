@@ -28,6 +28,8 @@ DeleteAutopilotClusterRequest::DeleteAutopilotClusterRequest()
     deleteSfs30IsSet_ = false;
     ltsReclaimPolicy_ = "";
     ltsReclaimPolicyIsSet_ = false;
+    deleteBackups_ = "";
+    deleteBackupsIsSet_ = false;
 }
 
 DeleteAutopilotClusterRequest::~DeleteAutopilotClusterRequest() = default;
@@ -63,6 +65,9 @@ web::json::value DeleteAutopilotClusterRequest::toJson() const
     }
     if(ltsReclaimPolicyIsSet_) {
         val[utility::conversions::to_string_t("lts_reclaim_policy")] = ModelBase::toJson(ltsReclaimPolicy_);
+    }
+    if(deleteBackupsIsSet_) {
+        val[utility::conversions::to_string_t("delete_backups")] = ModelBase::toJson(deleteBackups_);
     }
 
     return val;
@@ -141,6 +146,15 @@ bool DeleteAutopilotClusterRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLtsReclaimPolicy(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("delete_backups"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("delete_backups"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDeleteBackups(refVal);
         }
     }
     return ok;
@@ -313,6 +327,27 @@ bool DeleteAutopilotClusterRequest::ltsReclaimPolicyIsSet() const
 void DeleteAutopilotClusterRequest::unsetltsReclaimPolicy()
 {
     ltsReclaimPolicyIsSet_ = false;
+}
+
+std::string DeleteAutopilotClusterRequest::getDeleteBackups() const
+{
+    return deleteBackups_;
+}
+
+void DeleteAutopilotClusterRequest::setDeleteBackups(const std::string& value)
+{
+    deleteBackups_ = value;
+    deleteBackupsIsSet_ = true;
+}
+
+bool DeleteAutopilotClusterRequest::deleteBackupsIsSet() const
+{
+    return deleteBackupsIsSet_;
+}
+
+void DeleteAutopilotClusterRequest::unsetdeleteBackups()
+{
+    deleteBackupsIsSet_ = false;
 }
 
 }

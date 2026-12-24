@@ -48,6 +48,8 @@ NodeExtendParam::NodeExtendParam()
     nicMultiqueueIsSet_ = false;
     nicThreshold_ = "";
     nicThresholdIsSet_ = false;
+    enabledCESMonitoring_ = false;
+    enabledCESMonitoringIsSet_ = false;
     chargingMode_ = 0;
     chargingModeIsSet_ = false;
     marketType_ = "";
@@ -143,6 +145,9 @@ web::json::value NodeExtendParam::toJson() const
     }
     if(nicThresholdIsSet_) {
         val[utility::conversions::to_string_t("nicThreshold")] = ModelBase::toJson(nicThreshold_);
+    }
+    if(enabledCESMonitoringIsSet_) {
+        val[utility::conversions::to_string_t("enabledCESMonitoring")] = ModelBase::toJson(enabledCESMonitoring_);
     }
     if(chargingModeIsSet_) {
         val[utility::conversions::to_string_t("chargingMode")] = ModelBase::toJson(chargingMode_);
@@ -356,6 +361,15 @@ bool NodeExtendParam::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setNicThreshold(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("enabledCESMonitoring"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("enabledCESMonitoring"));
+        if(!fieldValue.is_null())
+        {
+            bool refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setEnabledCESMonitoring(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("chargingMode"))) {
@@ -873,6 +887,27 @@ bool NodeExtendParam::nicThresholdIsSet() const
 void NodeExtendParam::unsetnicThreshold()
 {
     nicThresholdIsSet_ = false;
+}
+
+bool NodeExtendParam::isEnabledCESMonitoring() const
+{
+    return enabledCESMonitoring_;
+}
+
+void NodeExtendParam::setEnabledCESMonitoring(bool value)
+{
+    enabledCESMonitoring_ = value;
+    enabledCESMonitoringIsSet_ = true;
+}
+
+bool NodeExtendParam::enabledCESMonitoringIsSet() const
+{
+    return enabledCESMonitoringIsSet_;
+}
+
+void NodeExtendParam::unsetenabledCESMonitoring()
+{
+    enabledCESMonitoringIsSet_ = false;
 }
 
 int32_t NodeExtendParam::getChargingMode() const

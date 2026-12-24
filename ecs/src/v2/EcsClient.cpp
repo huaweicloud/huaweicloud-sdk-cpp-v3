@@ -783,6 +783,36 @@ std::shared_ptr<BatchUpdateServersNameResponse> EcsClient::batchUpdateServersNam
 
     return localVarResult;
 }
+std::shared_ptr<CancelScheduledEventResponse> EcsClient::cancelScheduledEvent(CancelScheduledEventRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/instance-scheduled-events/{id}/actions/cancel";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["id"] = parameterToString(request.getId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForCancelScheduledEvent());
+
+    std::shared_ptr<CancelScheduledEventResponse> localVarResult = std::make_shared<CancelScheduledEventResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
 std::shared_ptr<ChangeServerChargeModeResponse> EcsClient::changeServerChargeMode(ChangeServerChargeModeRequest &request)
 {
     std::string localVarPath = "/v1/{project_id}/cloudservers/actions/change-charge-mode";
@@ -1034,6 +1064,47 @@ std::shared_ptr<CreateLaunchTemplateResponse> EcsClient::createLaunchTemplate(Cr
 
     return localVarResult;
 }
+std::shared_ptr<CreateLaunchTemplateVersionResponse> EcsClient::createLaunchTemplateVersion(CreateLaunchTemplateVersionRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/launch-template-versions";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=UTF-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForCreateLaunchTemplateVersion());
+
+    std::shared_ptr<CreateLaunchTemplateVersionResponse> localVarResult = std::make_shared<CreateLaunchTemplateVersionResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
 std::shared_ptr<CreatePostPaidServersResponse> EcsClient::createPostPaidServers(CreatePostPaidServersRequest &request)
 {
     std::string localVarPath = "/v1/{project_id}/cloudservers";
@@ -1066,6 +1137,48 @@ std::shared_ptr<CreatePostPaidServersResponse> EcsClient::createPostPaidServers(
         localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForCreatePostPaidServers());
 
     std::shared_ptr<CreatePostPaidServersResponse> localVarResult = std::make_shared<CreatePostPaidServersResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
+std::shared_ptr<CreateScheduledEventResponse> EcsClient::createScheduledEvent(CreateScheduledEventRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/instances/{instance_id}/scheduled-events";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["instance_id"] = parameterToString(request.getInstanceId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=UTF-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForCreateScheduledEvent());
+
+    std::shared_ptr<CreateScheduledEventResponse> localVarResult = std::make_shared<CreateScheduledEventResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
@@ -1160,6 +1273,36 @@ std::shared_ptr<CreateServersResponse> EcsClient::createServers(CreateServersReq
         web::json::value localVarJson = web::json::value::parse(localVarResponse);
         localVarResult->fromJson(localVarJson);
     }
+
+    return localVarResult;
+}
+std::shared_ptr<DeleteLaunchTemplateVersionsResponse> EcsClient::deleteLaunchTemplateVersions(DeleteLaunchTemplateVersionsRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/launch-template-versions/{template_version_id}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["template_version_id"] = parameterToString(request.getTemplateVersionId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("DELETE", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForDeleteLaunchTemplateVersions());
+
+    std::shared_ptr<DeleteLaunchTemplateVersionsResponse> localVarResult = std::make_shared<DeleteLaunchTemplateVersionsResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
 
     return localVarResult;
 }
@@ -3695,6 +3838,48 @@ std::shared_ptr<ShowServerTagsResponse> EcsClient::showServerTags(ShowServerTags
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<UpdateLaunchTemplateDefaultVersionResponse> EcsClient::updateLaunchTemplateDefaultVersion(UpdateLaunchTemplateDefaultVersionRequest &request)
+{
+    std::string localVarPath = "/v3/{project_id}/launch-templates/{launch_template_id}";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+    localVarPathParams["launch_template_id"] = parameterToString(request.getLaunchTemplateId());
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json;charset=UTF-8", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("PUT", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, EcsMeta::genRequestDefForUpdateLaunchTemplateDefaultVersion());
+
+    std::shared_ptr<UpdateLaunchTemplateDefaultVersionResponse> localVarResult = std::make_shared<UpdateLaunchTemplateDefaultVersionResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
 
     return localVarResult;
 }

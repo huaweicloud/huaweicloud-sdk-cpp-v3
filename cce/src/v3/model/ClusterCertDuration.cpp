@@ -16,6 +16,8 @@ ClusterCertDuration::ClusterCertDuration()
     durationIsSet_ = false;
     expireAt_ = "";
     expireAtIsSet_ = false;
+    durationMinutes_ = 0;
+    durationMinutesIsSet_ = false;
 }
 
 ClusterCertDuration::~ClusterCertDuration() = default;
@@ -33,6 +35,9 @@ web::json::value ClusterCertDuration::toJson() const
     }
     if(expireAtIsSet_) {
         val[utility::conversions::to_string_t("expire_at")] = ModelBase::toJson(expireAt_);
+    }
+    if(durationMinutesIsSet_) {
+        val[utility::conversions::to_string_t("duration_minutes")] = ModelBase::toJson(durationMinutes_);
     }
 
     return val;
@@ -57,6 +62,15 @@ bool ClusterCertDuration::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setExpireAt(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("duration_minutes"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("duration_minutes"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDurationMinutes(refVal);
         }
     }
     return ok;
@@ -103,6 +117,27 @@ bool ClusterCertDuration::expireAtIsSet() const
 void ClusterCertDuration::unsetexpireAt()
 {
     expireAtIsSet_ = false;
+}
+
+int32_t ClusterCertDuration::getDurationMinutes() const
+{
+    return durationMinutes_;
+}
+
+void ClusterCertDuration::setDurationMinutes(int32_t value)
+{
+    durationMinutes_ = value;
+    durationMinutesIsSet_ = true;
+}
+
+bool ClusterCertDuration::durationMinutesIsSet() const
+{
+    return durationMinutesIsSet_;
+}
+
+void ClusterCertDuration::unsetdurationMinutes()
+{
+    durationMinutesIsSet_ = false;
 }
 
 }

@@ -58,6 +58,22 @@ public:
             { 
                 "https://codearts-deploy.tr-west-1.myhuaweicloud.com"
             });
+        regions["la-south-2"] = Region("la-south-2",
+            { 
+                "https://codearts-deploy.la-south-2.myhuaweicloud.com"
+            });
+        regions["af-north-1"] = Region("af-north-1",
+            { 
+                "https://codearts-deploy.af-north-1.myhuaweicloud.com"
+            });
+        regions["af-south-1"] = Region("af-south-1",
+            { 
+                "https://codearts-deploy.af-south-1.myhuaweicloud.com"
+            });
+        regions["me-east-1"] = Region("me-east-1",
+            { 
+                "https://codearts-deploy.me-east-1.myhuaweicloud.com"
+            });
         return regions;
     }
 private:

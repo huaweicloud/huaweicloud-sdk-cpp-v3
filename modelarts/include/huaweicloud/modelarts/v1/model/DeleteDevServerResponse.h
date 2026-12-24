@@ -9,13 +9,13 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
-#include <huaweicloud/modelarts/v1/model/EndpointsRes.h>
 #include <huaweicloud/modelarts/v1/model/CloudServer.h>
 #include <huaweicloud/modelarts/v1/model/ServerImageResponse.h>
 #include <string>
 #include <huaweicloud/modelarts/v1/model/ServerVolume.h>
 #include <vector>
 #include <huaweicloud/modelarts/v1/model/ServerHpsInfo.h>
+#include <huaweicloud/modelarts/v1/model/ServerEndpoint.h>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -147,10 +147,10 @@ public:
     /// **参数解释**：服务器私有IP信息。
     /// </summary>
 
-    std::vector<EndpointsRes>& getEndpoints();
+    std::vector<ServerEndpoint>& getEndpoints();
     bool endpointsIsSet() const;
     void unsetendpoints();
-    void setEndpoints(const std::vector<EndpointsRes>& value);
+    void setEndpoints(const std::vector<ServerEndpoint>& value);
 
     /// <summary>
     /// **参数解释**：挂载硬盘信息。
@@ -221,7 +221,7 @@ protected:
     bool statusIsSet_;
     std::string vpcId_;
     bool vpcIdIsSet_;
-    std::vector<EndpointsRes> endpoints_;
+    std::vector<ServerEndpoint> endpoints_;
     bool endpointsIsSet_;
     std::vector<ServerVolume> volumes_;
     bool volumesIsSet_;

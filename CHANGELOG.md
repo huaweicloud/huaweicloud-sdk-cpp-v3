@@ -1,3 +1,446 @@
+# 3.1.218 2026-12-24
+
+### HuaweiCloud SDK CCE
+
+- _API Version_
+  - V3
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **DeleteRelease**
+    - changes of request param
+      - `- show_resources`
+  - **UpdateRelease**
+    - changes of request param
+      - `- show_resources`
+  - **CreateKubernetesClusterCert**
+    - changes of request param
+      - `+ duration_minutes`
+  - **ShowCluster**
+    - changes of response param
+      - `+ spec.oidcProvider`
+  - **UpdateCluster**
+    - changes of response param
+      - `+ spec.oidcProvider`
+  - **DeleteCluster**
+    - changes of request param
+      - `+ delete_backups`
+    - changes of response param
+      - `+ spec.oidcProvider`
+  - **DeleteAutopilotCluster**
+    - changes of request param
+      - `+ delete_backups`
+  - **CreateCluster**
+    - changes of request param
+      - `+ spec.oidcProvider`
+    - changes of response param
+      - `+ spec.oidcProvider`
+  - **ListClusters**
+    - changes of response param
+      - `+ items.spec.oidcProvider`
+  - **ShowNode**
+    - changes of response param
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **UpdateNode**
+    - changes of response param
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **DeleteNode**
+    - changes of response param
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **CreateNode**
+    - changes of request param
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+    - changes of response param
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **ListNodes**
+    - changes of response param
+      - `+ items.spec.provisionOptions`
+      - `+ items.spec.customSecurityGroups`
+      - `+ items.spec.extendParam.enabledCESMonitoring`
+  - **ShowNodePool**
+    - changes of response param
+      - `+ status.postPaidNodeCount`
+      - `+ status.prePaidNodeCount`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **UpdateNodePool**
+    - changes of request param
+      - `+ spec.nodeTemplate.nodeNicSpecUpdate.extNics`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+    - changes of response param
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **DeleteNodePool**
+    - changes of response param
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **AddNode**
+    - changes of request param
+      - `+ nodeList.spec.serverConfig.enabledCESMonitoring`
+  - **ResetNode**
+    - changes of request param
+      - `+ nodeList.spec.serverConfig.enabledCESMonitoring`
+  - **CreateNodePool**
+    - changes of request param
+      - `+ status.postPaidNodeCount`
+      - `+ status.prePaidNodeCount`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+    - changes of response param
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **ListNodePools**
+    - changes of response param
+      - `+ items.status.postPaidNodeCount`
+      - `+ items.status.prePaidNodeCount`
+      - `+ items.spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **ListHyperNodes**
+    - changes of response param
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+
+### HuaweiCloud SDK CodeArtsCheck
+
+- _API Version_
+  - V2
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **DeleteTask**
+    - changes of request param
+      - `+ X-Language`
+  - **StopTaskById**
+    - changes of request param
+      - `+ X-Language`
+  - **DeleteRuleset**
+    - changes of request param
+      - `+ X-Language`
+  - **SetDefaulTemplate**
+    - changes of request param
+      - `+ X-Language`
+  - **RunTask**
+    - changes of request param
+      - `+ X-Language`
+  - **ListTaskRuleset**
+    - changes of request param
+      - `+ X-Language`
+  - **CreateTask**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskListByProjectId**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowProgressDetail**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskDetail**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskCmetrics**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskDefectsStatistic**
+    - changes of request param
+      - `+ X-Language`
+  - **UpdateDefectStatus**
+    - changes of request param
+      - `+ X-Language`
+  - **ListRules**
+    - changes of request param
+      - `+ X-Language`
+  - **ListRulesets**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTasksRulesets**
+    - changes of request param
+      - `+ X-Language`
+  - **CheckParameters**
+    - changes of request param
+      - `+ X-Language`
+  - **ListTaskParameter**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskPathTree**
+    - changes of request param
+      - `+ X-Language`
+  - **UpdateIgnorePath**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskSettings**
+    - changes of request param
+      - `+ X-Language`
+  - **UpdateTaskSettings**
+    - changes of request param
+      - `+ X-Language`
+  - **UpdateTaskRuleset**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTasklog**
+    - changes of request param
+      - `+ X-Language`
+  - **UpdateCodeGate**
+    - changes of request param
+      - `+ X-Language`
+  - **CheckRecord**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskDefects**
+    - changes of request param
+      - `+ X-Language`
+  - **ListTemplateRules**
+    - changes of request param
+      - `+ X-Language`
+  - **CheckRulesetParameters**
+    - changes of request param
+      - `+ X-Language`
+  - **ListCriterionSetsByLanguage**
+    - changes of request param
+      - `+ X-Language`
+  - **CreateRuleset**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTaskInfoById**
+    - changes of request param
+      - `+ X-Language`
+  - **ShowTasksList**
+    - changes of request param
+      - `+ X-Language`
+
+### HuaweiCloud SDK ECS
+
+- _API Version_
+  - V2
+- _Features_
+  - Support the following APIs:
+    - `CreateScheduledEvent`
+    - `CancelScheduledEvent`
+    - `DeleteLaunchTemplateVersions`
+    - `UpdateLaunchTemplateDefaultVersion`
+    - `CreateLaunchTemplateVersion`
+- _Bug Fix_
+  - None
+- _Change_
+  - **ChangeServerChargeMode**
+    - changes of request param
+      - `+ prepaid_options.fee_install_mode`
+  - **CreateServers**
+    - changes of request param
+      - `+ server.extendparam.fee_install_mode`
+
+### HuaweiCloud SDK ModelArts
+
+- _API Version_
+  - V1
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ShowDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **UpdateDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **DeleteDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StartDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StopDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ReinstallDevServerOS**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ChangeDevServerOS**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **RebootDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListDevServers**
+    - changes of response param
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **CreateDevServer**
+    - changes of response param
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **SyncDevServers**
+    - changes of response param
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ChangeHyperinstanceOS**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **GetHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **DeleteHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StartHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StopHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListAllDevServers**
+    - changes of response param
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ScaleUpHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ScaleDownHyperinstance**
+    - changes of response param
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **BatchDevServersAction**
+    - changes of response param
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListHyperinstanceServers**
+    - changes of response param
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListHyperinstances**
+    - changes of response param
+      - `- data.servers.endpoints.dev_service`
+      - `- data.servers.endpoints.version`
+      - `- data.servers.endpoints.allowed_access_ips`
+      - `- data.servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListAllHyperinstances**
+    - changes of response param
+      - `- data.servers.endpoints.dev_service`
+      - `- data.servers.endpoints.version`
+      - `- data.servers.endpoints.allowed_access_ips`
+      - `- data.servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+
+### HuaweiCloud SDK ProjectMan
+
+- _API Version_
+  - V4
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListIssueBySnapIds**
+    - changes of response param
+      - `* issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+  - **ListIpdProjectIssues**
+    - changes of response param
+      - `* result.issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+  - **QueryIssueAssociatedItem**
+    - changes of response param
+      - `* result.issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+
+### HuaweiCloud SDK RDS
+
+- _API Version_
+  - V3
+- _Features_
+  - Support the APIs `OpenAutoSqlLimiting`, `CloseAutoSqlLimiting`
+- _Bug Fix_
+  - None
+- _Change_
+  - **ShowAutoEnlargePolicy**
+    - changes of response param
+      - `+ consider_standby_disk`
+  - **SetAutoEnlargePolicy**
+    - changes of request param
+      - `+ consider_standby_disk`
+
 # 3.1.217 2026-12-17
 
 ### HuaweiCloud SDK AAD

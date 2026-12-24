@@ -915,10 +915,15 @@
 #include <huaweicloud/rds/v3/model/ValidateInstanceConnectionResponse.h>
 #include <string>
 
+#include <huaweicloud/rds/v3/model/CloseAutoSqlLimitingRequest.h>
+#include <huaweicloud/rds/v3/model/CloseAutoSqlLimitingResponse.h>
 #include <huaweicloud/rds/v3/model/ListSqlStatisticsRequest.h>
 #include <huaweicloud/rds/v3/model/ListSqlStatisticsResponse.h>
+#include <huaweicloud/rds/v3/model/OpenAutoSqlLimitingRequest.h>
+#include <huaweicloud/rds/v3/model/OpenAutoSqlLimitingResponse.h>
 #include <huaweicloud/rds/v3/model/ResetViewSqlStatisticsRequest.h>
 #include <huaweicloud/rds/v3/model/ResetViewSqlStatisticsResponse.h>
+#include <huaweicloud/rds/v3/model/UpdateAutoSqlLimitingReq.h>
 #include <string>
 
 #include <huaweicloud/rds/v3/model/CreateSupabaseApplicationRequest.h>
@@ -3877,6 +3882,14 @@ public:
         ValidateInstanceConnectionRequest &request
     );
 
+    // 关闭自治限流
+    //
+    // 关闭指定实例的自治限流功能。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CloseAutoSqlLimitingResponse> closeAutoSqlLimiting(
+        CloseAutoSqlLimitingRequest &request
+    );
     // 查询sql统计列表
     //
     // 查询sql统计列表
@@ -3884,6 +3897,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ListSqlStatisticsResponse> listSqlStatistics(
         ListSqlStatisticsRequest &request
+    );
+    // 设置自治限流
+    //
+    // 设置指定实例的自治限流功能。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<OpenAutoSqlLimitingResponse> openAutoSqlLimiting(
+        OpenAutoSqlLimitingRequest &request
     );
     // sql统计视图重置
     //

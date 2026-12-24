@@ -38,6 +38,8 @@ PoolMetaAnnotations::PoolMetaAnnotations()
     osModelartsPoolSchedulerQueueStrategyConfigIsSet_ = false;
     osModelartsPoolSubpoolsCount_ = "";
     osModelartsPoolSubpoolsCountIsSet_ = false;
+    osModelartsIoPoolElasticQuota_ = "";
+    osModelartsIoPoolElasticQuotaIsSet_ = false;
     osModelartsTenantDomainName_ = "";
     osModelartsTenantDomainNameIsSet_ = false;
     osModelartsPoolScopeExternalDependencyTrain_ = "";
@@ -92,6 +94,9 @@ web::json::value PoolMetaAnnotations::toJson() const
     }
     if(osModelartsPoolSubpoolsCountIsSet_) {
         val[utility::conversions::to_string_t("os.modelarts.pool/subpools.count")] = ModelBase::toJson(osModelartsPoolSubpoolsCount_);
+    }
+    if(osModelartsIoPoolElasticQuotaIsSet_) {
+        val[utility::conversions::to_string_t("os.modelarts.io/pool.elastic.quota")] = ModelBase::toJson(osModelartsIoPoolElasticQuota_);
     }
     if(osModelartsTenantDomainNameIsSet_) {
         val[utility::conversions::to_string_t("os.modelarts/tenant.domain.name")] = ModelBase::toJson(osModelartsTenantDomainName_);
@@ -221,6 +226,15 @@ bool PoolMetaAnnotations::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setOsModelartsPoolSubpoolsCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("os.modelarts.io/pool.elastic.quota"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("os.modelarts.io/pool.elastic.quota"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setOsModelartsIoPoolElasticQuota(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("os.modelarts/tenant.domain.name"))) {
@@ -516,6 +530,27 @@ bool PoolMetaAnnotations::osModelartsPoolSubpoolsCountIsSet() const
 void PoolMetaAnnotations::unsetosModelartsPoolSubpoolsCount()
 {
     osModelartsPoolSubpoolsCountIsSet_ = false;
+}
+
+std::string PoolMetaAnnotations::getOsModelartsIoPoolElasticQuota() const
+{
+    return osModelartsIoPoolElasticQuota_;
+}
+
+void PoolMetaAnnotations::setOsModelartsIoPoolElasticQuota(const std::string& value)
+{
+    osModelartsIoPoolElasticQuota_ = value;
+    osModelartsIoPoolElasticQuotaIsSet_ = true;
+}
+
+bool PoolMetaAnnotations::osModelartsIoPoolElasticQuotaIsSet() const
+{
+    return osModelartsIoPoolElasticQuotaIsSet_;
+}
+
+void PoolMetaAnnotations::unsetosModelartsIoPoolElasticQuota()
+{
+    osModelartsIoPoolElasticQuotaIsSet_ = false;
 }
 
 std::string PoolMetaAnnotations::getOsModelartsTenantDomainName() const

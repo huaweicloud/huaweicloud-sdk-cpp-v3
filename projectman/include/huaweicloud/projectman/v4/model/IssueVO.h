@@ -15,7 +15,6 @@
 #include <string>
 #include <huaweicloud/projectman/v4/model/DomainVO.h>
 #include <huaweicloud/projectman/v4/model/OptionVO.h>
-#include <map>
 #include <vector>
 #include <huaweicloud/projectman/v4/model/PlanVO.h>
 #include <huaweicloud/projectman/v4/model/WorkItemLabelVO.h>
@@ -555,10 +554,10 @@ public:
     /// **参数解释：**  子工作项列表。 **取值范围：**  不涉及。
     /// </summary>
 
-    std::map<std::string, IssueVO>& getChildIssues();
+    std::vector<IssueVO>& getChildIssues();
     bool childIssuesIsSet() const;
     void unsetchildIssues();
-    void setChildIssues(const std::map<std::string, IssueVO>& value);
+    void setChildIssues(const std::vector<IssueVO>& value);
 
     /// <summary>
     /// **参数解释：**  激活次数。Bug激活时自动赋值。 **取值范围：**  不涉及。
@@ -1097,7 +1096,7 @@ protected:
     bool collaborativeStatusIsSet_;
     DomainVO project_;
     bool projectIsSet_;
-    std::map<std::string, IssueVO>* childIssues_;
+    std::vector<IssueVO>* childIssues_;
     bool childIssuesIsSet_;
     std::string activateTimes_;
     bool activateTimesIsSet_;

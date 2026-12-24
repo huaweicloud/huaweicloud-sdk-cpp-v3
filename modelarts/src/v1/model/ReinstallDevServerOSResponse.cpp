@@ -219,7 +219,7 @@ bool ReinstallDevServerOSResponse::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("endpoints"));
         if(!fieldValue.is_null())
         {
-            std::vector<EndpointsRes> refVal;
+            std::vector<ServerEndpoint> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEndpoints(refVal);
         }
@@ -513,12 +513,12 @@ void ReinstallDevServerOSResponse::unsetvpcId()
     vpcIdIsSet_ = false;
 }
 
-std::vector<EndpointsRes>& ReinstallDevServerOSResponse::getEndpoints()
+std::vector<ServerEndpoint>& ReinstallDevServerOSResponse::getEndpoints()
 {
     return endpoints_;
 }
 
-void ReinstallDevServerOSResponse::setEndpoints(const std::vector<EndpointsRes>& value)
+void ReinstallDevServerOSResponse::setEndpoints(const std::vector<ServerEndpoint>& value)
 {
     endpoints_ = value;
     endpointsIsSet_ = true;

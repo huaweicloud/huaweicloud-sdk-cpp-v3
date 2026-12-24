@@ -38,6 +38,8 @@ DeleteClusterRequest::DeleteClusterRequest()
     ondemandNodePolicyIsSet_ = false;
     periodicNodePolicy_ = "";
     periodicNodePolicyIsSet_ = false;
+    deleteBackups_ = "";
+    deleteBackupsIsSet_ = false;
 }
 
 DeleteClusterRequest::~DeleteClusterRequest() = default;
@@ -88,6 +90,9 @@ web::json::value DeleteClusterRequest::toJson() const
     }
     if(periodicNodePolicyIsSet_) {
         val[utility::conversions::to_string_t("periodic_node_policy")] = ModelBase::toJson(periodicNodePolicy_);
+    }
+    if(deleteBackupsIsSet_) {
+        val[utility::conversions::to_string_t("delete_backups")] = ModelBase::toJson(deleteBackups_);
     }
 
     return val;
@@ -211,6 +216,15 @@ bool DeleteClusterRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPeriodicNodePolicy(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("delete_backups"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("delete_backups"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDeleteBackups(refVal);
         }
     }
     return ok;
@@ -488,6 +502,27 @@ bool DeleteClusterRequest::periodicNodePolicyIsSet() const
 void DeleteClusterRequest::unsetperiodicNodePolicy()
 {
     periodicNodePolicyIsSet_ = false;
+}
+
+std::string DeleteClusterRequest::getDeleteBackups() const
+{
+    return deleteBackups_;
+}
+
+void DeleteClusterRequest::setDeleteBackups(const std::string& value)
+{
+    deleteBackups_ = value;
+    deleteBackupsIsSet_ = true;
+}
+
+bool DeleteClusterRequest::deleteBackupsIsSet() const
+{
+    return deleteBackupsIsSet_;
+}
+
+void DeleteClusterRequest::unsetdeleteBackups()
+{
+    deleteBackupsIsSet_ = false;
 }
 
 }

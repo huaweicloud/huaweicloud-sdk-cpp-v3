@@ -39,6 +39,15 @@ public:
     /// ListCriterionSetsByLanguageRequest members
 
     /// <summary>
+    /// **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+    /// </summary>
+
+    std::string getXLanguage() const;
+    bool xLanguageIsSet() const;
+    void unsetxLanguage();
+    void setXLanguage(const std::string& value);
+
+    /// <summary>
     /// **参数解释:** 规则集语言。 **约束限制:** 不涉及。 **取值范围:** 当前支持的语言有： - ARKTS - C# - CANGJIE - C++ - CSS - GO - HTML - JAVA - JAVASCRIPT - KOTLIN - LUA - PHP - PYTHON - RUST - SCALA - SHELL - SQL - TERRAFORM - TYPESCRIPT - AZURERESOURCEMANAGER - DOCKER - KUBERNETES **默认取值：** 不涉及。
     /// </summary>
 
@@ -94,6 +103,8 @@ public:
 
 
 protected:
+    std::string xLanguage_;
+    bool xLanguageIsSet_;
     std::string language_;
     bool languageIsSet_;
     std::string search_;

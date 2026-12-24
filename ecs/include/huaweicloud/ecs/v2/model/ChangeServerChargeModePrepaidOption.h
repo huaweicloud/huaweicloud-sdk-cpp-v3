@@ -92,6 +92,15 @@ public:
     void unsetautoRenew();
     void setAutoRenew(bool value);
 
+    /// <summary>
+    /// 费用分期模式。
+    /// </summary>
+
+    std::string getFeeInstallMode() const;
+    bool feeInstallModeIsSet() const;
+    void unsetfeeInstallMode();
+    void setFeeInstallMode(const std::string& value);
+
 
 protected:
     bool includeDataDisks_;
@@ -106,6 +115,8 @@ protected:
     bool autoPayIsSet_;
     bool autoRenew_;
     bool autoRenewIsSet_;
+    std::string feeInstallMode_;
+    bool feeInstallModeIsSet_;
 
 };
 

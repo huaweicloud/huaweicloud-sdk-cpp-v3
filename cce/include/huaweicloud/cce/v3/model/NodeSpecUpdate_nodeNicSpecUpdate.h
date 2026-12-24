@@ -9,6 +9,8 @@
 #include <huaweicloud/core/utils/Utils.h>
 #include <huaweicloud/core/http/HttpResponse.h>
 
+#include <huaweicloud/cce/v3/model/NicSpec.h>
+#include <vector>
 #include <huaweicloud/cce/v3/model/NodeSpecUpdate_nodeNicSpecUpdate_primaryNic.h>
 
 namespace HuaweiCloud {
@@ -47,10 +49,21 @@ public:
     void unsetprimaryNic();
     void setPrimaryNic(const NodeSpecUpdate_nodeNicSpecUpdate_primaryNic& value);
 
+    /// <summary>
+    /// **参数解释**： 扩展网卡。 **约束限制**： 不涉及 **取值范围：** 不涉及 **默认取值：** 不涉及
+    /// </summary>
+
+    std::vector<NicSpec>& getExtNics();
+    bool extNicsIsSet() const;
+    void unsetextNics();
+    void setExtNics(const std::vector<NicSpec>& value);
+
 
 protected:
     NodeSpecUpdate_nodeNicSpecUpdate_primaryNic primaryNic_;
     bool primaryNicIsSet_;
+    std::vector<NicSpec> extNics_;
+    bool extNicsIsSet_;
 
 };
 

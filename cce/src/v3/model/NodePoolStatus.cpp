@@ -26,6 +26,10 @@ NodePoolStatus::NodePoolStatus()
     repairFailedNodeIsSet_ = false;
     configurationSyncedNodeCount_ = 0;
     configurationSyncedNodeCountIsSet_ = false;
+    postPaidNodeCount_ = 0;
+    postPaidNodeCountIsSet_ = false;
+    prePaidNodeCount_ = 0;
+    prePaidNodeCountIsSet_ = false;
     phase_ = "";
     phaseIsSet_ = false;
     jobId_ = "";
@@ -64,6 +68,12 @@ web::json::value NodePoolStatus::toJson() const
     }
     if(configurationSyncedNodeCountIsSet_) {
         val[utility::conversions::to_string_t("configurationSyncedNodeCount")] = ModelBase::toJson(configurationSyncedNodeCount_);
+    }
+    if(postPaidNodeCountIsSet_) {
+        val[utility::conversions::to_string_t("postPaidNodeCount")] = ModelBase::toJson(postPaidNodeCount_);
+    }
+    if(prePaidNodeCountIsSet_) {
+        val[utility::conversions::to_string_t("prePaidNodeCount")] = ModelBase::toJson(prePaidNodeCount_);
     }
     if(phaseIsSet_) {
         val[utility::conversions::to_string_t("phase")] = ModelBase::toJson(phase_);
@@ -145,6 +155,24 @@ bool NodePoolStatus::fromJson(const web::json::value& val)
             int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setConfigurationSyncedNodeCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("postPaidNodeCount"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("postPaidNodeCount"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPostPaidNodeCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("prePaidNodeCount"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("prePaidNodeCount"));
+        if(!fieldValue.is_null())
+        {
+            int32_t refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPrePaidNodeCount(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("phase"))) {
@@ -332,6 +360,48 @@ bool NodePoolStatus::configurationSyncedNodeCountIsSet() const
 void NodePoolStatus::unsetconfigurationSyncedNodeCount()
 {
     configurationSyncedNodeCountIsSet_ = false;
+}
+
+int32_t NodePoolStatus::getPostPaidNodeCount() const
+{
+    return postPaidNodeCount_;
+}
+
+void NodePoolStatus::setPostPaidNodeCount(int32_t value)
+{
+    postPaidNodeCount_ = value;
+    postPaidNodeCountIsSet_ = true;
+}
+
+bool NodePoolStatus::postPaidNodeCountIsSet() const
+{
+    return postPaidNodeCountIsSet_;
+}
+
+void NodePoolStatus::unsetpostPaidNodeCount()
+{
+    postPaidNodeCountIsSet_ = false;
+}
+
+int32_t NodePoolStatus::getPrePaidNodeCount() const
+{
+    return prePaidNodeCount_;
+}
+
+void NodePoolStatus::setPrePaidNodeCount(int32_t value)
+{
+    prePaidNodeCount_ = value;
+    prePaidNodeCountIsSet_ = true;
+}
+
+bool NodePoolStatus::prePaidNodeCountIsSet() const
+{
+    return prePaidNodeCountIsSet_;
+}
+
+void NodePoolStatus::unsetprePaidNodeCount()
+{
+    prePaidNodeCountIsSet_ = false;
 }
 
 std::string NodePoolStatus::getPhase() const

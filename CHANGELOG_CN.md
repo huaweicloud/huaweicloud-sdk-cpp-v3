@@ -1,3 +1,446 @@
+# 3.1.218 2026-12-24
+
+### HuaweiCloud SDK CCE
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **DeleteRelease**
+    - 请求参数变更
+      - `- show_resources`
+  - **UpdateRelease**
+    - 请求参数变更
+      - `- show_resources`
+  - **CreateKubernetesClusterCert**
+    - 请求参数变更
+      - `+ duration_minutes`
+  - **ShowCluster**
+    - 响应参数变更
+      - `+ spec.oidcProvider`
+  - **UpdateCluster**
+    - 响应参数变更
+      - `+ spec.oidcProvider`
+  - **DeleteCluster**
+    - 请求参数变更
+      - `+ delete_backups`
+    - 响应参数变更
+      - `+ spec.oidcProvider`
+  - **DeleteAutopilotCluster**
+    - 请求参数变更
+      - `+ delete_backups`
+  - **CreateCluster**
+    - 请求参数变更
+      - `+ spec.oidcProvider`
+    - 响应参数变更
+      - `+ spec.oidcProvider`
+  - **ListClusters**
+    - 响应参数变更
+      - `+ items.spec.oidcProvider`
+  - **ShowNode**
+    - 响应参数变更
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **UpdateNode**
+    - 响应参数变更
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **DeleteNode**
+    - 响应参数变更
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **CreateNode**
+    - 请求参数变更
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+    - 响应参数变更
+      - `+ spec.provisionOptions`
+      - `+ spec.customSecurityGroups`
+      - `+ spec.extendParam.enabledCESMonitoring`
+  - **ListNodes**
+    - 响应参数变更
+      - `+ items.spec.provisionOptions`
+      - `+ items.spec.customSecurityGroups`
+      - `+ items.spec.extendParam.enabledCESMonitoring`
+  - **ShowNodePool**
+    - 响应参数变更
+      - `+ status.postPaidNodeCount`
+      - `+ status.prePaidNodeCount`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **UpdateNodePool**
+    - 请求参数变更
+      - `+ spec.nodeTemplate.nodeNicSpecUpdate.extNics`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+    - 响应参数变更
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **DeleteNodePool**
+    - 响应参数变更
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **AddNode**
+    - 请求参数变更
+      - `+ nodeList.spec.serverConfig.enabledCESMonitoring`
+  - **ResetNode**
+    - 请求参数变更
+      - `+ nodeList.spec.serverConfig.enabledCESMonitoring`
+  - **CreateNodePool**
+    - 请求参数变更
+      - `+ status.postPaidNodeCount`
+      - `+ status.prePaidNodeCount`
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+    - 响应参数变更
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **ListNodePools**
+    - 响应参数变更
+      - `+ items.status.postPaidNodeCount`
+      - `+ items.status.prePaidNodeCount`
+      - `+ items.spec.nodeTemplate.extendParam.enabledCESMonitoring`
+  - **ListHyperNodes**
+    - 响应参数变更
+      - `+ spec.nodeTemplate.extendParam.enabledCESMonitoring`
+
+### HuaweiCloud SDK CodeArtsCheck
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **DeleteTask**
+    - 请求参数变更
+      - `+ X-Language`
+  - **StopTaskById**
+    - 请求参数变更
+      - `+ X-Language`
+  - **DeleteRuleset**
+    - 请求参数变更
+      - `+ X-Language`
+  - **SetDefaulTemplate**
+    - 请求参数变更
+      - `+ X-Language`
+  - **RunTask**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListTaskRuleset**
+    - 请求参数变更
+      - `+ X-Language`
+  - **CreateTask**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskListByProjectId**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowProgressDetail**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskDetail**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskCmetrics**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskDefectsStatistic**
+    - 请求参数变更
+      - `+ X-Language`
+  - **UpdateDefectStatus**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListRules**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListRulesets**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTasksRulesets**
+    - 请求参数变更
+      - `+ X-Language`
+  - **CheckParameters**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListTaskParameter**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskPathTree**
+    - 请求参数变更
+      - `+ X-Language`
+  - **UpdateIgnorePath**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskSettings**
+    - 请求参数变更
+      - `+ X-Language`
+  - **UpdateTaskSettings**
+    - 请求参数变更
+      - `+ X-Language`
+  - **UpdateTaskRuleset**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTasklog**
+    - 请求参数变更
+      - `+ X-Language`
+  - **UpdateCodeGate**
+    - 请求参数变更
+      - `+ X-Language`
+  - **CheckRecord**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskDefects**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListTemplateRules**
+    - 请求参数变更
+      - `+ X-Language`
+  - **CheckRulesetParameters**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ListCriterionSetsByLanguage**
+    - 请求参数变更
+      - `+ X-Language`
+  - **CreateRuleset**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTaskInfoById**
+    - 请求参数变更
+      - `+ X-Language`
+  - **ShowTasksList**
+    - 请求参数变更
+      - `+ X-Language`
+
+### HuaweiCloud SDK ECS
+
+- _接口版本_
+  - V2
+- _新增特性_
+  - 支持以下接口：
+    - `CreateScheduledEvent`
+    - `CancelScheduledEvent`
+    - `DeleteLaunchTemplateVersions`
+    - `UpdateLaunchTemplateDefaultVersion`
+    - `CreateLaunchTemplateVersion`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ChangeServerChargeMode**
+    - 请求参数变更
+      - `+ prepaid_options.fee_install_mode`
+  - **CreateServers**
+    - 请求参数变更
+      - `+ server.extendparam.fee_install_mode`
+
+### HuaweiCloud SDK ModelArts
+
+- _接口版本_
+  - V1
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **UpdateDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **DeleteDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StartDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StopDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ReinstallDevServerOS**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ChangeDevServerOS**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **RebootDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListDevServers**
+    - 响应参数变更
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **CreateDevServer**
+    - 响应参数变更
+      - `- endpoints.dev_service`
+      - `- endpoints.version`
+      - `- endpoints.allowed_access_ips`
+      - `- endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **SyncDevServers**
+    - 响应参数变更
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ChangeHyperinstanceOS**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **GetHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **DeleteHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StartHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **StopHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListAllDevServers**
+    - 响应参数变更
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ScaleUpHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ScaleDownHyperinstance**
+    - 响应参数变更
+      - `- servers.endpoints.dev_service`
+      - `- servers.endpoints.version`
+      - `- servers.endpoints.allowed_access_ips`
+      - `- servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **BatchDevServersAction**
+    - 响应参数变更
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListHyperinstanceServers**
+    - 响应参数变更
+      - `- data.endpoints.dev_service`
+      - `- data.endpoints.version`
+      - `- data.endpoints.allowed_access_ips`
+      - `- data.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListHyperinstances**
+    - 响应参数变更
+      - `- data.servers.endpoints.dev_service`
+      - `- data.servers.endpoints.version`
+      - `- data.servers.endpoints.allowed_access_ips`
+      - `- data.servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+  - **ListAllHyperinstances**
+    - 响应参数变更
+      - `- data.servers.endpoints.dev_service`
+      - `- data.servers.endpoints.version`
+      - `- data.servers.endpoints.allowed_access_ips`
+      - `- data.servers.endpoints.service: enum value [NOTEBOOK,CODE_SERVER]`
+      - `* data.servers.endpoints: list<EndpointsRes> -> list<ServerEndpoint>`
+
+### HuaweiCloud SDK ProjectMan
+
+- _接口版本_
+  - V4
+- _新增特性_
+  - 无
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ListIssueBySnapIds**
+    - 响应参数变更
+      - `* issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+  - **ListIpdProjectIssues**
+    - 响应参数变更
+      - `* result.issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+  - **QueryIssueAssociatedItem**
+    - 响应参数变更
+      - `* result.issues.child_issues: map<string, IssueVO> -> list<IssueVO>`
+
+### HuaweiCloud SDK RDS
+
+- _接口版本_
+  - V3
+- _新增特性_
+  - 支持接口`OpenAutoSqlLimiting`、`CloseAutoSqlLimiting`
+- _解决问题_
+  - 无
+- _特性变更_
+  - **ShowAutoEnlargePolicy**
+    - 响应参数变更
+      - `+ consider_standby_disk`
+  - **SetAutoEnlargePolicy**
+    - 请求参数变更
+      - `+ consider_standby_disk`
+
 # 3.1.217 2026-12-17
 
 ### HuaweiCloud SDK AAD

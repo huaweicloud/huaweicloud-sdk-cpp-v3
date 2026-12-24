@@ -16,6 +16,7 @@ NodeSpec::NodeSpec()
     flavorIsSet_ = false;
     az_ = "";
     azIsSet_ = false;
+    provisionOptionsIsSet_ = false;
     os_ = "";
     osIsSet_ = false;
     loginIsSet_ = false;
@@ -52,6 +53,7 @@ NodeSpec::NodeSpec()
     partition_ = "";
     partitionIsSet_ = false;
     nodeNameTemplateIsSet_ = false;
+    customSecurityGroupsIsSet_ = false;
 }
 
 NodeSpec::~NodeSpec() = default;
@@ -69,6 +71,9 @@ web::json::value NodeSpec::toJson() const
     }
     if(azIsSet_) {
         val[utility::conversions::to_string_t("az")] = ModelBase::toJson(az_);
+    }
+    if(provisionOptionsIsSet_) {
+        val[utility::conversions::to_string_t("provisionOptions")] = ModelBase::toJson(provisionOptions_);
     }
     if(osIsSet_) {
         val[utility::conversions::to_string_t("os")] = ModelBase::toJson(os_);
@@ -145,6 +150,9 @@ web::json::value NodeSpec::toJson() const
     if(nodeNameTemplateIsSet_) {
         val[utility::conversions::to_string_t("nodeNameTemplate")] = ModelBase::toJson(nodeNameTemplate_);
     }
+    if(customSecurityGroupsIsSet_) {
+        val[utility::conversions::to_string_t("customSecurityGroups")] = ModelBase::toJson(customSecurityGroups_);
+    }
 
     return val;
 }
@@ -168,6 +176,15 @@ bool NodeSpec::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setAz(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("provisionOptions"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("provisionOptions"));
+        if(!fieldValue.is_null())
+        {
+            NodeProvisionOptions refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setProvisionOptions(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("os"))) {
@@ -395,6 +412,15 @@ bool NodeSpec::fromJson(const web::json::value& val)
             setNodeNameTemplate(refVal);
         }
     }
+    if(val.has_field(utility::conversions::to_string_t("customSecurityGroups"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("customSecurityGroups"));
+        if(!fieldValue.is_null())
+        {
+            std::vector<std::string> refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setCustomSecurityGroups(refVal);
+        }
+    }
     return ok;
 }
 
@@ -439,6 +465,27 @@ bool NodeSpec::azIsSet() const
 void NodeSpec::unsetaz()
 {
     azIsSet_ = false;
+}
+
+NodeProvisionOptions NodeSpec::getProvisionOptions() const
+{
+    return provisionOptions_;
+}
+
+void NodeSpec::setProvisionOptions(const NodeProvisionOptions& value)
+{
+    provisionOptions_ = value;
+    provisionOptionsIsSet_ = true;
+}
+
+bool NodeSpec::provisionOptionsIsSet() const
+{
+    return provisionOptionsIsSet_;
+}
+
+void NodeSpec::unsetprovisionOptions()
+{
+    provisionOptionsIsSet_ = false;
 }
 
 std::string NodeSpec::getOs() const
@@ -964,6 +1011,27 @@ bool NodeSpec::nodeNameTemplateIsSet() const
 void NodeSpec::unsetnodeNameTemplate()
 {
     nodeNameTemplateIsSet_ = false;
+}
+
+std::vector<std::string>& NodeSpec::getCustomSecurityGroups()
+{
+    return customSecurityGroups_;
+}
+
+void NodeSpec::setCustomSecurityGroups(const std::vector<std::string>& value)
+{
+    customSecurityGroups_ = value;
+    customSecurityGroupsIsSet_ = true;
+}
+
+bool NodeSpec::customSecurityGroupsIsSet() const
+{
+    return customSecurityGroupsIsSet_;
+}
+
+void NodeSpec::unsetcustomSecurityGroups()
+{
+    customSecurityGroupsIsSet_ = false;
 }
 
 }

@@ -20,6 +20,7 @@ PoolResourceFlavor::PoolResourceFlavor()
     maxCountIsSet_ = false;
     extendParamsIsSet_ = false;
     osIsSet_ = false;
+    driverIsSet_ = false;
 }
 
 PoolResourceFlavor::~PoolResourceFlavor() = default;
@@ -46,6 +47,9 @@ web::json::value PoolResourceFlavor::toJson() const
     }
     if(osIsSet_) {
         val[utility::conversions::to_string_t("os")] = ModelBase::toJson(os_);
+    }
+    if(driverIsSet_) {
+        val[utility::conversions::to_string_t("driver")] = ModelBase::toJson(driver_);
     }
 
     return val;
@@ -97,6 +101,15 @@ bool PoolResourceFlavor::fromJson(const web::json::value& val)
             Os refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setOs(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("driver"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("driver"));
+        if(!fieldValue.is_null())
+        {
+            NodeDriver refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setDriver(refVal);
         }
     }
     return ok;
@@ -206,6 +219,27 @@ bool PoolResourceFlavor::osIsSet() const
 void PoolResourceFlavor::unsetos()
 {
     osIsSet_ = false;
+}
+
+NodeDriver PoolResourceFlavor::getDriver() const
+{
+    return driver_;
+}
+
+void PoolResourceFlavor::setDriver(const NodeDriver& value)
+{
+    driver_ = value;
+    driverIsSet_ = true;
+}
+
+bool PoolResourceFlavor::driverIsSet() const
+{
+    return driverIsSet_;
+}
+
+void PoolResourceFlavor::unsetdriver()
+{
+    driverIsSet_ = false;
 }
 
 }

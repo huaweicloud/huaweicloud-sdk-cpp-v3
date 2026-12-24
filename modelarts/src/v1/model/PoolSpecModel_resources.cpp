@@ -22,6 +22,8 @@ PoolSpecModel_resources::PoolSpecModel_resources()
     extendParamsIsSet_ = false;
     osIsSet_ = false;
     dataVolumesIsSet_ = false;
+    variant_ = "";
+    variantIsSet_ = false;
     volumeGroupConfigsIsSet_ = false;
 }
 
@@ -55,6 +57,9 @@ web::json::value PoolSpecModel_resources::toJson() const
     }
     if(dataVolumesIsSet_) {
         val[utility::conversions::to_string_t("dataVolumes")] = ModelBase::toJson(dataVolumes_);
+    }
+    if(variantIsSet_) {
+        val[utility::conversions::to_string_t("variant")] = ModelBase::toJson(variant_);
     }
     if(volumeGroupConfigsIsSet_) {
         val[utility::conversions::to_string_t("volumeGroupConfigs")] = ModelBase::toJson(volumeGroupConfigs_);
@@ -127,6 +132,15 @@ bool PoolSpecModel_resources::fromJson(const web::json::value& val)
             PoolSpecModel_dataVolumes refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setDataVolumes(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("variant"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("variant"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setVariant(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("volumeGroupConfigs"))) {
@@ -287,6 +301,27 @@ bool PoolSpecModel_resources::dataVolumesIsSet() const
 void PoolSpecModel_resources::unsetdataVolumes()
 {
     dataVolumesIsSet_ = false;
+}
+
+std::string PoolSpecModel_resources::getVariant() const
+{
+    return variant_;
+}
+
+void PoolSpecModel_resources::setVariant(const std::string& value)
+{
+    variant_ = value;
+    variantIsSet_ = true;
+}
+
+bool PoolSpecModel_resources::variantIsSet() const
+{
+    return variantIsSet_;
+}
+
+void PoolSpecModel_resources::unsetvariant()
+{
+    variantIsSet_ = false;
 }
 
 PoolSpecModel_volumeGroupConfigs PoolSpecModel_resources::getVolumeGroupConfigs() const

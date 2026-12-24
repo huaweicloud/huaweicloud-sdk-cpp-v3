@@ -10,6 +10,7 @@
 #include <huaweicloud/core/http/HttpResponse.h>
 
 #include <huaweicloud/codeartscheck/v2/model/Ruleset.h>
+#include <string>
 
 namespace HuaweiCloud {
 namespace Sdk {
@@ -39,6 +40,15 @@ public:
     /// CreateRulesetRequest members
 
     /// <summary>
+    /// **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
+    /// </summary>
+
+    std::string getXLanguage() const;
+    bool xLanguageIsSet() const;
+    void unsetxLanguage();
+    void setXLanguage(const std::string& value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -49,6 +59,8 @@ public:
 
 
 protected:
+    std::string xLanguage_;
+    bool xLanguageIsSet_;
     Ruleset body_;
     bool bodyIsSet_;
 

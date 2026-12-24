@@ -58,6 +58,8 @@
 #include <huaweicloud/ecs/v2/model/BatchUpdateServersNameRequest.h>
 #include <huaweicloud/ecs/v2/model/BatchUpdateServersNameRequestBody.h>
 #include <huaweicloud/ecs/v2/model/BatchUpdateServersNameResponse.h>
+#include <huaweicloud/ecs/v2/model/CancelScheduledEventRequest.h>
+#include <huaweicloud/ecs/v2/model/CancelScheduledEventResponse.h>
 #include <huaweicloud/ecs/v2/model/ChangeServerChargeModeRequest.h>
 #include <huaweicloud/ecs/v2/model/ChangeServerChargeModeRequestBody.h>
 #include <huaweicloud/ecs/v2/model/ChangeServerChargeModeResponse.h>
@@ -76,15 +78,22 @@
 #include <huaweicloud/ecs/v2/model/CreateLaunchTemplateRequest.h>
 #include <huaweicloud/ecs/v2/model/CreateLaunchTemplateRequestBody.h>
 #include <huaweicloud/ecs/v2/model/CreateLaunchTemplateResponse.h>
+#include <huaweicloud/ecs/v2/model/CreateLaunchTemplateVersionRequest.h>
+#include <huaweicloud/ecs/v2/model/CreateLaunchTemplateVersionRequestBody.h>
+#include <huaweicloud/ecs/v2/model/CreateLaunchTemplateVersionResponse.h>
 #include <huaweicloud/ecs/v2/model/CreatePostPaidServersRequest.h>
 #include <huaweicloud/ecs/v2/model/CreatePostPaidServersRequestBody.h>
 #include <huaweicloud/ecs/v2/model/CreatePostPaidServersResponse.h>
+#include <huaweicloud/ecs/v2/model/CreateScheduledEventRequest.h>
+#include <huaweicloud/ecs/v2/model/CreateScheduledEventResponse.h>
 #include <huaweicloud/ecs/v2/model/CreateServerGroupRequest.h>
 #include <huaweicloud/ecs/v2/model/CreateServerGroupRequestBody.h>
 #include <huaweicloud/ecs/v2/model/CreateServerGroupResponse.h>
 #include <huaweicloud/ecs/v2/model/CreateServersRequest.h>
 #include <huaweicloud/ecs/v2/model/CreateServersRequestBody.h>
 #include <huaweicloud/ecs/v2/model/CreateServersResponse.h>
+#include <huaweicloud/ecs/v2/model/DeleteLaunchTemplateVersionsRequest.h>
+#include <huaweicloud/ecs/v2/model/DeleteLaunchTemplateVersionsResponse.h>
 #include <huaweicloud/ecs/v2/model/DeleteLaunchTemplatesRequest.h>
 #include <huaweicloud/ecs/v2/model/DeleteLaunchTemplatesResponse.h>
 #include <huaweicloud/ecs/v2/model/DeleteRecycleBinServerRequest.h>
@@ -106,6 +115,7 @@
 #include <huaweicloud/ecs/v2/model/DisassociateServerVirtualIpRequest.h>
 #include <huaweicloud/ecs/v2/model/DisassociateServerVirtualIpRequestBody.h>
 #include <huaweicloud/ecs/v2/model/DisassociateServerVirtualIpResponse.h>
+#include <huaweicloud/ecs/v2/model/Event.h>
 #include <huaweicloud/ecs/v2/model/ExecuteServerDumpRequest.h>
 #include <huaweicloud/ecs/v2/model/ExecuteServerDumpResponse.h>
 #include <huaweicloud/ecs/v2/model/ExecuteServerRedeployRequest.h>
@@ -236,6 +246,9 @@
 #include <huaweicloud/ecs/v2/model/ShowServerResponse.h>
 #include <huaweicloud/ecs/v2/model/ShowServerTagsRequest.h>
 #include <huaweicloud/ecs/v2/model/ShowServerTagsResponse.h>
+#include <huaweicloud/ecs/v2/model/UpdateLaunchTemplateDefaultVersionRequest.h>
+#include <huaweicloud/ecs/v2/model/UpdateLaunchTemplateDefaultVersionRequestBody.h>
+#include <huaweicloud/ecs/v2/model/UpdateLaunchTemplateDefaultVersionResponse.h>
 #include <huaweicloud/ecs/v2/model/UpdateMetadataOptionsRequest.h>
 #include <huaweicloud/ecs/v2/model/UpdateMetadataOptionsResponse.h>
 #include <huaweicloud/ecs/v2/model/UpdateNicInfoRequestBody.h>
@@ -455,6 +468,13 @@ public:
     std::shared_ptr<BatchUpdateServersNameResponse> batchUpdateServersName(
         BatchUpdateServersNameRequest &request
     );
+    // 取消计划事件操作
+    //
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CancelScheduledEventResponse> cancelScheduledEvent(
+        CancelScheduledEventRequest &request
+    );
     // 更换云服务器计费模式
     //
     // 更换云服务器的计费模式
@@ -507,6 +527,14 @@ public:
     std::shared_ptr<CreateLaunchTemplateResponse> createLaunchTemplate(
         CreateLaunchTemplateRequest &request
     );
+    // 创建模板版本
+    //
+    // 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateLaunchTemplateVersionResponse> createLaunchTemplateVersion(
+        CreateLaunchTemplateVersionRequest &request
+    );
     // 创建云服务器(按需)
     //
     // 创建一台或多台[按需付费](https://support.huaweicloud.com/productdesc-ecs/ecs_01_0065.html)方式的云服务器。
@@ -527,6 +555,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<CreatePostPaidServersResponse> createPostPaidServers(
         CreatePostPaidServersRequest &request
+    );
+    // 创建计划事件
+    //
+    // 创建计划事件
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateScheduledEventResponse> createScheduledEvent(
+        CreateScheduledEventRequest &request
     );
     // 创建云服务器组
     //
@@ -567,6 +603,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<CreateServersResponse> createServers(
         CreateServersRequest &request
+    );
+    // 删除模板版本
+    //
+    // 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<DeleteLaunchTemplateVersionsResponse> deleteLaunchTemplateVersions(
+        DeleteLaunchTemplateVersionsRequest &request
     );
     // 删除模板
     //
@@ -1140,6 +1184,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ShowServerTagsResponse> showServerTags(
         ShowServerTagsRequest &request
+    );
+    // 修改模板默认版本
+    //
+    // 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<UpdateLaunchTemplateDefaultVersionResponse> updateLaunchTemplateDefaultVersion(
+        UpdateLaunchTemplateDefaultVersionRequest &request
     );
     // 更新云服务器元数据配置
     //

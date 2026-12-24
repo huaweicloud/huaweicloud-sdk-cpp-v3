@@ -13,6 +13,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForCheckParameters() {
     reqDefBuilder.withRequestField(FieldDef().withName("Language")
                   .withJsonTag("language")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     reqDefBuilder.withResponseField(FieldDef().
             withName("Body").
             withLocationType(Body_));
@@ -33,6 +38,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForCheckRecord() {
     reqDefBuilder.withRequestField(FieldDef().withName("EndTime")
                   .withJsonTag("end_time")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -47,11 +57,21 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForCheckRulesetParameters() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForCreateRuleset() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -61,6 +81,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForCreateRuleset() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForCreateTask() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -70,11 +95,21 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForCreateTask() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForDeleteRuleset() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForDeleteTask() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -98,6 +133,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForListCriterionSetsByLanguage() 
     reqDefBuilder.withRequestField(FieldDef().withName("IsReliable")
                   .withJsonTag("is_reliable")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -115,6 +155,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForListRules() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -129,11 +174,21 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForListRulesets() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForListTaskParameter() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -143,6 +198,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForListTaskParameter() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForListTaskRuleset() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     reqDefBuilder.withResponseField(FieldDef().
             withName("Body").
             withLocationType(Body_));
@@ -166,11 +226,21 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForListTemplateRules() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForRunTask() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -180,16 +250,31 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForRunTask() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForSetDefaulTemplate() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowProgressDetail() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskCmetrics() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -207,16 +292,31 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskDefects() {
     reqDefBuilder.withRequestField(FieldDef().withName("Severity")
                   .withJsonTag("severity")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskDefectsStatistic() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskDetail() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -228,6 +328,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskInfoById() {
     reqDefBuilder.withRequestField(FieldDef().withName("JobId")
                   .withJsonTag("job_id")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef headerParamOperator;
     reqDefBuilder.withRequestField(headerParamOperator
                   .withName("Operator")
@@ -244,6 +349,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskListByProjectId() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -258,6 +368,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskPathTree() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -269,6 +384,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTaskSettings() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -277,6 +397,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTasklog() {
     reqDefBuilder.withRequestField(FieldDef().withName("ExecuteId")
                   .withJsonTag("execute_id")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
@@ -327,6 +452,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTasksList() {
     reqDefBuilder.withRequestField(FieldDef().withName("RepoUrlFullMatch")
                   .withJsonTag("repo_url_full_match")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef headerParamOperator;
     reqDefBuilder.withRequestField(headerParamOperator
                   .withName("Operator")
@@ -343,16 +473,31 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForShowTasksRulesets() {
     reqDefBuilder.withRequestField(FieldDef().withName("Limit")
                   .withJsonTag("limit")
                   .withLocationType(Query_));
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForStopTaskById() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     return reqDefBuilder;
 }
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateCodeGate() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef headerParamOperator;
     reqDefBuilder.withRequestField(headerParamOperator
                   .withName("Operator")
@@ -367,6 +512,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateCodeGate() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateDefectStatus() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -376,6 +526,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateDefectStatus() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateIgnorePath() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -385,6 +540,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateIgnorePath() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateTaskRuleset() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -394,6 +554,11 @@ HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateTaskRuleset() {
 
 HttpRequestDef CodeArtsCheckMeta::genRequestDefForUpdateTaskSettings() {
     HttpRequestDef reqDefBuilder;
+    FieldDef headerParamXLanguage;
+    reqDefBuilder.withRequestField(headerParamXLanguage
+                  .withName("XLanguage")
+                  .withJsonTag("X-Language")
+                  .withLocationType(Header_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").

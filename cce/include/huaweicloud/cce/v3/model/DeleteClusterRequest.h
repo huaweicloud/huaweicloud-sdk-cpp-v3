@@ -155,6 +155,15 @@ public:
     void unsetperiodicNodePolicy();
     void setPeriodicNodePolicy(const std::string& value);
 
+    /// <summary>
+    /// **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
+    /// </summary>
+
+    std::string getDeleteBackups() const;
+    bool deleteBackupsIsSet() const;
+    void unsetdeleteBackups();
+    void setDeleteBackups(const std::string& value);
+
 
 protected:
     std::string clusterId_;
@@ -183,6 +192,8 @@ protected:
     bool ondemandNodePolicyIsSet_;
     std::string periodicNodePolicy_;
     bool periodicNodePolicyIsSet_;
+    std::string deleteBackups_;
+    bool deleteBackupsIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

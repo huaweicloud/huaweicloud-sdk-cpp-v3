@@ -42,6 +42,8 @@ PrePaidServerExtendParam::PrePaidServerExtendParam()
     cbCsbsBackupIsSet_ = false;
     spotDurationCount_ = 0;
     spotDurationCountIsSet_ = false;
+    feeInstallMode_ = "";
+    feeInstallModeIsSet_ = false;
 }
 
 PrePaidServerExtendParam::~PrePaidServerExtendParam() = default;
@@ -98,6 +100,9 @@ web::json::value PrePaidServerExtendParam::toJson() const
     }
     if(spotDurationCountIsSet_) {
         val[utility::conversions::to_string_t("spot_duration_count")] = ModelBase::toJson(spotDurationCount_);
+    }
+    if(feeInstallModeIsSet_) {
+        val[utility::conversions::to_string_t("fee_install_mode")] = ModelBase::toJson(feeInstallMode_);
     }
 
     return val;
@@ -239,6 +244,15 @@ bool PrePaidServerExtendParam::fromJson(const web::json::value& val)
             int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setSpotDurationCount(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("fee_install_mode"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("fee_install_mode"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setFeeInstallMode(refVal);
         }
     }
     return ok;
@@ -558,6 +572,27 @@ bool PrePaidServerExtendParam::spotDurationCountIsSet() const
 void PrePaidServerExtendParam::unsetspotDurationCount()
 {
     spotDurationCountIsSet_ = false;
+}
+
+std::string PrePaidServerExtendParam::getFeeInstallMode() const
+{
+    return feeInstallMode_;
+}
+
+void PrePaidServerExtendParam::setFeeInstallMode(const std::string& value)
+{
+    feeInstallMode_ = value;
+    feeInstallModeIsSet_ = true;
+}
+
+bool PrePaidServerExtendParam::feeInstallModeIsSet() const
+{
+    return feeInstallModeIsSet_;
+}
+
+void PrePaidServerExtendParam::unsetfeeInstallMode()
+{
+    feeInstallModeIsSet_ = false;
 }
 
 }

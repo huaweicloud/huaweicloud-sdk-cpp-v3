@@ -12,6 +12,8 @@ namespace Model {
 
 ListRulesRequest::ListRulesRequest()
 {
+    xLanguage_ = "";
+    xLanguageIsSet_ = false;
     ruleLanguages_ = "";
     ruleLanguagesIsSet_ = false;
     ruleSeverity_ = "";
@@ -32,6 +34,9 @@ web::json::value ListRulesRequest::toJson() const
 {
     web::json::value val = web::json::value::object();
 
+    if(xLanguageIsSet_) {
+        val[utility::conversions::to_string_t("X-Language")] = ModelBase::toJson(xLanguage_);
+    }
     if(ruleLanguagesIsSet_) {
         val[utility::conversions::to_string_t("rule_languages")] = ModelBase::toJson(ruleLanguages_);
     }
@@ -51,6 +56,15 @@ bool ListRulesRequest::fromJson(const web::json::value& val)
 {
     bool ok = true;
     
+    if(val.has_field(utility::conversions::to_string_t("X-Language"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("X-Language"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setXLanguage(refVal);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t("rule_languages"))) {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("rule_languages"));
         if(!fieldValue.is_null())
@@ -90,6 +104,27 @@ bool ListRulesRequest::fromJson(const web::json::value& val)
     return ok;
 }
 
+
+std::string ListRulesRequest::getXLanguage() const
+{
+    return xLanguage_;
+}
+
+void ListRulesRequest::setXLanguage(const std::string& value)
+{
+    xLanguage_ = value;
+    xLanguageIsSet_ = true;
+}
+
+bool ListRulesRequest::xLanguageIsSet() const
+{
+    return xLanguageIsSet_;
+}
+
+void ListRulesRequest::unsetxLanguage()
+{
+    xLanguageIsSet_ = false;
+}
 
 std::string ListRulesRequest::getRuleLanguages() const
 {

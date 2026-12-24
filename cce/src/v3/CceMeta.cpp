@@ -293,6 +293,9 @@ HttpRequestDef CceMeta::genRequestDefForDeleteCluster() {
     reqDefBuilder.withRequestField(FieldDef().withName("PeriodicNodePolicy")
                   .withJsonTag("periodic_node_policy")
                   .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("DeleteBackups")
+                  .withJsonTag("delete_backups")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -322,9 +325,6 @@ HttpRequestDef CceMeta::genRequestDefForDeletePodIdentityAssociation() {
 
 HttpRequestDef CceMeta::genRequestDefForDeleteRelease() {
     HttpRequestDef reqDefBuilder;
-    reqDefBuilder.withRequestField(FieldDef().withName("ShowResources")
-                  .withJsonTag("show_resources")
-                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 
@@ -983,9 +983,6 @@ HttpRequestDef CceMeta::genRequestDefForUpdatePodIdentityAssociation() {
 
 HttpRequestDef CceMeta::genRequestDefForUpdateRelease() {
     HttpRequestDef reqDefBuilder;
-    reqDefBuilder.withRequestField(FieldDef().withName("ShowResources")
-                  .withJsonTag("show_resources")
-                  .withLocationType(Query_));
     FieldDef bodyParam;
     reqDefBuilder.withRequestField(bodyParam.
         withName("Body").
@@ -1160,6 +1157,9 @@ HttpRequestDef CceMeta::genRequestDefForDeleteAutopilotCluster() {
                   .withLocationType(Query_));
     reqDefBuilder.withRequestField(FieldDef().withName("LtsReclaimPolicy")
                   .withJsonTag("lts_reclaim_policy")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("DeleteBackups")
+                  .withJsonTag("delete_backups")
                   .withLocationType(Query_));
     return reqDefBuilder;
 }

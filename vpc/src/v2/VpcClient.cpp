@@ -1240,6 +1240,9 @@ std::shared_ptr<ListSecurityGroupsResponse> VpcClient::listSecurityGroups(ListSe
     if (request.enterpriseProjectIdIsSet()) {
         localVarQueryParams["enterprise_project_id"] = parameterToString(request.getEnterpriseProjectId());
     }
+    if (request.remoteAddressGroupIdIsSet()) {
+        localVarQueryParams["remote_address_group_id"] = parameterToString(request.getRemoteAddressGroupId());
+    }
 
     std::string localVarHttpBody;
 

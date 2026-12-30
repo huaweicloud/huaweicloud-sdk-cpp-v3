@@ -39,7 +39,7 @@ public:
     /// ShowClusterJobResponse members
 
     /// <summary>
-    /// **参数解释**：任务ID，与请求路径中的 job_id 一致。 **约束限制**：不涉及。 **取值范围**：长度 1-64，匹配 ^[a-zA-Z0-9_-]{1,64}$。 **默认取值**：不涉及。
+    /// **参数解释**：任务ID，与请求路径中的job_id一致。 **取值范围**：只能由英文字母、数字组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getJobId() const;
@@ -48,7 +48,7 @@ public:
     void setJobId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务的执行状态。 **约束限制**：不涉及。 **取值范围**：PENDING 表示已受理但尚未开始执行；RUNNING 表示执行中；SUCCEEDED 表示执行成功；FAILED 表示执行失败。 **默认取值**：不涉及。
+    /// **参数解释**：任务的执行状态。 **取值范围**： - PENDING：已受理但尚未开始执行 - RUNNING：执行中 - SUCCEEDED：执行成功 - FAILED：执行失败
     /// </summary>
 
     std::string getStatus() const;

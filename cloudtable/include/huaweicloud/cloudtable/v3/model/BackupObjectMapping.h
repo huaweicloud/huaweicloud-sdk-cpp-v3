@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 表映射 - 用于描述源表到目标表的映射关系
+/// **参数解释**：表映射 - 用于描述源表到目标表的映射关系 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  BackupObjectMapping
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// BackupObjectMapping members
 
     /// <summary>
-    /// **参数解释**：对象类型。 **约束限制**：必选。当前恢复只支持表级映射，取值固定为 TABLE。 **取值范围**：TABLE。 **默认取值**：不涉及。
+    /// **参数解释**：对象类型。 **约束限制**：不涉及 **取值范围**：TABLE：表级映射 **默认取值**：不涉及
     /// </summary>
 
     std::string getObjectType() const;
@@ -48,7 +48,7 @@ public:
     void setObjectType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：源表名，即备份中的原始名称。 **约束限制**：必选。必须存在于来源数据库的备份对象集合中，否则返回参数错误。 **取值范围**：长度 1-1024 个字符，不得包含空字符与反引号。 **默认取值**：不涉及。
+    /// **参数解释**：源表名，即备份中的原始名称。 **约束限制**：必须存在于来源数据库的备份对象集合中，否则返回参数错误。 **取值范围**：长度为1-1024个字符，不得包含空格字符与反引号。 **默认取值**：不涉及
     /// </summary>
 
     std::string getObjectName() const;
@@ -57,7 +57,7 @@ public:
     void setObjectName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：恢复后的目标表名。 **约束限制**：可选。为空时沿用源表名；非空时在目标数据库中建同名新表。 **取值范围**：长度 1-1024 个字符，不得包含空字符与反引号。 **默认取值**：不涉及，缺省使用源表名。
+    /// **参数解释**：恢复后的目标表名。 **约束限制**：为空时沿用源表名。非空时在目标数据库中建同名新表。 **取值范围**：长度为1-1024个字符，不得包含空字符与反引号。 **默认取值**：不涉及
     /// </summary>
 
     std::string getTargetName() const;

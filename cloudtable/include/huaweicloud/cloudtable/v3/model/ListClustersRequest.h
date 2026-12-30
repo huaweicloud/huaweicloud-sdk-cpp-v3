@@ -39,7 +39,7 @@ public:
     /// ListClustersRequest members
 
     /// <summary>
-    /// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+    /// **参数解释**：语言类型。 **约束限制**：不涉及 **取值范围**： - zh-cn：中文 - en-us：英文  **默认取值**：en-us。
     /// </summary>
 
     std::string getXLanguage() const;
@@ -48,7 +48,7 @@ public:
     void setXLanguage(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分页偏移量，从 0 开始。 **约束限制**：不涉及。 **取值范围**：大于等于 0。 **默认取值**：0。
+    /// **参数解释**：分页偏移量，从0开始。 **约束限制**：不涉及 **取值范围**：大于等于0。 **默认取值**：0。
     /// </summary>
 
     int32_t getOffset() const;
@@ -57,7 +57,7 @@ public:
     void setOffset(int32_t value);
 
     /// <summary>
-    /// **参数解释**：每页返回的数据条数，用于分页控制。 **约束限制**：不涉及。 **取值范围**：[1,100]。 **默认取值**：10。
+    /// **参数解释**：每页返回的数据条数，用于分页控制。 **约束限制**：不涉及 **取值范围**：1到100之间（含1和100）的整数。 **默认取值**：10。
     /// </summary>
 
     int32_t getLimit() const;
@@ -66,7 +66,7 @@ public:
     void setLimit(int32_t value);
 
     /// <summary>
-    /// **参数解释**：企业项目 ID。 **约束限制**：不涉及。 **取值范围**：长度 0-255 个字符，传 all 表示查询全部企业项目下的集群。 **默认取值**：不涉及。
+    /// **参数解释**：企业项目ID。 **约束限制**：不涉及 **取值范围**：只能由英文字母和数字组成，且长度为1-64个字符，传all表示查询全部企业项目下的集群。 **默认取值**：不涉及
     /// </summary>
 
     std::string getEnterpriseProjectId() const;
@@ -75,7 +75,7 @@ public:
     void setEnterpriseProjectId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：按集群 ID 精确过滤。 **约束限制**：不涉及。 **取值范围**：长度 0-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：按集群ID精确过滤。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字以及“-”组成，且长度为1-64个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getClusterId() const;
@@ -84,7 +84,7 @@ public:
     void setClusterId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：按集群名称过滤。 **约束限制**：不涉及。 **取值范围**：长度 0-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：按集群名称过滤。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字及“-”组成，以英文字母开头，且长度为4-64个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getClusterName() const;

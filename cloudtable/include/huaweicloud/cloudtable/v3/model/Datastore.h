@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 集群内核引擎。
+/// **参数解释**：集群内核引擎，具体请参见Datastore对象。 **约束限制**：不涉及 **取值范围**：不涉及 **默认取值**：不涉及
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  Datastore
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// Datastore members
 
     /// <summary>
-    /// **参数解释**：内核引擎版本号。 **约束限制**：必选，不允许空白；须为所选引擎在版本清单中可用的版本。 **取值范围**：长度 1-255 个字符，只允许字母、数字、点、下划线和连字符。 **默认取值**：不涉及。
+    /// **参数解释**：内核引擎版本号。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字、“.”、“_”和“-”组成，且长度为1-255个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getVersion() const;
@@ -48,7 +48,7 @@ public:
     void setVersion(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：集群数据库类型。 **约束限制**：必选，不允许空白；决定 feature_map 与 cluster_instance_info 中可用的属性与角色。 **取值范围**：hbase、doris、clickhouse、starrocks。 **默认取值**：不涉及。
+    /// **参数解释**：集群数据库类型。 **约束限制**：不涉及 **取值范围**： - hbase：HBase引擎 - doris：Doris引擎 - clickhouse：ClickHouse引擎 - starrocks：StarRocks引擎  **默认取值**：不涉及
     /// </summary>
 
     std::string getType() const;

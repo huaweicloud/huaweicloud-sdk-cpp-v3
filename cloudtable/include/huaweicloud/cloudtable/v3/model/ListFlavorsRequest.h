@@ -39,7 +39,7 @@ public:
     /// ListFlavorsRequest members
 
     /// <summary>
-    /// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+    /// **参数解释**：语言类型。 **约束限制**：不涉及 **取值范围**： - zh-cn：中文 - en-us：英文  **默认取值**：en-us。
     /// </summary>
 
     std::string getXLanguage() const;
@@ -48,7 +48,7 @@ public:
     void setXLanguage(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：引擎类型。 **约束限制**：可选。不传时返回全部引擎、全部版本的规格。 **取值范围**：hbase、doris、starrocks、clickhouse。 **默认取值**：不涉及。
+    /// **参数解释**：引擎类型。 **约束限制**：不涉及 **取值范围**： - hbase：HBase引擎 - doris：Doris引擎 - starrocks：StarRocks引擎 - clickhouse：ClickHouse引擎  **默认取值**：不涉及
     /// </summary>
 
     std::string getDatastoreType() const;
@@ -57,7 +57,7 @@ public:
     void setDatastoreType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：引擎版本号。 **约束限制**：可选。不传时返回该引擎全部版本下的规格。 **取值范围**：长度 1-64 个字符，取值来自规格查询响应中的 datastore.version。 **默认取值**：不涉及。
+    /// **参数解释**：引擎版本号。 **约束限制**：不涉及 **取值范围**：不涉及 **默认取值**：不涉及
     /// </summary>
 
     std::string getDatastoreVersion() const;

@@ -1958,8 +1958,8 @@ std::shared_ptr<ListRecycleBinServersResponse> EcsClient::listRecycleBinServers(
     if (request.tagsIsSet()) {
         localVarQueryParams["tags"] = parameterToString(request.getTags());
     }
-    if (request.tagsKeyIsSet()) {
-        localVarQueryParams["tags_key"] = parameterToString(request.getTagsKey());
+    if (request.sortKeyIsSet()) {
+        localVarQueryParams["sort_key"] = parameterToString(request.getSortKey());
     }
 
     std::string localVarHttpBody;

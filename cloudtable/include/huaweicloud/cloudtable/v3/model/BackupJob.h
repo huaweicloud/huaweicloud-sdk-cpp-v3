@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 备份任务信息
+/// **参数解释**：备份任务信息 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  BackupJob
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// BackupJob members
 
     /// <summary>
-    /// **参数解释**：任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：任务ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getJobId() const;
@@ -48,7 +48,7 @@ public:
     void setJobId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务类型。 **约束限制**：不涉及。 **取值范围**：SCHEDULED（定时任务）、ONE_TIME（一次性任务）。 **默认取值**：不涉及。
+    /// **参数解释**：任务类型。 **取值范围**： - SCHEDULED：定时任务 - ONE_TIME：即时任务
     /// </summary>
 
     std::string getType() const;
@@ -57,7 +57,7 @@ public:
     void setType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务名称。 **约束限制**：不涉及。 **取值范围**：长度 1-128 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：任务名称。 **取值范围**：不涉及
     /// </summary>
 
     std::string getJobName() const;
@@ -66,7 +66,7 @@ public:
     void setJobName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份范围，由 database_objects 的形态推导。 **约束限制**：不涉及。 **取值范围**：CLUSTER、DATABASE、TABLES。 **默认取值**：不涉及，按 database_objects 自动推导。
+    /// **参数解释**：备份范围，由database_objects的形态推导。 **取值范围**： - CLUSTER：备份整个集群 - DATABASE：备份指定数据库 - TABLES：备份指定的库表
     /// </summary>
 
     std::string getBackupScope() const;
@@ -75,7 +75,7 @@ public:
     void setBackupScope(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：首次执行时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间，入参按 yyyy-MM-dd&#39;T&#39;HH:mm:ss&#39;Z&#39; 解析。 **默认取值**：不涉及。
+    /// **参数解释**：首次执行时间。 **取值范围**：符合date-time格式的UTC时间，入参按yyyy-MM-dd&#39;T&#39;HH:mm:ss&#39;Z&#39;解析。
     /// </summary>
 
     std::string getStartTime() const;
@@ -84,7 +84,7 @@ public:
     void setStartTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：执行间隔天数。 **约束限制**：不涉及。 **取值范围**：1-999。 **默认取值**：不涉及。
+    /// **参数解释**：执行间隔天数。 **取值范围**：1-999。
     /// </summary>
 
     int32_t getIntervalDays() const;
@@ -93,7 +93,7 @@ public:
     void setIntervalDays(int32_t value);
 
     /// <summary>
-    /// **参数解释**：已备份数量。 **约束限制**：不涉及。 **取值范围**：大于等于 0 的整数。 **默认取值**：不涉及。
+    /// **参数解释**：已备份数量。 **取值范围**：大于等于0的整数。
     /// </summary>
 
     int32_t getBackupCount() const;
@@ -102,7 +102,7 @@ public:
     void setBackupCount(int32_t value);
 
     /// <summary>
-    /// **参数解释**：保留数量，仅对该任务生成的备份生效。 **约束限制**：不涉及。 **取值范围**：1-100。 **默认取值**：不涉及。
+    /// **参数解释**：保留数量，仅对该任务生成的备份生效。 **取值范围**：1-100。
     /// </summary>
 
     int32_t getRetentionCount() const;
@@ -111,7 +111,7 @@ public:
     void setRetentionCount(int32_t value);
 
     /// <summary>
-    /// **参数解释**：任务描述。 **约束限制**：不涉及。 **取值范围**：长度 0-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：任务描述。 **取值范围**：长度为0-255个字符。
     /// </summary>
 
     std::string getDescription() const;
@@ -120,7 +120,7 @@ public:
     void setDescription(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务启用状态。 **约束限制**：不涉及。 **取值范围**：true、false。 **默认取值**：不涉及。
+    /// **参数解释**：任务启用状态。 **取值范围**： - true：任务已启动 - false：任务未启动
     /// </summary>
 
     bool isIsEnabled() const;
@@ -129,7 +129,7 @@ public:
     void setIsEnabled(bool value);
 
     /// <summary>
-    /// **参数解释**：创建时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+    /// **参数解释**：创建时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getCreateTime() const;
@@ -138,7 +138,7 @@ public:
     void setCreateTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：更新时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+    /// **参数解释**：更新时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getUpdateTime() const;
@@ -147,7 +147,7 @@ public:
     void setUpdateTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：最近一次执行失败的原因。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：最近一次执行失败的原因。 **取值范围**：长度为1-255个字符。
     /// </summary>
 
     std::string getErrorMsg() const;
@@ -156,7 +156,7 @@ public:
     void setErrorMsg(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：最近执行的任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及，任务尚未执行时不返回。
+    /// **参数解释**：最近执行的任务ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getLastTaskId() const;
@@ -165,7 +165,7 @@ public:
     void setLastTaskId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：上次执行时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+    /// **参数解释**：上次执行时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getLastExecuteTime() const;
@@ -174,7 +174,7 @@ public:
     void setLastExecuteTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：下次执行时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+    /// **参数解释**：下次执行时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getNextExecuteTime() const;

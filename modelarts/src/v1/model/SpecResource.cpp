@@ -20,6 +20,8 @@ SpecResource::SpecResource()
     poolIdIsSet_ = false;
     poolGroupId_ = "";
     poolGroupIdIsSet_ = false;
+    poolResourceFlavor_ = "";
+    poolResourceFlavorIsSet_ = false;
     mainContainerCustomizedFlavorIsSet_ = false;
 }
 
@@ -44,6 +46,9 @@ web::json::value SpecResource::toJson() const
     }
     if(poolGroupIdIsSet_) {
         val[utility::conversions::to_string_t("pool_group_id")] = ModelBase::toJson(poolGroupId_);
+    }
+    if(poolResourceFlavorIsSet_) {
+        val[utility::conversions::to_string_t("pool_resource_flavor")] = ModelBase::toJson(poolResourceFlavor_);
     }
     if(mainContainerCustomizedFlavorIsSet_) {
         val[utility::conversions::to_string_t("main_container_customized_flavor")] = ModelBase::toJson(mainContainerCustomizedFlavor_);
@@ -89,6 +94,15 @@ bool SpecResource::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setPoolGroupId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("pool_resource_flavor"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("pool_resource_flavor"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setPoolResourceFlavor(refVal);
         }
     }
     if(val.has_field(utility::conversions::to_string_t("main_container_customized_flavor"))) {
@@ -186,6 +200,27 @@ bool SpecResource::poolGroupIdIsSet() const
 void SpecResource::unsetpoolGroupId()
 {
     poolGroupIdIsSet_ = false;
+}
+
+std::string SpecResource::getPoolResourceFlavor() const
+{
+    return poolResourceFlavor_;
+}
+
+void SpecResource::setPoolResourceFlavor(const std::string& value)
+{
+    poolResourceFlavor_ = value;
+    poolResourceFlavorIsSet_ = true;
+}
+
+bool SpecResource::poolResourceFlavorIsSet() const
+{
+    return poolResourceFlavorIsSet_;
+}
+
+void SpecResource::unsetpoolResourceFlavor()
+{
+    poolResourceFlavorIsSet_ = false;
 }
 
 MainContainerCustomizedFlavor SpecResource::getMainContainerCustomizedFlavor() const

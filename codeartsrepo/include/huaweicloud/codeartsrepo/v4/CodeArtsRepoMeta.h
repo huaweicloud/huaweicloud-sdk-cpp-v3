@@ -305,10 +305,12 @@ public:
     static HttpRequestDef genRequestDefForShowRepositoryE2eSetting();
     static HttpRequestDef genRequestDefForAddSshKey();
     static HttpRequestDef genRequestDefForBatchValidateUserGroupPermissions();
+    static HttpRequestDef genRequestDefForCreateUsersImpersonationBearerToken();
     static HttpRequestDef genRequestDefForDeleteSshKey();
     static HttpRequestDef genRequestDefForListImpersonationTokens();
     static HttpRequestDef genRequestDefForListUserGpgKeys();
     static HttpRequestDef genRequestDefForListUserKeys();
+    static HttpRequestDef genRequestDefForListUsersImpersonationBearerTokens();
     static HttpRequestDef genRequestDefForSendUserEmailVerifyCode();
     static HttpRequestDef genRequestDefForShowHttpsPasswordSetting();
     static HttpRequestDef genRequestDefForShowUserEmails();

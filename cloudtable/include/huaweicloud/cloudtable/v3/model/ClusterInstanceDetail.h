@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 单个实例（分片）的节点信息。
+/// **参数解释**：单个实例（分片）的节点信息。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  ClusterInstanceDetail
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// ClusterInstanceDetail members
 
     /// <summary>
-    /// **参数解释**：实例名称。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：实例名称。 **取值范围**：长度为1-64个字符。
     /// </summary>
 
     std::string getInstanceName() const;
@@ -48,7 +48,7 @@ public:
     void setInstanceName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：实例业务 IP。 **约束限制**：不涉及。 **取值范围**：IPv4 点分十进制地址。 **默认取值**：不涉及。
+    /// **参数解释**：实例业务IP。 **取值范围**：IPv4点分十进制地址。
     /// </summary>
 
     std::string getInstanceIp() const;
@@ -57,7 +57,7 @@ public:
     void setInstanceIp(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：实例ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：实例ID。 **取值范围**：长度为1-64个字符。
     /// </summary>
 
     std::string getInstanceId() const;
@@ -66,7 +66,7 @@ public:
     void setInstanceId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：节点类型。 **约束限制**：不涉及。 **取值范围**：hmaster 表示 HBase 主节点；regionserver 表示 HBase 数据节点； zookeeper 表示 ZooKeeper 协调节点（HBase 与 ClickHouse 共用）；backend 表示 Doris、StarRocks 的后端节点； frontend 表示 Doris、StarRocks 的前端节点；server 表示 ClickHouse 服务节点。 **默认取值**：不涉及。
+    /// **参数解释**：节点类型。 **取值范围**： - hmaster：HBase主节点 - regionserver：HBase数据节点 - zookeeper：ZooKeeper协调节点（HBase与ClickHouse共用） - backend：Doris、StarRocks的BE节点 - frontend：Doris、StarRocks的FE节点 - server：ClickHouse服务节点
     /// </summary>
 
     std::string getInstanceType() const;
@@ -75,7 +75,7 @@ public:
     void setInstanceType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：是否为主节点。 **约束限制**：不涉及。 **取值范围**：true、false。 **默认取值**：false。
+    /// **参数解释**：是否为主节点。 **取值范围**： - true：主节点 - false：非主节点
     /// </summary>
 
     bool isIsMasterNode() const;
@@ -84,7 +84,7 @@ public:
     void setIsMasterNode(bool value);
 
     /// <summary>
-    /// **参数解释**：是否参与最近一次缩容。 **约束限制**：不涉及。 **取值范围**：true、false。 **默认取值**：false。
+    /// **参数解释**：是否参与最近一次缩容。 **取值范围**： - true：参与最近一次缩容 - false：未参与最近一次缩容
     /// </summary>
 
     bool isIsLastDecommissed() const;
@@ -93,7 +93,7 @@ public:
     void setIsLastDecommissed(bool value);
 
     /// <summary>
-    /// **参数解释**：最近一次缩容的状态。 **约束限制**：不涉及。 **取值范围**：200（缩容成功）、300（缩容失败）。 **默认取值**：不涉及。
+    /// **参数解释**：最近一次缩容的状态。 **取值范围**：100：缩容中150：等待校验200：缩容成功300：缩容失败
     /// </summary>
 
     std::string getLastDecommissedStatus() const;

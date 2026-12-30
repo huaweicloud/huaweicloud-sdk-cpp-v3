@@ -41,7 +41,7 @@ public:
     /// ListClustersResponse members
 
     /// <summary>
-    /// **参数解释**：集群总数。 **约束限制**：不涉及。 **取值范围**：大于等于 0 的整数。 **默认取值**：不涉及。
+    /// **参数解释**：集群总数。 **取值范围**：大于等于0的整数。
     /// </summary>
 
     int32_t getTotalCount() const;
@@ -50,7 +50,7 @@ public:
     void setTotalCount(int32_t value);
 
     /// <summary>
-    /// **参数解释**：集群摘要列表。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-1024。 **默认取值**：不涉及，无匹配数据时返回空数组。
+    /// **参数解释**：集群摘要列表。 **取值范围**：数组元素个数为0-1024。
     /// </summary>
 
     std::vector<ClusterSummary>& getClusters();

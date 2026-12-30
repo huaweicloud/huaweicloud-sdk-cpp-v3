@@ -41,7 +41,7 @@ public:
     /// ListClusterInstancesResponse members
 
     /// <summary>
-    /// **参数解释**：集群实例明细列表。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-1024。 **默认取值**：不涉及，无实例时返回空数组。
+    /// **参数解释**：集群实例明细列表。 **取值范围**：数组元素为0-1024。
     /// </summary>
 
     std::vector<ClusterInstanceDetail>& getClusterInstanceDetails();

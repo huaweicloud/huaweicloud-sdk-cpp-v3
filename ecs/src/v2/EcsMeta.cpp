@@ -571,8 +571,8 @@ HttpRequestDef EcsMeta::genRequestDefForListRecycleBinServers() {
     reqDefBuilder.withRequestField(FieldDef().withName("Tags")
                   .withJsonTag("tags")
                   .withLocationType(Query_));
-    reqDefBuilder.withRequestField(FieldDef().withName("TagsKey")
-                  .withJsonTag("tags_key")
+    reqDefBuilder.withRequestField(FieldDef().withName("SortKey")
+                  .withJsonTag("sort_key")
                   .withLocationType(Query_));
     return reqDefBuilder;
 }

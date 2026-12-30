@@ -11468,6 +11468,47 @@ std::shared_ptr<BatchValidateUserGroupPermissionsResponse> CodeArtsRepoClient::b
 
     return localVarResult;
 }
+std::shared_ptr<CreateUsersImpersonationBearerTokenResponse> CodeArtsRepoClient::createUsersImpersonationBearerToken(CreateUsersImpersonationBearerTokenRequest &request)
+{
+    std::string localVarPath = "/v4/users/impersonation-bearer-tokens";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+
+    std::string localVarHttpBody;
+    if (isJson) {
+        // handle json input
+        web::json::value localVarJson;
+        localVarJson = ModelBase::toJson(request.getBody());
+        localVarHttpBody = utility::conversions::to_utf8string(localVarJson.serialize());
+    }
+
+    std::unique_ptr<HttpResponse> res = callApi("POST", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, CodeArtsRepoMeta::genRequestDefForCreateUsersImpersonationBearerToken());
+
+    std::shared_ptr<CreateUsersImpersonationBearerTokenResponse> localVarResult = std::make_shared<CreateUsersImpersonationBearerTokenResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+    if (!res->getHttpBody().empty()) {
+        spdlog::info("parse json format response");
+        utility::string_t localVarResponse = utility::conversions::to_string_t(res->getHttpBody());
+        web::json::value localVarJson = web::json::value::parse(localVarResponse);
+        localVarResult->fromJson(localVarJson);
+    }
+
+    return localVarResult;
+}
 std::shared_ptr<DeleteSshKeyResponse> CodeArtsRepoClient::deleteSshKey(DeleteSshKeyRequest &request)
 {
     std::string localVarPath = "/v4/user/keys/{key_id}";
@@ -11603,6 +11644,47 @@ std::shared_ptr<ListUserKeysResponse> CodeArtsRepoClient::listUserKeys(ListUserK
         localVarHeaderParams, localVarHttpBody, CodeArtsRepoMeta::genRequestDefForListUserKeys());
 
     std::shared_ptr<ListUserKeysResponse> localVarResult = std::make_shared<ListUserKeysResponse>();
+    localVarResult->setStatusCode(res->getStatusCode());
+    localVarResult->setHeaderParams(res->getHeaderParams());
+    localVarResult->setHttpBody(res->getHttpBody());
+
+    return localVarResult;
+}
+std::shared_ptr<ListUsersImpersonationBearerTokensResponse> CodeArtsRepoClient::listUsersImpersonationBearerTokens(ListUsersImpersonationBearerTokensRequest &request)
+{
+    std::string localVarPath = "/v4/users/impersonation-bearer-tokens";
+
+    std::map<std::string, std::string> localVarQueryParams;
+    std::map<std::string, std::string> localVarHeaderParams;
+    std::map<std::string, std::string> localVarFormParams;
+    std::map<std::string, std::string> localVarPathParams;
+
+
+    bool isJson = false;
+    bool isMultiPart = false;
+    bool isBson = false;
+    std::string contentType = getContentType("application/json", isJson, isMultiPart, isBson);
+    localVarHeaderParams["Content-Type"] = contentType;
+
+    if (request.stateIsSet()) {
+        localVarQueryParams["state"] = parameterToString(request.getState());
+    }
+    if (request.searchIsSet()) {
+        localVarQueryParams["search"] = parameterToString(request.getSearch());
+    }
+    if (request.offsetIsSet()) {
+        localVarQueryParams["offset"] = parameterToString(request.getOffset());
+    }
+    if (request.limitIsSet()) {
+        localVarQueryParams["limit"] = parameterToString(request.getLimit());
+    }
+
+    std::string localVarHttpBody;
+
+    std::unique_ptr<HttpResponse> res = callApi("GET", localVarPath, localVarPathParams, localVarQueryParams,
+        localVarHeaderParams, localVarHttpBody, CodeArtsRepoMeta::genRequestDefForListUsersImpersonationBearerTokens());
+
+    std::shared_ptr<ListUsersImpersonationBearerTokensResponse> localVarResult = std::make_shared<ListUsersImpersonationBearerTokensResponse>();
     localVarResult->setStatusCode(res->getStatusCode());
     localVarResult->setHeaderParams(res->getHeaderParams());
     localVarResult->setHttpBody(res->getHttpBody());

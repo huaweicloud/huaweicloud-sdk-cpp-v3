@@ -340,6 +340,9 @@ HttpRequestDef VpcMeta::genRequestDefForListSecurityGroups() {
     reqDefBuilder.withRequestField(FieldDef().withName("EnterpriseProjectId")
                   .withJsonTag("enterprise_project_id")
                   .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("RemoteAddressGroupId")
+                  .withJsonTag("remote_address_group_id")
+                  .withLocationType(Query_));
     return reqDefBuilder;
 }
 

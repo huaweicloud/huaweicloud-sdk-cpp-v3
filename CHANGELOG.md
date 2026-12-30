@@ -1,3 +1,146 @@
+# 3.1.219 2026-12-30
+
+### HuaweiCloud SDK CodeArtsRepo
+
+- _API Version_
+  - V4
+- _Features_
+  - Support the APIs `ListUsersImpersonationBearerTokens`, `CreateUsersImpersonationBearerToken`
+- _Bug Fix_
+  - None
+- _Change_
+  - None
+
+### HuaweiCloud SDK DRS
+
+- _API Version_
+  - V3
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - Deprecate the API `BatchListStructDetail`
+
+### HuaweiCloud SDK ECS
+
+- _API Version_
+  - V2
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListRecycleBinServers**
+    - changes of request param
+      - `+ sort_key`
+      - `- tags_key`
+
+### HuaweiCloud SDK ModelArts
+
+- _API Version_
+  - V1
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **CreateTrainingJob**
+    - changes of request param
+      - `+ spec.resource.pool_resource_flavor`
+
+### HuaweiCloud SDK VPC
+
+- _API Version_
+  - V2
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListFlowLogs**
+    - changes of request param
+      - `* limit: string -> int32`
+  - **ListSecurityGroups**
+    - changes of request param
+      - `+ remote_address_group_id`
+
+### HuaweiCloud SDK VPC
+
+- _API Version_
+  - V3
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListTrafficMirrorSessions**
+    - changes of request param
+      - `* id: string -> list<string>`
+      - `* name: string -> list<string>`
+      - `* description: string -> list<string>`
+      - `* traffic_mirror_filter_id: string -> list<string>`
+      - `* traffic_mirror_target_id: string -> list<string>`
+      - `* traffic_mirror_target_type: string -> list<string>`
+      - `* virtual_network_id: string -> list<integer>`
+      - `* packet_length: string -> list<integer>`
+      - `* priority: string -> list<integer>`
+      - `* enabled: string -> boolean`
+      - `* type: string -> list<string>`
+  - **ListTrafficMirrorFilterRules**
+    - changes of request param
+      - `+ type`
+      - `* id: string -> list<string>`
+      - `* description: string -> list<string>`
+      - `* traffic_mirror_filter_id: string -> list<string>`
+      - `* direction: string -> list<string>`
+      - `* protocol: string -> list<string>`
+      - `* source_cidr_block: string -> list<string>`
+      - `* destination_cidr_block: string -> list<string>`
+      - `* source_port_range: string -> list<string>`
+      - `* destination_port_range: string -> list<string>`
+      - `* action: string -> list<string>`
+      - `* priority: string -> list<integer>`
+    - changes of response param
+      - `+ traffic_mirror_filter_rules.type`
+  - **CreateTrafficMirrorFilterRule**
+    - changes of response param
+      - `+ traffic_mirror_filter_rule.type`
+  - **ShowTrafficMirrorFilterRule**
+    - changes of response param
+      - `+ traffic_mirror_filter_rule.type`
+  - **UpdateTrafficMirrorFilterRule**
+    - changes of response param
+      - `+ traffic_mirror_filter_rule.type`
+  - **BatchCreateTrafficMirrorFilterRules**
+    - changes of response param
+      - `+ traffic_mirror_filter_rules.type`
+  - **MigrateSubNetworkInterface**
+    - changes of request param
+      - `* migration_info: object<MigrateSubNetworkInterfaceOption> -> list<MigrateSubNetworkInterfaceOption>`
+  - **ListFirewall**
+    - changes of request param
+      - `+ type`
+  - **ListTrafficMirrorFilters**
+    - changes of request param
+      - `+ type`
+      - `* id: string -> list<string>`
+      - `* name: string -> list<string>`
+      - `* description: string -> list<string>`
+    - changes of response param
+      - `+ traffic_mirror_filters.ingress_rules.type`
+  - **CreateTrafficMirrorFilter**
+    - changes of request param
+      - `+ traffic_mirror_filter.type`
+    - changes of response param
+      - `+ traffic_mirror_filter.ingress_rules.type`
+  - **ShowTrafficMirrorFilter**
+    - changes of response param
+      - `+ traffic_mirror_filter.ingress_rules.type`
+  - **UpdateTrafficMirrorFilter**
+    - changes of response param
+      - `+ traffic_mirror_filter.ingress_rules.type`
+
 # 3.1.218 2026-12-24
 
 ### HuaweiCloud SDK CCE

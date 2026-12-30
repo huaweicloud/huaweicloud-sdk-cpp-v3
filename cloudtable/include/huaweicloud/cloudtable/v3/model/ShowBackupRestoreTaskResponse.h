@@ -42,7 +42,7 @@ public:
     /// ShowBackupRestoreTaskResponse members
 
     /// <summary>
-    /// **参数解释**：备份或恢复任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份或恢复任务ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getTaskId() const;
@@ -51,7 +51,7 @@ public:
     void setTaskId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务类型。 **约束限制**：不涉及。 **取值范围**：BACKUP（备份）、RESTORE（恢复）。 **默认取值**：不涉及。
+    /// **参数解释**：任务类型。 **取值范围**： - BACKUP：备份 - RESTORE：恢复
     /// </summary>
 
     std::string getTaskType() const;
@@ -60,7 +60,7 @@ public:
     void setTaskType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务状态。 **约束限制**：不涉及。 **取值范围**：RUNNING（执行中）、FAILED（失败）、STOPPED（已取消）、SUCCESS（成功）。 **默认取值**：提交任务时写入 RUNNING。
+    /// **参数解释**：任务状态。 **取值范围**： - RUNNING：执行中 - FAILED：失败 - STOPPED：已取消 - SUCCESS：成功
     /// </summary>
 
     std::string getTaskStatus() const;
@@ -69,7 +69,7 @@ public:
     void setTaskStatus(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务进度。 **约束限制**：不涉及。 **取值范围**：0%-100% 形式的百分比字符串。 **默认取值**：不涉及。
+    /// **参数解释**：任务进度。 **取值范围**：0%-100%形式的百分比字符串。
     /// </summary>
 
     std::string getTaskProgress() const;
@@ -78,7 +78,7 @@ public:
     void setTaskProgress(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：目标集群ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：目标集群ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getTargetClusterId() const;
@@ -87,7 +87,7 @@ public:
     void setTargetClusterId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：目标集群名称。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：目标集群名称。 **取值范围**：不涉及
     /// </summary>
 
     std::string getTargetClusterName() const;
@@ -96,7 +96,7 @@ public:
     void setTargetClusterName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getBackupId() const;
@@ -105,7 +105,7 @@ public:
     void setBackupId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份名称。 **约束限制**：不涉及。 **取值范围**：长度 1-128 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份名称。 **取值范围**：不涉及
     /// </summary>
 
     std::string getBackupName() const;
@@ -114,7 +114,7 @@ public:
     void setBackupName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份任务ID。 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。
     /// </summary>
 
     std::string getBackupJobId() const;
@@ -123,7 +123,7 @@ public:
     void setBackupJobId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务失败原因。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：任务失败原因。 **取值范围**：长度1-255个字符。
     /// </summary>
 
     std::string getErrorMsg() const;
@@ -132,7 +132,7 @@ public:
     void setErrorMsg(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务开始时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+    /// **参数解释**：任务开始时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getStartTime() const;
@@ -141,7 +141,7 @@ public:
     void setStartTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务结束时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及，任务未结束时不返回。
+    /// **参数解释**：任务结束时间。 **取值范围**：符合date-time格式的UTC时间。
     /// </summary>
 
     std::string getEndTime() const;
@@ -150,7 +150,7 @@ public:
     void setEndTime(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：任务携带的库表映射元数据。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-1024。 **默认取值**：不涉及，metadata 为空时返回空数组。
+    /// **参数解释**：任务携带的库表映射元数据。 **取值范围**：不涉及
     /// </summary>
 
     std::vector<BackupDatabaseMapping>& getMetadata();

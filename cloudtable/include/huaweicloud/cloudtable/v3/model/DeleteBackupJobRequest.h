@@ -39,7 +39,7 @@ public:
     /// DeleteBackupJobRequest members
 
     /// <summary>
-    /// **参数解释**：集群 ID。获取方法，请参见[获取集群ID](cloudtable_api_0016.xml)。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：集群ID。获取方法，请参见[获取集群ID](cloudtable_api_0016.html)。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字以及“-”组成，且长度为1-64个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getClusterId() const;
@@ -48,7 +48,7 @@ public:
     void setClusterId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份任务 ID，同时也是定时任务 ID。 **约束限制**：必填。 **取值范围**：长度 1-255，匹配 ^[a-zA-Z0-9_-]{1,255}$。 **默认取值**：不涉及。
+    /// **参数解释**：备份任务ID，同时也是定时任务ID。 **约束限制**：不涉及 **取值范围**：由英文字母、数字以及“-”组成，且长度为1-64个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getJobId() const;
@@ -57,7 +57,7 @@ public:
     void setJobId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：是否删除该备份任务创建的备份。默认为false，仅删除备份任务配置。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：false。
+    /// **参数解释**：是否删除该备份任务创建的备份。 **约束限制**：不涉及 **取值范围**： - true：同时删除该任务已产生的备份 - false：仅删除备份任务配置  **默认取值**：false。
     /// </summary>
 
     bool isIsDeleteBackups() const;
@@ -66,7 +66,7 @@ public:
     void setIsDeleteBackups(bool value);
 
     /// <summary>
-    /// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+    /// **参数解释**：语言类型。 **约束限制**：不涉及 **取值范围**： - zh-cn：中文 - en-us：英文  **默认取值**：en-us。
     /// </summary>
 
     std::string getXLanguage() const;

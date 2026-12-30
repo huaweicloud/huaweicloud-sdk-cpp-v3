@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 备份对象。
+/// **参数解释**：备份对象。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  BackupObject
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// BackupObject members
 
     /// <summary>
-    /// **参数解释**：备份对象类型。 **约束限制**：必选。当前只支持表级备份对象，固定取 TABLE。 **取值范围**：TABLE。 **默认取值**：不涉及。
+    /// **参数解释**：备份对象类型。 **约束限制**：不涉及 **取值范围**：TABLE：表级备份对象。 **默认取值**：不涉及
     /// </summary>
 
     std::string getObjectType() const;
@@ -48,7 +48,7 @@ public:
     void setObjectType(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：备份对象名称，即表名。 **约束限制**：必选，须为集群中实际存在的表名。 **取值范围**：长度 1-128 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份对象名称，即表名。 **约束限制**：须为集群中实际存在的表名。 **取值范围**：长度为1-1024个字符，不得包含空字符与反引号。 **默认取值**：不涉及
     /// </summary>
 
     std::string getObjectName() const;

@@ -3939,6 +3939,15 @@ HttpRequestDef CodeArtsRepoMeta::genRequestDefForBatchValidateUserGroupPermissio
     return reqDefBuilder;
 }
 
+HttpRequestDef CodeArtsRepoMeta::genRequestDefForCreateUsersImpersonationBearerToken() {
+    HttpRequestDef reqDefBuilder;
+    FieldDef bodyParam;
+    reqDefBuilder.withRequestField(bodyParam.
+        withName("Body").
+        withLocationType(Body_));
+    return reqDefBuilder;
+}
+
 HttpRequestDef CodeArtsRepoMeta::genRequestDefForDeleteSshKey() {
     HttpRequestDef reqDefBuilder;
     return reqDefBuilder;
@@ -3983,6 +3992,26 @@ HttpRequestDef CodeArtsRepoMeta::genRequestDefForListUserKeys() {
     reqDefBuilder.withRequestField(FieldDef().withName("Query")
                   .withJsonTag("query")
                   .withLocationType(Query_));
+    return reqDefBuilder;
+}
+
+HttpRequestDef CodeArtsRepoMeta::genRequestDefForListUsersImpersonationBearerTokens() {
+    HttpRequestDef reqDefBuilder;
+    reqDefBuilder.withRequestField(FieldDef().withName("State")
+                  .withJsonTag("state")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("Search")
+                  .withJsonTag("search")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("Offset")
+                  .withJsonTag("offset")
+                  .withLocationType(Query_));
+    reqDefBuilder.withRequestField(FieldDef().withName("Limit")
+                  .withJsonTag("limit")
+                  .withLocationType(Query_));
+    reqDefBuilder.withResponseField(FieldDef().
+            withName("Body").
+            withLocationType(Body_));
     return reqDefBuilder;
 }
 

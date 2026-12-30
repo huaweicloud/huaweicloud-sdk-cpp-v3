@@ -34,7 +34,7 @@ ListFlowLogsRequest::ListFlowLogsRequest()
     logStoreTypeIsSet_ = false;
     status_ = "";
     statusIsSet_ = false;
-    limit_ = "";
+    limit_ = 0;
     limitIsSet_ = false;
     marker_ = "";
     markerIsSet_ = false;
@@ -199,7 +199,7 @@ bool ListFlowLogsRequest::fromJson(const web::json::value& val)
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("limit"));
         if(!fieldValue.is_null())
         {
-            std::string refVal;
+            int32_t refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setLimit(refVal);
         }
@@ -448,12 +448,12 @@ void ListFlowLogsRequest::unsetstatus()
     statusIsSet_ = false;
 }
 
-std::string ListFlowLogsRequest::getLimit() const
+int32_t ListFlowLogsRequest::getLimit() const
 {
     return limit_;
 }
 
-void ListFlowLogsRequest::setLimit(const std::string& value)
+void ListFlowLogsRequest::setLimit(int32_t value)
 {
     limit_ = value;
     limitIsSet_ = true;

@@ -771,6 +771,8 @@
 #include <huaweicloud/codeartsrepo/v4/model/AddSshKeyResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/BatchValidateUserGroupPermissionsRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/BatchValidateUserGroupPermissionsResponse.h>
+#include <huaweicloud/codeartsrepo/v4/model/CreateUsersImpersonationBearerTokenRequest.h>
+#include <huaweicloud/codeartsrepo/v4/model/CreateUsersImpersonationBearerTokenResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/DeleteSshKeyRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/DeleteSshKeyResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/DeployKeyParamsDto.h>
@@ -782,6 +784,8 @@
 #include <huaweicloud/codeartsrepo/v4/model/ListUserGpgKeysResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/ListUserKeysRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/ListUserKeysResponse.h>
+#include <huaweicloud/codeartsrepo/v4/model/ListUsersImpersonationBearerTokensRequest.h>
+#include <huaweicloud/codeartsrepo/v4/model/ListUsersImpersonationBearerTokensResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/ModifyEmailAddressDto.h>
 #include <huaweicloud/codeartsrepo/v4/model/SendUserEmailVerifyCodeRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/SendUserEmailVerifyCodeResponse.h>
@@ -789,6 +793,7 @@
 #include <huaweicloud/codeartsrepo/v4/model/ShowHttpsPasswordSettingResponse.h>
 #include <huaweicloud/codeartsrepo/v4/model/ShowUserEmailsRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/ShowUserEmailsResponse.h>
+#include <huaweicloud/codeartsrepo/v4/model/TokenParams.h>
 #include <huaweicloud/codeartsrepo/v4/model/UpdateHttpsPasswordSetting.h>
 #include <huaweicloud/codeartsrepo/v4/model/UpdateHttpsPasswordSettingRequest.h>
 #include <huaweicloud/codeartsrepo/v4/model/UpdateHttpsPasswordSettingResponse.h>
@@ -3225,6 +3230,14 @@ public:
     std::shared_ptr<BatchValidateUserGroupPermissionsResponse> batchValidateUserGroupPermissions(
         BatchValidateUserGroupPermissionsRequest &request
     );
+    // 创建用户个人的临时访问令牌
+    //
+    // 创建用户个人的临时访问令牌
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<CreateUsersImpersonationBearerTokenResponse> createUsersImpersonationBearerToken(
+        CreateUsersImpersonationBearerTokenRequest &request
+    );
     // 删除ssh公钥
     //
     // 删除ssh公钥
@@ -3256,6 +3269,14 @@ public:
     // Please refer to HUAWEI cloud API Explorer for details.
     std::shared_ptr<ListUserKeysResponse> listUserKeys(
         ListUserKeysRequest &request
+    );
+    // 获取用户个人的临时访问令牌
+    //
+    // 获取用户个人的临时访问令牌
+    // 
+    // Please refer to HUAWEI cloud API Explorer for details.
+    std::shared_ptr<ListUsersImpersonationBearerTokensResponse> listUsersImpersonationBearerTokens(
+        ListUsersImpersonationBearerTokensRequest &request
     );
     // 发送邮箱验证码
     //

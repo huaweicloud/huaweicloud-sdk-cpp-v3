@@ -29,7 +29,7 @@ ListRecycleBinServersRequest::ListRecycleBinServersRequest()
     offset_ = "";
     offsetIsSet_ = false;
     tagsIsSet_ = false;
-    tagsKeyIsSet_ = false;
+    sortKeyIsSet_ = false;
 }
 
 ListRecycleBinServersRequest::~ListRecycleBinServersRequest() = default;
@@ -69,8 +69,8 @@ web::json::value ListRecycleBinServersRequest::toJson() const
     if(tagsIsSet_) {
         val[utility::conversions::to_string_t("tags")] = ModelBase::toJson(tags_);
     }
-    if(tagsKeyIsSet_) {
-        val[utility::conversions::to_string_t("tags_key")] = ModelBase::toJson(tagsKey_);
+    if(sortKeyIsSet_) {
+        val[utility::conversions::to_string_t("sort_key")] = ModelBase::toJson(sortKey_);
     }
 
     return val;
@@ -160,13 +160,13 @@ bool ListRecycleBinServersRequest::fromJson(const web::json::value& val)
             setTags(refVal);
         }
     }
-    if(val.has_field(utility::conversions::to_string_t("tags_key"))) {
-        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("tags_key"));
+    if(val.has_field(utility::conversions::to_string_t("sort_key"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("sort_key"));
         if(!fieldValue.is_null())
         {
             std::vector<std::string> refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
-            setTagsKey(refVal);
+            setSortKey(refVal);
         }
     }
     return ok;
@@ -362,25 +362,25 @@ void ListRecycleBinServersRequest::unsettags()
     tagsIsSet_ = false;
 }
 
-std::vector<std::string>& ListRecycleBinServersRequest::getTagsKey()
+std::vector<std::string>& ListRecycleBinServersRequest::getSortKey()
 {
-    return tagsKey_;
+    return sortKey_;
 }
 
-void ListRecycleBinServersRequest::setTagsKey(const std::vector<std::string>& value)
+void ListRecycleBinServersRequest::setSortKey(const std::vector<std::string>& value)
 {
-    tagsKey_ = value;
-    tagsKeyIsSet_ = true;
+    sortKey_ = value;
+    sortKeyIsSet_ = true;
 }
 
-bool ListRecycleBinServersRequest::tagsKeyIsSet() const
+bool ListRecycleBinServersRequest::sortKeyIsSet() const
 {
-    return tagsKeyIsSet_;
+    return sortKeyIsSet_;
 }
 
-void ListRecycleBinServersRequest::unsettagsKey()
+void ListRecycleBinServersRequest::unsetsortKey()
 {
-    tagsKeyIsSet_ = false;
+    sortKeyIsSet_ = false;
 }
 
 }

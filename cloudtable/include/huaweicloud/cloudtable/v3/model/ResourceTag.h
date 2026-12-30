@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 资源标签。
+/// **参数解释**：资源标签。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  ResourceTag
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// ResourceTag members
 
     /// <summary>
-    /// **参数解释**：标签键。 **约束限制**：必选。同一资源的标签键不可重复，键名不能以 _sys_ 开头。 **取值范围**：长度 1-36，允许中文、字母、数字、空格与 _ . : &#x3D; + - @。 **默认取值**：不涉及。
+    /// **参数解释**：标签键。 **约束限制**：同一资源的标签键不可重复，键名不能以sys开头。 **取值范围**：只能由中文、字母、数字、空格与 _ . : &#x3D; + - @组成，且长度为1-36个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getKey() const;
@@ -48,7 +48,7 @@ public:
     void setKey(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：标签值。 **约束限制**：可选，允许为空串。 **取值范围**：长度 0-43，允许中文、字母、数字、空格与 _ . : / &#x3D; + - @。 **默认取值**：不涉及。
+    /// **参数解释**：标签值。 **约束限制**：允许为空串。 **取值范围**：只能由中文、字母、数字、空格与 _ . : / &#x3D; + - @组成，且长度为0-43个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getValue() const;

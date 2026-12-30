@@ -41,7 +41,7 @@ public:
     /// ListClickHouseShardsResponse members
 
     /// <summary>
-    /// **参数解释**：逻辑集群节点信息列表。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-1024。 **默认取值**：不涉及，无数据时返回空数组。
+    /// **参数解释**：逻辑集群节点信息列表。 **取值范围**：不涉及
     /// </summary>
 
     std::vector<ClickHouseNodeInfoBody>& getNodeInfo();

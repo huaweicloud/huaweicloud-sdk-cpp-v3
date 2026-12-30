@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// 集群所在的网络信息以及安全组信息。
+/// **参数解释**：集群所在的网络信息以及安全组信息。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  Nics
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// Nics members
 
     /// <summary>
-    /// **参数解释**：子网ID。 **约束限制**：必选，不允许空白；须为 UUID，且子网 CIDR 需落在所选 VPC 内。 **取值范围**：UUID 字符串。 **默认取值**：不涉及。
+    /// **参数解释**：子网ID。 **约束限制**：不涉及 **取值范围**：必须为UUID，且子网CIDR需落在所选VPC内。 **默认取值**：不涉及
     /// </summary>
 
     std::string getNetId() const;
@@ -48,7 +48,7 @@ public:
     void setNetId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：安全组ID。 **约束限制**：必选，不允许空白；须为 UUID。 **取值范围**：UUID 字符串。 **默认取值**：不涉及。
+    /// **参数解释**：安全组ID。 **约束限制**：不涉及 **取值范围**：必须为UUID。 **默认取值**：不涉及
     /// </summary>
 
     std::string getSecurityGroupId() const;

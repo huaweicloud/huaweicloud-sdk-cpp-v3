@@ -39,7 +39,7 @@ public:
     /// ListBackupsRequest members
 
     /// <summary>
-    /// **参数解释**：集群 ID。获取方法，请参见[获取集群ID](cloudtable_api_0016.xml)。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：集群ID。获取方法，请参见[获取集群ID](cloudtable_api_0016.html)。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字以及“-”组成，且长度为1-64个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getClusterId() const;
@@ -48,7 +48,7 @@ public:
     void setClusterId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+    /// **参数解释**：语言类型。 **约束限制**：不涉及 **取值范围**： - zh-cn：中文 - en-us：英文  **默认取值**：en-us。
     /// </summary>
 
     std::string getXLanguage() const;
@@ -57,7 +57,7 @@ public:
     void setXLanguage(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：每页返回的数据条数，用于分页控制。 **约束限制**：不涉及。 **取值范围**：[1,100]。 **默认取值**：10。
+    /// **参数解释**：每页返回的数据条数，用于分页控制。 **约束限制**：不涉及 **取值范围**：1到100之间（含1和100）的整数。 **默认取值**：10。
     /// </summary>
 
     int32_t getLimit() const;
@@ -66,7 +66,7 @@ public:
     void setLimit(int32_t value);
 
     /// <summary>
-    /// **参数解释**：分页偏移量，从 0 开始。 **约束限制**：不涉及。 **取值范围**：大于等于 0。 **默认取值**：0。
+    /// **参数解释**：分页偏移量，从0开始。 **约束限制**：不涉及 **取值范围**：大于等于0。 **默认取值**：0。
     /// </summary>
 
     int32_t getOffset() const;
@@ -75,7 +75,7 @@ public:
     void setOffset(int32_t value);
 
     /// <summary>
-    /// **参数解释**：备份来源，AUTO 为定时任务备份，MANUAL 为手动备份。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：备份来源。 **约束限制**：不涉及 **取值范围**： - AUTO：定时任务备份 - MANUAL：手动备份  **默认取值**：不涉及
     /// </summary>
 
     std::string getBackupSource() const;
@@ -84,7 +84,7 @@ public:
     void setBackupSource(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：关键字搜索，支持按名称或任务ID进行模糊匹配；不传则返回所有符合条件的记录。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：关键字搜索，支持按名称或任务ID进行模糊匹配，不传则返回所有符合条件的记录。 **约束限制**：不涉及 **取值范围**：长度为1-255个字符。 **默认取值**：不涉及
     /// </summary>
 
     std::string getKeyword() const;
@@ -93,7 +93,7 @@ public:
     void setKeyword(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：排序字段。 **约束限制**：不涉及。 **取值范围**：create_time（创建时间）。 **默认取值**：create_time。
+    /// **参数解释**：排序字段。 **约束限制**：不涉及 **取值范围**：create_time：创建时间 **默认取值**：create_time。
     /// </summary>
 
     std::string getSortKey() const;
@@ -102,7 +102,7 @@ public:
     void setSortKey(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：排序方向。 **约束限制**：不涉及。 **取值范围**：asc（升序）、desc（降序）。 **默认取值**：desc，表示降序。
+    /// **参数解释**：排序方向。 **约束限制**：不涉及 **取值范围**： - asc：升序 - desc：降序  **默认取值**：desc。
     /// </summary>
 
     std::string getSortDir() const;

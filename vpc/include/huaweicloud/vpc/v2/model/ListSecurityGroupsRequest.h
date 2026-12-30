@@ -74,6 +74,15 @@ public:
     void unsetenterpriseProjectId();
     void setEnterpriseProjectId(const std::string& value);
 
+    /// <summary>
+    /// 功能说明：远端IP地址组ID。您可以登录管理控制台，在IP地址组页面查看该ID。 约束：和remote_ip_prefix，remote_group_id功能互斥。
+    /// </summary>
+
+    std::string getRemoteAddressGroupId() const;
+    bool remoteAddressGroupIdIsSet() const;
+    void unsetremoteAddressGroupId();
+    void setRemoteAddressGroupId(const std::string& value);
+
 
 protected:
     int32_t limit_;
@@ -84,6 +93,8 @@ protected:
     bool vpcIdIsSet_;
     std::string enterpriseProjectId_;
     bool enterpriseProjectIdIsSet_;
+    std::string remoteAddressGroupId_;
+    bool remoteAddressGroupIdIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

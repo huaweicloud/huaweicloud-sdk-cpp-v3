@@ -20,7 +20,7 @@ namespace Model {
 using namespace HuaweiCloud::Sdk::Core::Utils;
 using namespace HuaweiCloud::Sdk::Core::Http;
 /// <summary>
-/// ClickHouse 分片节点信息响应体。
+/// **参数解释**：ClickHouse 分片节点信息响应体。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 /// </summary>
 class HUAWEICLOUD_CLOUDTABLE_V3_EXPORT  ClickHouseShardInfoBody
     : public ModelBase
@@ -39,7 +39,7 @@ public:
     /// ClickHouseShardInfoBody members
 
     /// <summary>
-    /// **参数解释**：分片第一个节点的 IP。 **约束限制**：不涉及。 **取值范围**：IPv4 点分十进制地址。 **默认取值**：不涉及。
+    /// **参数解释**：分片第一个节点的IP。 **取值范围**：IPv4点分十进制地址。
     /// </summary>
 
     std::string getFirstNodeIp() const;
@@ -48,7 +48,7 @@ public:
     void setFirstNodeIp(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分片第一个节点的节点名。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：分片第一个节点的节点名。 **取值范围**：不涉及
     /// </summary>
 
     std::string getFirstNodeName() const;
@@ -57,7 +57,7 @@ public:
     void setFirstNodeName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分片第一个节点的实例ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+    /// **参数解释**：分片第一个节点的实例ID。 **取值范围**：不涉及
     /// </summary>
 
     std::string getFirstNodeId() const;
@@ -66,7 +66,7 @@ public:
     void setFirstNodeId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分片第二个节点的 IP。 **约束限制**：不涉及。 **取值范围**：IPv4 点分十进制地址。 **默认取值**：不涉及，单副本部署不返回。
+    /// **参数解释**：分片第二个节点的IP。 **取值范围**：IPv4点分十进制地址。
     /// </summary>
 
     std::string getSecondNodeIp() const;
@@ -75,7 +75,7 @@ public:
     void setSecondNodeIp(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分片第二个节点的节点名。 **约束限制**：不涉及。 **取值范围**：长度 1-255 个字符。 **默认取值**：不涉及，单副本部署不返回。
+    /// **参数解释**：分片第二个节点的节点名。 **取值范围**：不涉及
     /// </summary>
 
     std::string getSecondNodeName() const;
@@ -84,7 +84,7 @@ public:
     void setSecondNodeName(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：分片第二个节点的实例ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及，单副本部署不返回。
+    /// **参数解释**：分片第二个节点的实例ID。 **取值范围**：不涉及
     /// </summary>
 
     std::string getSecondNodeId() const;
@@ -93,7 +93,7 @@ public:
     void setSecondNodeId(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：最近一次缩容的状态。 **约束限制**：不涉及。 **取值范围**：100（缩容中）、150（等待校验）、200（缩容成功）、300（缩容失败）。 **默认取值**：不涉及，无缩容记录时为空串。
+    /// **参数解释**：最近一次缩容的状态。 **取值范围**：100：缩容中150：等待校验200：缩容成功300：缩容失败
     /// </summary>
 
     std::string getLastDecommissedStatus() const;
@@ -102,7 +102,7 @@ public:
     void setLastDecommissedStatus(const std::string& value);
 
     /// <summary>
-    /// **参数解释**：该分片节点是否参与最近一次缩容。 **约束限制**：不涉及。 **取值范围**：true、false。 **默认取值**：false。
+    /// **参数解释**：该分片节点是否参与最近一次缩容。 **取值范围**： - true：参与最近一次缩容 - false：未参与最近一次缩容
     /// </summary>
 
     bool isIsLastDecommissed() const;
@@ -111,7 +111,7 @@ public:
     void setIsLastDecommissed(bool value);
 
     /// <summary>
-    /// **参数解释**：该分片节点是否为缩容的目标节点。 **约束限制**：不涉及。 **取值范围**：true、false。 **默认取值**：false。
+    /// **参数解释**：该分片节点是否为缩容的目标节点。 **取值范围**： - true：缩容的目标节点 - false：非缩容的目标节点
     /// </summary>
 
     bool isIsTargetNode() const;

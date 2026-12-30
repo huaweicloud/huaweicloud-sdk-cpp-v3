@@ -124,10 +124,10 @@ public:
     /// 
     /// </summary>
 
-    std::vector<std::string>& getTagsKey();
-    bool tagsKeyIsSet() const;
-    void unsettagsKey();
-    void setTagsKey(const std::vector<std::string>& value);
+    std::vector<std::string>& getSortKey();
+    bool sortKeyIsSet() const;
+    void unsetsortKey();
+    void setSortKey(const std::vector<std::string>& value);
 
 
 protected:
@@ -149,8 +149,8 @@ protected:
     bool offsetIsSet_;
     std::vector<std::string> tags_;
     bool tagsIsSet_;
-    std::vector<std::string> tagsKey_;
-    bool tagsKeyIsSet_;
+    std::vector<std::string> sortKey_;
+    bool sortKeyIsSet_;
 
 #ifdef RTTR_FLAG
     RTTR_ENABLE()

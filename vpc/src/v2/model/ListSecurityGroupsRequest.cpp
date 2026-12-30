@@ -20,6 +20,8 @@ ListSecurityGroupsRequest::ListSecurityGroupsRequest()
     vpcIdIsSet_ = false;
     enterpriseProjectId_ = "";
     enterpriseProjectIdIsSet_ = false;
+    remoteAddressGroupId_ = "";
+    remoteAddressGroupIdIsSet_ = false;
 }
 
 ListSecurityGroupsRequest::~ListSecurityGroupsRequest() = default;
@@ -43,6 +45,9 @@ web::json::value ListSecurityGroupsRequest::toJson() const
     }
     if(enterpriseProjectIdIsSet_) {
         val[utility::conversions::to_string_t("enterprise_project_id")] = ModelBase::toJson(enterpriseProjectId_);
+    }
+    if(remoteAddressGroupIdIsSet_) {
+        val[utility::conversions::to_string_t("remote_address_group_id")] = ModelBase::toJson(remoteAddressGroupId_);
     }
 
     return val;
@@ -85,6 +90,15 @@ bool ListSecurityGroupsRequest::fromJson(const web::json::value& val)
             std::string refVal;
             ok &= ModelBase::fromJson(fieldValue, refVal);
             setEnterpriseProjectId(refVal);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t("remote_address_group_id"))) {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t("remote_address_group_id"));
+        if(!fieldValue.is_null())
+        {
+            std::string refVal;
+            ok &= ModelBase::fromJson(fieldValue, refVal);
+            setRemoteAddressGroupId(refVal);
         }
     }
     return ok;
@@ -173,6 +187,27 @@ bool ListSecurityGroupsRequest::enterpriseProjectIdIsSet() const
 void ListSecurityGroupsRequest::unsetenterpriseProjectId()
 {
     enterpriseProjectIdIsSet_ = false;
+}
+
+std::string ListSecurityGroupsRequest::getRemoteAddressGroupId() const
+{
+    return remoteAddressGroupId_;
+}
+
+void ListSecurityGroupsRequest::setRemoteAddressGroupId(const std::string& value)
+{
+    remoteAddressGroupId_ = value;
+    remoteAddressGroupIdIsSet_ = true;
+}
+
+bool ListSecurityGroupsRequest::remoteAddressGroupIdIsSet() const
+{
+    return remoteAddressGroupIdIsSet_;
+}
+
+void ListSecurityGroupsRequest::unsetremoteAddressGroupId()
+{
+    remoteAddressGroupIdIsSet_ = false;
 }
 
 }

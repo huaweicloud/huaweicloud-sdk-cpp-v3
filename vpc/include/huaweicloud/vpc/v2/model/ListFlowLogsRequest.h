@@ -141,10 +141,10 @@ public:
     /// 功能说明：每页返回的个数 取值范围：0 ~ intmax
     /// </summary>
 
-    std::string getLimit() const;
+    int32_t getLimit() const;
     bool limitIsSet() const;
     void unsetlimit();
-    void setLimit(const std::string& value);
+    void setLimit(int32_t value);
 
     /// <summary>
     /// 分页查询起始的资源ID，为空时为查询第一页
@@ -179,7 +179,7 @@ protected:
     bool logStoreTypeIsSet_;
     std::string status_;
     bool statusIsSet_;
-    std::string limit_;
+    int32_t limit_;
     bool limitIsSet_;
     std::string marker_;
     bool markerIsSet_;

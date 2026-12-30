@@ -76,6 +76,15 @@ public:
     void setPoolGroupId(const std::string& value);
 
     /// <summary>
+    /// **参数解释**：资源池创建训练作业使用的资源规格，如：“ma-hp.modelarts.bm.npu.arm.snt9e.five”。 **约束限制**：异构资源池下发同构作业时需填写。 **取值范围**：不涉及。 **默认取值**：不涉及。
+    /// </summary>
+
+    std::string getPoolResourceFlavor() const;
+    bool poolResourceFlavorIsSet() const;
+    void unsetpoolResourceFlavor();
+    void setPoolResourceFlavor(const std::string& value);
+
+    /// <summary>
     /// 
     /// </summary>
 
@@ -94,6 +103,8 @@ protected:
     bool poolIdIsSet_;
     std::string poolGroupId_;
     bool poolGroupIdIsSet_;
+    std::string poolResourceFlavor_;
+    bool poolResourceFlavorIsSet_;
     MainContainerCustomizedFlavor mainContainerCustomizedFlavor_;
     bool mainContainerCustomizedFlavorIsSet_;
 
